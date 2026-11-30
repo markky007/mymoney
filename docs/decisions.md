@@ -25,3 +25,13 @@
 - ไม่มี Cron HTTP route, real account provisioning, deployment, business CRUD หรือ feature UI ใน Phase 0
 
 แหล่งเทคนิค: [OpenNext setup](https://opennext.js.org/cloudflare/get-started), [supported versions](https://opennext.js.org/cloudflare), [custom Worker](https://opennext.js.org/cloudflare/howtos/custom-worker), [Access JWT validation](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
+
+## Phase 1 implementation decisions (1 ธันวาคม 2026)
+
+- ไม่เปลี่ยน D01–D05. เพิ่ม `0002_archive-guards.sql` เป็น triggers เพื่อป้องกัน race ที่หมวดถูก archive ระหว่าง pre-read กับ write: transaction ใหม่/การย้ายหมวด, budget ใหม่ และ active template ใน archived category ถูกปฏิเสธ. Budget เดิมและ transaction ที่คง category เดิมยังแก้ได้ตาม D03. Archive + ปิด templates อยู่ใน receipt batch เดียว
+- Migration เป็น additive; ไม่เปลี่ยนตาราง/ข้อมูล Phase 0. เก็บ Drizzle journal/snapshot ของ custom migration เพื่อไม่ให้ generate เลขชน. ถ้าต้อง rollback โค้ด Phase 1 ให้ rollback application ก่อน; triggers ไม่ทำลายข้อมูลเก่า และถ้าต้องยกเลิกให้ DROP TRIGGER ทั้งห้าตามชื่อใน 0002 หลังมี backup โดยไม่ลบตาราง/receipts
+- `/api/setup` เป็น first-use operation ตาม T17 รวม default salary, หมวดที่เลือกเอง, marker, salary และงบ 0 ใน D1 batch เดียวพร้อม receipt; เมื่อมีเดือนแล้วใช้ services ปกติ. ไม่สร้าง recurring/snapshot/รายการสมมติ. GET ตรวจ eligibility อย่างเดียว ไม่ initialize
+- Prepare ใช้ unique month marker; concurrent loser อ่าน month ที่ชนะแล้วสร้างเฉพาะ receipt ของตน. ขอบ supported calendar 1000-01 ไม่มี source month จึงเริ่มงบ 0 โดยไม่เรียก previousMonth นอกช่วง
+- Boundary/read models อยู่ `src/lib/domain/models.ts`; สูตรรวม integer satang อยู่ `domain/totals.ts`; UI import จาก domain เท่านั้น. Dynamic queries ใช้ D1 prepared SQL เพื่อทำ batch/conditional read/write ชัดเจน; Drizzle schema/connection และ migrations เดิมคงเป็นฐาน
+- Desktop budget editor แทรกใน section เดิม; mobile ใช้ whole-month panel. Native dialog ใช้ focus trap/return ของ browser. MoneyInput ไม่จัด comma ระหว่างพิมพ์เพื่อคง caret และ composition; display read-only ใช้ formatMoney
+- Playwright เรียก compiled OpenNext Worker ผ่าน local workerd พร้อม assets จริงและ JWT สมมติที่ sign ใน test proxy เท่านั้น; ไม่มี env test bypass ใน application. ข้อจำกัด 200% CSS zoom/short viewport และ physical device ระบุใน verification

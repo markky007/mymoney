@@ -11,7 +11,7 @@ npm run db:migrate:local
 npm run dev
 ```
 
-เปิด http://127.0.0.1:3000 — ตอนนี้เป็น Phase 0 มีเพียงหน้าเตรียมระบบ ยังไม่มีหน้าจอจัดงบ
+เปิด http://127.0.0.1:3000 — Phase 1 มีหน้าเดือน รายการ และตั้งค่าแล้ว (ทุกหน้าต้องผ่าน Access). ครั้งแรกเลือกเงินเดือนและหมวดเอง แล้วตั้งงบหรือเริ่มบันทึกรายการได้
 
 **ถ้าเห็น 401:** แอปบังคับ Cloudflare Access แม้ในเครื่อง ไม่มีปุ่มข้าม login. ถ้าต้องการเปิดผ่าน browser ให้สร้าง Cloudflare Tunnel แบบมี hostname ของตัวเองชี้ไป `http://127.0.0.1:3000` แล้วสร้าง Access application ครอบ hostname นั้นโดย allow เฉพาะอีเมลคุณ. ตั้ง `.dev.vars` ให้ ACCESS_TEAM_DOMAIN เป็น team URL, ACCESS_AUDIENCE เป็น AUD ของ application, ACCESS_ALLOWED_EMAIL เป็นอีเมลคุณ และ APP_ORIGIN เป็น HTTPS URL ของ tunnel จากนั้น restart dev และเข้า URL ของ tunnel เพื่อ login (Tunnel นี้เปิดทางเข้ามายังเครื่องคุณผ่าน Access)
 
@@ -23,6 +23,17 @@ npm run test:integration
 npm run build:worker
 npm run test:worker
 ```
+
+ตรวจ MVP ใน Chromium ด้วยข้อมูลสมมติ (ต้อง build/bundle ก่อน):
+
+```sh
+npx playwright install chromium
+npm run build:worker
+npm run test:worker
+npm run test:browser
+```
+
+Browser tests ใช้ compiled Worker/D1 แยกในเครื่องที่ 127.0.0.1:3100 พร้อม test-only proxy/JWT; ไม่มี bypass ในแอปจริง และไม่เขียน fixtures ลง D1 dev/production. ภาพและข้อจำกัดดู [Phase 1 verification](verification.md)
 
 ทดสอบ runtime ใกล้ production: `npm run build:worker` แล้ว `npm run preview` เปิด http://127.0.0.1:8787 (ยังต้องมี Access JWT เช่นกัน)
 

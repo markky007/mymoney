@@ -1,6 +1,6 @@
-# Shared contracts — Phase 0
+# Shared contracts — Phase 0 / Phase 1
 
-สถานะ: baseline สำหรับ T07 เป็นต้นไป; endpoint ธุรกิจด้านล่างเป็น contract ที่จะ implement ใน task นั้น ไม่ใช่ API ที่เปิดใช้แล้ว ขณะนี้มี `/api/health` ที่ตรวจ Access และ D1 จริง
+สถานะ: T07–T22 implemented ใน local Workers runtime; endpoints ด้านล่างใช้งานกับ D1 จริงและผ่าน Access. Recurring/export/snapshot/history ยังเป็นงาน Phase 2/3. หลักฐานใน `docs/verification.md`
 
 ## Boundaries / ownership
 
@@ -49,3 +49,23 @@ Mutation success ให้ refetch selected month summary/list/budgets/income �
 Outer Worker guard ก่อน OpenNext image/assets routing; Next proxy ครอบทุก path รวม download/API; Route Handler และ server-page เรียก guard ซ้ำก่อนข้อมูล. JWT RS256 ใช้ issuer exact HTTPS team, audience, expiry และ required iat/sub/email; email ต้องตรง owner. ไม่เชื่อ Cf-Access-Authenticated-User-Email หรือ client-provided identity. JWKS cache ต่อ issuer ผ่าน jose
 
 ไม่มี local bypass หรือ test secret ในแอป. Synthetic key ใช้เฉพาะ tests; production ต้องตั้ง Access policy owner และทุก hostname, workers_dev=false, preview_urls=false, assets.run_worker_first=true. Mutation ต้องใช้ requireSameOrigin และ application/json; export ใน T23 guard เช่นเดียวกับ data. Scheduled handler T26 เรียก trusted internal service โดยตรง ไม่สร้าง route สาธารณะ
+
+## Phase 1 endpoint mapping (implemented)
+
+| Endpoint | Method / payload |
+| --- | --- |
+| `/api/settings` | GET → defaultSalarySatang/currency/timezone; PUT `{defaultSalarySatang}` ในหน่วย integer satang, 0 ได้; ไม่รับการเปลี่ยน currency/timezone; DB ว่างอ่าน default=0 โดยไม่สร้าง setting |
+| `/api/categories` | GET รวม archived + referenced flag; POST `{name,kind}` ชื่อ trim 1–100 code points |
+| `/api/categories/:id` | PUT `{name,kind}`; PATCH `{action:"archive"}`; DELETE `{}` เฉพาะไม่มี budget/transaction/template reference |
+| `/api/categories/reorder` | PUT `{ids:string[]}` ต้องเป็น permutation ของทุกหมวด; persisted replay อ่าน receipt ก่อนตรวจ collection ปัจจุบัน |
+| `/api/months/:month/prepare` | POST `{}` → `{month,initialized:true}`; marker/salary/budgets atomic ไม่มี recurring ใน Phase 1 |
+| `/api/months/:month` | GET → Summary ใน domain/models.ts; read อย่างเดียว ไม่ prepare |
+| `/api/months/:month/budgets` | PUT `{rows:[{categoryId,amountSatang}]}`; เขียนแถวที่ส่งพร้อมกันใน batch ไม่ลบแถวที่ไม่ได้ส่ง; ไม่รับหมวดซ้ำ; archived รับเฉพาะ budget ที่มีอยู่เดิม |
+| `/api/months/:month/salary` | PUT `{amountSatang}`; แก้ salary เดิมของเดือนที่ initialized, 0 ได้ |
+| `/api/transactions` | GET `month,type?,kind?,categoryId?`; POST TransactionInput ที่ไม่ใช่ salary; server lookup category kind |
+| `/api/transactions/:id` | PUT TransactionInput ที่ไม่ใช่ salary; DELETE `{}`; คืน month/previousMonth สำหรับ create/update |
+| `/api/setup` | GET → `{available}` (ยังไม่มีเดือน); POST `{month,defaultSalarySatang,categories:[{name,kind}]}` → `{month}`; setup ทั้งชุด atomic และ replay ได้ |
+
+ทุก mutation ใช้ Access + Origin/JSON + Idempotency-Key ตาม contract ข้างต้น รวม DELETE ที่ส่ง `{}`. Scope operation รวม resource ID; create ID derive จาก key ที่ validate แล้วจึง replay response ได้โดยไม่ต้องสร้าง ID ใหม่. Caller ถือ key ต่อ intent; success แล้ว refetch, error/timeout ใช้ key เดิมกับ payload เดิม
+
+Cross-month entry: UI ยืนยันก่อน แล้ว POST prepare ของ destination อย่างชัดเจนก่อน save. Entry API เองไม่ initialize เดือนที่ไม่มี marker และคืน CONFLICT ให้เปิดเดือนก่อน. หลังกดบันทึก refetch context ที่แสดง; ไม่มี cached summary ของ source/destination ที่ต้อง patch ยอดเอง. GET trend/history ต่อไปต้องไม่เรียก prepare

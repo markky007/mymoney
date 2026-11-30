@@ -1,9 +1,9 @@
 # MyMoney — Implementation task breakdown
 
 วันที่จัดทำ: 30 พฤศจิกายน 2026 (Asia/Bangkok)  
-สถานะล่าสุด: Phase 0 (T01–T06) DONE — 1 ธันวาคม 2026; Phase 1 เป็นต้นไปยังไม่เริ่ม
+สถานะล่าสุด: Phase 0 (T01–T06) DONE — 1 ธันวาคม 2026; Phase 1 (T07–T22) DONE — 1 ธันวาคม 2026; Phase 2 เป็นต้นไปยังไม่เริ่ม
 
-หลักฐานและ handoff: [docs/phase-0-verification.md](docs/phase-0-verification.md); decisions: [docs/decisions.md](docs/decisions.md); contracts: [docs/contracts.md](docs/contracts.md)
+หลักฐานและ handoff: [Phase 0](docs/phase-0-verification.md), [Phase 1](docs/verification.md); decisions: [docs/decisions.md](docs/decisions.md); contracts: [docs/contracts.md](docs/contracts.md)
 
 ## 1. ฐานข้อมูลของแผนและขอบเขต
 
@@ -166,112 +166,144 @@ docs/                            # decisions, contracts, setup และ release
 
 ## 6. Phase 1 — MVP: เดือน งบ รายได้ และรายการ
 
-### [ ] T07 — Settings service สำหรับเงินเดือนตั้งต้น
+### [x] T07 — Settings service สำหรับเงินเดือนตั้งต้น
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: Domain/Data · Depends: T04–T06; D04–D05 · Source: FR-3, FR-10
 - งานย่อย: อ่าน/แก้ default salary; อ่าน currency/timezone แบบคงที่; แยก default ออกจาก salary รายเดือน
 - ส่งมอบ: protected settings operations และ tests
 - ตรวจรับ: 0 ใช้ได้ตาม decision; เปลี่ยน default ไม่แก้ข้อมูลเดือนที่ initialize แล้ว; THB/Bangkok ไม่กลายเป็น feature หลายสกุลเงิน
 
-### [ ] T08 — Categories service และกฎประวัติ
+### [x] T08 — Categories service และกฎประวัติ
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: Domain/Data · Depends: T05, T06; D02–D03 · Source: FR-1; UX ข้อ 5.6, 10
 - งานย่อย: เพิ่ม/เปลี่ยนชื่อ/เรียง/Archive; validation kind; ตรวจ references ก่อนลบหรือเปลี่ยนชนิด; กำหนดการคืน archived history ใน query; จัดการ template ตาม D03
 - ส่งมอบ: category operations และ tests ที่มี historical data
 - ตรวจรับ: หมวดมี transaction ลบจริงไม่ได้; archived category ยัง join ข้อมูลย้อนหลังได้และไม่เติมเดือนใหม่; ไม่ทำงบ/template หายจากการลบหมวด; เปลี่ยนชื่อกระทบประวัติตาม schema ที่ตกลง
 
-### [ ] T09 — Initialize เดือนและคัดลอกงบอย่างปลอดภัย
+### [x] T09 — Initialize เดือนและคัดลอกงบอย่างปลอดภัย
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: Domain/Data · Depends: T07, T08; D04 · Source: FR-2–FR-4; UX ข้อ 6, 10
 - งานย่อย: ensure-month operation; copy งบ active จากเดือนก่อนปฏิทิน; default salary หนึ่งก้อน; initialization marker; นิยาม D1 atomicity/retry สำหรับการสร้างบางส่วน; แยก hook recurring สำหรับ Phase 2
 - ส่งมอบ: month service และ concurrent initialization tests
 - ตรวจรับ: เปิดเดือนซ้ำ/พร้อมกันไม่ซ้ำและไม่เขียนทับงบที่แก้แล้ว; ไม่มี carryover; salary 0 ไม่ถูกเติมกลับ; เดือนเว้นช่วงตาม D04; failure กลางทาง retry ได้โดยไม่ทับข้อมูลเดิม
 
-### [ ] T10 — Budgets, income และ transactions operations
+### [x] T10 — Budgets, income และ transactions operations
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: Domain/Data · Depends: T03–T09; D03, D05 · Source: FR-3–FR-5
 - งานย่อย: batch save งบเดือน; แก้ salary เดิม; CRUD extra/expense/saving; derive month จาก occurred_on; list/filter เดือน/หมวด/ประเภทและ stable sort; retry key; reconcile ยอดทั้งเดือนเมื่อย้ายวันข้ามเดือน
 - ส่งมอบ: protected operations/query adapters และ D1 integration tests
 - ตรวจรับ: งบเกิน salary บันทึกได้; filter totals ตรงข้อมูลที่กรองและแยก I/S/C; salary ไม่ซ้ำ; income ไม่มี category; kind/category สอดคล้อง; edit/delete ไม่กระทบเดือนอื่นโดยไม่ตั้งใจ; retry ไม่สร้าง duplicate; batch save ไม่ค้างครึ่งชุด
 
-### [ ] T11 — Design tokens และ typography
+### [x] T11 — Design tokens และ typography
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: UI · Depends: T02; D01 · Source: UX ข้อ 7
 - งานย่อย: สีตามบทบาท spacing radius type; self-host Noto Sans Thai weights ที่ใช้จริงพร้อม fallback; tabular numerals; reduced motion; ระบุ control/focus contrast
 - ส่งมอบ: global styles/tokens และหน้าหรือ fixture แสดง state ที่ใช้ตรวจ
 - ตรวจรับ: ค่าสอดคล้องทิศทางที่ยืนยัน; ไทยอ่านง่าย; normal text contrast ≥4.5:1 และ control/focus ≥3:1; ไม่ถือว่าผ่านทั้งแอปจนกว่าจะตรวจ T22/T33
 
-### [ ] T12 — UI primitives และ feedback states
+### [x] T12 — UI primitives และ feedback states
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: UI · Depends: T03, T11 · Source: UX ข้อ 7.4, 8–9
 - งานย่อย: field/button, ConfirmDialog, InlineNotice, EmptyState, skeleton/error; live region; focus trap/return; labels และ field errors
 - ส่งมอบ: `src/components/ui/` พร้อม default/disabled/loading/error ที่ใช้จริง
 - ตรวจรับ: keyboard ใช้ได้; submit ผิด focus ไปช่องแรก; destructive dialog ระบุรายการ; error ไม่พึ่ง toast; loading ไม่แสดงยอด 0 แทนข้อมูลที่ยังไม่มา
 
-### [ ] T13 — MoneyInput, DateField, CategorySelect และ EntryPanel
+### [x] T13 — MoneyInput, DateField, CategorySelect และ EntryPanel
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: UI · Depends: T04, T12; D05 · Source: UX ข้อ 5.3, 7.4
 - งานย่อย: decimal keyboard/caret; date validation; filter category ตาม kind; desktop side panel/mobile full page; draft dirty state และ cross-month notice
 - ส่งมอบ: shared entry components ที่รับ contract โดยไม่ผูก mock data
 - ตรวจรับ: ทศนิยม 2 หลักไม่เสียค่า; Thai IME ใช้ได้; keyboard/safe area ไม่บัง save; เปลี่ยนประเภทล้างหมวดที่ใช้ไม่ได้พร้อมแจ้ง; close draft มีการตัดสินใจก่อนทิ้ง
 
-### [ ] T14 — Monthly summary query และ domain totals
+### [x] T14 — Monthly summary query และ domain totals
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: Domain/Data · Depends: T09, T10 · Source: FR-4, FR-8(3); Spec ข้อ 6; UX ข้อ 4
 - งานย่อย: query งบ/actual รายหมวด; expense/saving totals; salary/extra; unallocated; remaining/over และ budget percentage; recent transactions
 - ส่งมอบ: summary service/read model และ formula tests
 - ตรวจรับ: S ไม่รวม saving/income; saving เกินแผนไม่ถูกจัดเป็นรายจ่ายเกินงบ; budget 0 ไม่หาร 0; unknown month ต่างจาก initialized month ที่ยอด 0
 
-### [ ] T15 — AppShell, routes และบริบทเดือนร่วม
+### [x] T15 — AppShell, routes และบริบทเดือนร่วม
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: UI · Depends: T03, T06, T09, T12; D01, D04 · Source: UX ข้อ 3, 6
 - งานย่อย: `/month?month=YYYY-MM`, `/transactions?month=YYYY-MM`, `/trends`, `/settings`; desktop sidebar/mobile bottom nav; MonthPicker; selected month/query params; ensure-month ก่อน query
 - ส่งมอบ: responsive navigation และ protected page shell
 - ตรวจรับ: Back/Forward คง context; link หมวดพกเดือน/หมวด; current-month shortcut; stale request ไม่แสดงยอดเดือนเก่าใต้ชื่อเดือนใหม่; initialization error retry ได้โดยไม่ทิ้ง draft
 
-### [ ] T16 — Settings UI และจัดการหมวด
+### [x] T16 — Settings UI และจัดการหมวด
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: UI · Depends: T07, T08, T12, T15; D02–D03 · Source: FR-1, FR-10; UX ข้อ 5.6
 - งานย่อย: default salary form; THB/timezone อ่านอย่างเดียว; category CRUD/archive; move up/down; archived badge และ explanatory copy
 - ส่งมอบ: settings ส่วนทั่วไป/หมวด เชื่อม service จริง
 - ตรวจรับ: reorder ใช้ keyboard/mobile ได้; backend error คง draft; archive ไม่ลบประวัติ; category kind restrictions สอดคล้อง server; เปลี่ยน default ไม่ทำให้ UI เดือนเก่าดูเหมือนเปลี่ยน salary
 
-### [ ] T17 — First-use flow
+### [x] T17 — First-use flow
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: UI · Depends: T09, T15, T16 · Source: UX ข้อ 6
 - งานย่อย: Access → salary → categories → budget → month; sample categories เลือกได้ก่อนสร้าง; ข้ามงบได้; รองรับ interrupted setup
 - ส่งมอบ: first-use flow บน DB ว่าง
 - ตรวจรับ: ไม่มีรายการ/snapshot สมมติใน production; salary 0 และข้ามงบยังเพิ่มรายการได้; reload setup ไม่สร้างข้อมูลซ้ำ
 
-### [ ] T18 — Budget editor และหน้าเดือน
+### [x] T18 — Budget editor และหน้าเดือน
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: UI · Depends: T10, T12, T14, T15, T17 · Source: FR-2, FR-4, FR-8(3); UX ข้อ 5.1–5.2
 - งานย่อย: MetricSummary, BudgetRow/Progress; desktop inline/mobile whole-month form; draft totals; saving แยกส่วน; income summary และ recent list
 - ส่งมอบ: `/month` ที่ใช้ข้อมูลจริงและบันทึกงบได้
 - ตรวจรับ: เห็นรายจ่าย/งบเหลือ/เก็บลงทุนตั้งแต่ส่วนแรก; รายได้เสริมไม่เปลี่ยน unallocated; เกินเงินเดือนบันทึกต่อได้; saving เกินแผนไม่แดง; dirty draft ก่อนเปลี่ยนเดือน; เดือนเก่าแก้ได้
 
-### [ ] T19 — เพิ่ม/แก้รายการและรายได้เดือน
+### [x] T19 — เพิ่ม/แก้รายการและรายได้เดือน
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: UI · Depends: T10, T13, T15, T18 · Source: FR-3, FR-5; UX ข้อ 5.3
 - งานย่อย: expense/saving/extra form; salary แก้ผ่านส่วนรายได้; cross-month confirmation; pending/retry; invalidate summary/list/source และ destination month หลังแก้วัน
 - ส่งมอบ: entry flow จากหน้าต้นทางในหนึ่งการกด
 - ตรวจรับ: ข้อมูลผิดไม่หาย; response สูญหาย retry ไม่ซ้ำ; เปลี่ยนเดือนของรายการแจ้งก่อน save; กลับหน้าต้นทางคง filter; ไม่สร้าง salary ผ่านฟอร์ม extra
 
-### [ ] T20 — Transaction list, filters และ delete
+### [x] T20 — Transaction list, filters และ delete
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: UI · Depends: T10, T12, T15, T19 · Source: FR-5; UX ข้อ 5.4
 - งานย่อย: desktop table/mobile list; filter เดือน/ประเภท/หมวดเดียว; separate totals I/S/C; stable ordering; edit/detail; confirm delete
 - ส่งมอบ: `/transactions` เชื่อมข้อมูลจริงและ query parameters
 - ตรวจรับ: no-data กับ no-filter-results ต่างกัน; เปลี่ยนประเภทไม่ค้างหมวดที่ใช้ไม่ได้; ลบแล้ว list/summary อัปเดต; ไม่ต้อง swipe เพื่อเข้าถึง action; archived history ยังค้นเจอ
 
-### [ ] T21 — MVP domain และ D1 regression gate
+### [x] T21 — MVP domain และ D1 regression gate
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: Validation · Depends: T06–T10, T14 · Source: Spec FR-1–FR-5, ข้อ 6–8
 - งานย่อย: ตรวจ invariant และ tests จาก domain tasks; เพิ่มเฉพาะช่องว่างที่เสี่ยง เช่น concurrent init, cross-month edit, lost-response retry และ historical archive
 - ส่งมอบ: ผลตรวจพร้อมคำสั่งจริงและ bug tasks หากพบ
 - ตรวจรับ: constraints, totals, salary uniqueness, date boundaries และ idempotency ผ่านกับ local D1; ไม่ใช้ mock อย่างเดียวเป็นหลักฐาน
 
-### [ ] T22 — MVP end-to-end และ responsive gate
+### [x] T22 — MVP end-to-end และ responsive gate
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 1 verification](docs/verification.md)
 
 - Owner: Validation · Depends: T11–T21 · Source: UX ข้อ 6, 8–9, 11
 - งานย่อย: first use → budget → income → expense/saving → filter/edit/delete → เปิดเดือนใหม่/ย้อนหลัง; error/retry/session expiry; visual desktop/mobile และ keyboard

@@ -1,0 +1,82 @@
+"use client";
+import { createContext, useContext, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { api } from "@/lib/client/api";
+import type { Category } from "@/lib/domain/models";
+
+const FieldErrors = createContext<Record<string, string>>({});
+export class FieldError extends Error {
+  constructor(public field: string, message: string) { super(message); }
+}
+export function FieldMessage({ name }: { name: string }) {
+  const errors = useContext(FieldErrors);
+  return errors[name] ? <small className="negative" id={`field-error-${name}`}>{errors[name]}</small> : null;
+}
+
+export function Notice({ children, error = false }: { children: ReactNode; error?: boolean }) {
+  return <div className={`notice${error ? " error" : ""}`} role={error ? "alert" : "status"}>{children}{error && typeof children === "string" && children.includes("เข้าสู่ระบบ") && <p><a href="/month" target="_blank" rel="noreferrer">เข้าสู่ระบบอีกครั้งในแท็บใหม่</a> แล้วกลับมาลองบันทึกต่อ</p>}</div>;
+}
+export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
+  return <div className="empty"><h2>{title}</h2>{children && <p>{children}</p>}</div>;
+}
+export function Loading() { return <div className="loading" role="status" aria-label="กำลังโหลดข้อมูล"><div /><div /><div /><span>กำลังโหลดข้อมูล…</span></div>; }
+export function MoneyInput({ label = "จำนวนเงิน (บาท)", value, onChange, ...props }: { label?: string; value: string; onChange: (value: string) => void; name?: string; required?: boolean; disabled?: boolean }) {
+  const id = useId(), errors = useContext(FieldErrors), name = props.name ?? "amountSatang";
+  return <label htmlFor={id}>{label}<input {...props} name={name} aria-invalid={!!errors[name]} id={id} inputMode="decimal" type="text" value={value} onChange={event => onChange(event.target.value)} autoComplete="off" aria-describedby={`${id}-help${errors[name] ? ` field-error-${name}` : ""}`} />
+    <small id={`${id}-help`}>ทศนิยมไม่เกิน 2 ตำแหน่ง · สูงสุด 99,999,999.99 บาท</small><FieldMessage name={name} /></label>;
+}
+export function DateField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const id = useId();
+  return <label htmlFor={id}>วันที่ (ค.ศ.)<input id={id} name="occurredOn" type="date" min="1000-01-01" max="9999-12-31" required value={value} onChange={event => onChange(event.target.value)} /></label>;
+}
+export function CategorySelect({ categories, kind, value, onChange, originalId }: { categories: Category[]; kind: string; value: string; onChange: (value: string) => void; originalId?: string | null }) {
+  const id = useId();
+  const choices = categories.filter(c => c.kind === kind && (!c.archivedAt || c.id === originalId));
+  return <label htmlFor={id}>หมวด<select id={id} name="categoryId" required value={value} onChange={event => onChange(event.target.value)}><option value="">เลือกหมวด</option>{choices.map(c => <option key={c.id} value={c.id}>{c.name}{c.archivedAt ? " (เก็บถาวร)" : ""}</option>)}</select>{choices.length === 0 && <small>เพิ่มหมวดได้ในหน้าตั้งค่า</small>}</label>;
+}
+export function Modal({ title, children, onClose, panel = false, pending = false }: { title: string; children: ReactNode; onClose: () => void; panel?: boolean; pending?: boolean }) {
+  const ref = useRef<HTMLDialogElement>(null), id = useId();
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null, viewport = window.visualViewport;
+    function resize() {
+      if (!ref.current || !viewport) return;
+      ref.current.style.maxHeight = `${viewport.height}px`;
+      if (panel) { ref.current.style.height = `${viewport.height}px`; ref.current.style.top = `${viewport.offsetTop}px`; }
+    }
+    ref.current?.showModal(); resize(); viewport?.addEventListener("resize", resize);
+    return () => { viewport?.removeEventListener("resize", resize); previous?.focus(); };
+  }, [panel]);
+  return <dialog ref={ref} className={panel ? "entry-panel" : ""} aria-labelledby={id} onCancel={event => { event.preventDefault(); if (!pending) onClose(); }}><header className="dialog-head"><h2 id={id}>{title}</h2><button type="button" onClick={onClose} disabled={pending}>ปิด</button></header>{children}</dialog>;
+}
+export function ConfirmDialog({ title, children, onConfirm, onClose, pending }: { title: string; children: ReactNode; onConfirm: () => void; onClose: () => void; pending?: boolean }) {
+  return <Modal title={title} onClose={onClose} pending={pending}><div>{children}</div><div className="actions"><button onClick={onClose} disabled={pending}>ยกเลิก</button><button className="danger" onClick={onConfirm} disabled={pending}>{pending ? "กำลังดำเนินการ…" : "ยืนยัน"}</button></div></Modal>;
+}
+export function useMutation() {
+  const [pending, setPending] = useState(false), [error, setError] = useState("");
+  const intent = useRef<{ payload: string; key: string } | null>(null);
+  const lock = useRef(false);
+  async function run(path: string, method: string, body: unknown, onSuccess: () => void | Promise<void>) {
+    if (lock.current) return;
+    const payload = JSON.stringify({ path, method, body });
+    if (intent.current?.payload !== payload) intent.current = { payload, key: crypto.randomUUID() };
+    lock.current = true; setPending(true); setError("");
+    try { await api(path, { method, body, key: intent.current.key }); intent.current = null; await onSuccess(); }
+    catch (error) { setError(error instanceof Error ? error.message : "ยังบันทึกไม่ได้ ข้อมูลที่กรอกยังอยู่"); }
+    finally { lock.current = false; setPending(false); }
+  }
+  return { run, pending, error, setError };
+}
+export function Form({ children, submit, className = "" }: { children: ReactNode; submit: (form: HTMLFormElement) => Promise<void> | void; className?: string }) {
+  const [error, setError] = useState(""), [fields, setFields] = useState<Record<string, string>>({});
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); const form = event.currentTarget;
+    setError(""); setFields({});
+    try { await submit(form); } catch (error) {
+      const field = error instanceof FieldError ? error.field : "amountSatang";
+      const message = (error as Error).message;
+      setError(message); setFields({ [field]: message });
+      const control = form.elements.namedItem(field) as HTMLElement | null;
+      (control ?? form.querySelector<HTMLElement>("input,select,textarea"))?.focus();
+    }
+  }
+  return <FieldErrors.Provider value={fields}><form className={className} onSubmit={onSubmit}>{error && <Notice error>{error}</Notice>}{children}</form></FieldErrors.Provider>;
+}
