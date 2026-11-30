@@ -1,0 +1,561 @@
+{
+  "id": "5a8f008b-0ef9-456b-95fd-47c3a0f25bd3",
+  "prevId": "50a91712-d5e2-4059-a202-fb12c86b8a90",
+  "version": "6",
+  "dialect": "sqlite",
+  "tables": {
+    "budgets": {
+      "name": "budgets",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "month": {
+          "name": "month",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_satang": {
+          "name": "amount_satang",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "budget_month_category": {
+          "name": "budget_month_category",
+          "columns": [
+            "month",
+            "category_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "budgets_month_months_month_fk": {
+          "name": "budgets_month_months_month_fk",
+          "tableFrom": "budgets",
+          "columnsFrom": [
+            "month"
+          ],
+          "tableTo": "months",
+          "columnsTo": [
+            "month"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "budgets_category_id_categories_id_fk": {
+          "name": "budgets_category_id_categories_id_fk",
+          "tableFrom": "budgets",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "tableTo": "categories",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "budget_amount": {
+          "name": "budget_amount",
+          "value": "typeof(\"budgets\".\"amount_satang\") = 'integer' AND \"budgets\".\"amount_satang\" BETWEEN 0 AND 9999999999"
+        }
+      }
+    },
+    "categories": {
+      "name": "categories",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "category_kind": {
+          "name": "category_kind",
+          "value": "\"categories\".\"kind\" IN ('expense','saving')"
+        },
+        "category_name": {
+          "name": "category_name",
+          "value": "length(trim(\"categories\".\"name\")) BETWEEN 1 AND 100"
+        }
+      }
+    },
+    "months": {
+      "name": "months",
+      "columns": {
+        "month": {
+          "name": "month",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "initialized_at": {
+          "name": "initialized_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "month_key": {
+          "name": "month_key",
+          "value": "length(\"months\".\"month\") = 7 AND \"months\".\"month\" GLOB '[1-9][0-9][0-9][0-9]-[0-1][0-9]' AND substr(\"months\".\"month\",6,2) BETWEEN '01' AND '12'"
+        }
+      }
+    },
+    "mutation_receipts": {
+      "name": "mutation_receipts",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "operation": {
+          "name": "operation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_hash": {
+          "name": "request_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "response_json": {
+          "name": "response_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "receipt_json": {
+          "name": "receipt_json",
+          "value": "json_valid(\"mutation_receipts\".\"response_json\")"
+        }
+      }
+    },
+    "portfolio_snapshots": {
+      "name": "portfolio_snapshots",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "month": {
+          "name": "month",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "value_satang": {
+          "name": "value_satang",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
+        }
+      },
+      "indexes": {
+        "portfolio_snapshots_month_unique": {
+          "name": "portfolio_snapshots_month_unique",
+          "columns": [
+            "month"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "snapshot_month": {
+          "name": "snapshot_month",
+          "value": "length(\"portfolio_snapshots\".\"month\") = 7 AND \"portfolio_snapshots\".\"month\" GLOB '[1-9][0-9][0-9][0-9]-[0-1][0-9]' AND substr(\"portfolio_snapshots\".\"month\",6,2) BETWEEN '01' AND '12'"
+        },
+        "snapshot_value": {
+          "name": "snapshot_value",
+          "value": "typeof(\"portfolio_snapshots\".\"value_satang\") = 'integer' AND \"portfolio_snapshots\".\"value_satang\" BETWEEN 0 AND 9999999999"
+        },
+        "snapshot_note": {
+          "name": "snapshot_note",
+          "value": "length(\"portfolio_snapshots\".\"note\") <= 500"
+        }
+      }
+    },
+    "recurring_templates": {
+      "name": "recurring_templates",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_satang": {
+          "name": "amount_satang",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "day_of_month": {
+          "name": "day_of_month",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
+        },
+        "active": {
+          "name": "active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "recurring_templates_category_id_categories_id_fk": {
+          "name": "recurring_templates_category_id_categories_id_fk",
+          "tableFrom": "recurring_templates",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "tableTo": "categories",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "template_amount": {
+          "name": "template_amount",
+          "value": "typeof(\"recurring_templates\".\"amount_satang\") = 'integer' AND \"recurring_templates\".\"amount_satang\" BETWEEN 1 AND 9999999999"
+        },
+        "template_day": {
+          "name": "template_day",
+          "value": "typeof(\"recurring_templates\".\"day_of_month\") = 'integer' AND \"recurring_templates\".\"day_of_month\" BETWEEN 1 AND 31"
+        },
+        "template_active": {
+          "name": "template_active",
+          "value": "\"recurring_templates\".\"active\" IN (0,1)"
+        },
+        "template_note": {
+          "name": "template_note",
+          "value": "length(\"recurring_templates\".\"note\") <= 500"
+        }
+      }
+    },
+    "settings": {
+      "name": "settings",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "value": {
+          "name": "value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "settings_default_salary": {
+          "name": "settings_default_salary",
+          "value": "\"settings\".\"key\" = 'default_salary_satang' AND length(\"settings\".\"value\") BETWEEN 1 AND 10 AND \"settings\".\"value\" NOT GLOB '*[^0-9]*' AND (\"settings\".\"value\" = '0' OR substr(\"settings\".\"value\",1,1) != '0') AND CAST(\"settings\".\"value\" AS INTEGER) BETWEEN 0 AND 9999999999"
+        }
+      }
+    },
+    "transactions": {
+      "name": "transactions",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "income_kind": {
+          "name": "income_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "amount_satang": {
+          "name": "amount_satang",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "occurred_on": {
+          "name": "occurred_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "month": {
+          "name": "month",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
+        },
+        "recurring_template_id": {
+          "name": "recurring_template_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "salary_per_month": {
+          "name": "salary_per_month",
+          "columns": [
+            "month"
+          ],
+          "where": "\"transactions\".\"type\" = 'income' AND \"transactions\".\"income_kind\" = 'salary'",
+          "isUnique": true
+        },
+        "recurring_per_month": {
+          "name": "recurring_per_month",
+          "columns": [
+            "recurring_template_id",
+            "month"
+          ],
+          "isUnique": true
+        },
+        "transaction_month_category": {
+          "name": "transaction_month_category",
+          "columns": [
+            "month",
+            "category_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "transactions_category_id_categories_id_fk": {
+          "name": "transactions_category_id_categories_id_fk",
+          "tableFrom": "transactions",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "tableTo": "categories",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "transactions_month_months_month_fk": {
+          "name": "transactions_month_months_month_fk",
+          "tableFrom": "transactions",
+          "columnsFrom": [
+            "month"
+          ],
+          "tableTo": "months",
+          "columnsTo": [
+            "month"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "transactions_recurring_template_id_recurring_templates_id_fk": {
+          "name": "transactions_recurring_template_id_recurring_templates_id_fk",
+          "tableFrom": "transactions",
+          "columnsFrom": [
+            "recurring_template_id"
+          ],
+          "tableTo": "recurring_templates",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "transaction_relation": {
+          "name": "transaction_relation",
+          "value": "(\"transactions\".\"type\" = 'income' AND \"transactions\".\"income_kind\" IS NOT NULL AND \"transactions\".\"income_kind\" IN ('salary','extra') AND \"transactions\".\"category_id\" IS NULL AND \"transactions\".\"recurring_template_id\" IS NULL) OR (\"transactions\".\"type\" = 'expense' AND \"transactions\".\"income_kind\" IS NULL AND \"transactions\".\"category_id\" IS NOT NULL)"
+        },
+        "transaction_amount": {
+          "name": "transaction_amount",
+          "value": "typeof(\"transactions\".\"amount_satang\") = 'integer' AND \"transactions\".\"amount_satang\" BETWEEN 0 AND 9999999999 AND (\"transactions\".\"amount_satang\" > 0 OR (\"transactions\".\"type\" = 'income' AND \"transactions\".\"income_kind\" = 'salary'))"
+        },
+        "transaction_date": {
+          "name": "transaction_date",
+          "value": "length(\"transactions\".\"occurred_on\") = 10 AND \"transactions\".\"occurred_on\" GLOB '[1-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]' AND date(\"transactions\".\"occurred_on\", '+0 days') IS NOT NULL AND date(\"transactions\".\"occurred_on\", '+0 days') = \"transactions\".\"occurred_on\" AND \"transactions\".\"month\" = substr(\"transactions\".\"occurred_on\",1,7)"
+        },
+        "transaction_note": {
+          "name": "transaction_note",
+          "value": "length(\"transactions\".\"note\") <= 500"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}
