@@ -690,3 +690,20 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
   .month-loading .hero-stats > div { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
   .month-loading .hero-stats > div > i:last-child { grid-column: 2; }
 }
+
+/* Shared native-select sizing: WebKit ignores min-height on native menulists. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: var(--control-height);
+  padding-right: var(--space-10);
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right calc(var(--space-4) + var(--space-1-5)) center, right var(--space-4) center;
+  background-size: var(--space-1-5) var(--space-1-5);
+  background-repeat: no-repeat;
+}
+@media (max-width: 767px) {
+  select { height: var(--control-height-mobile); }
+  .filters { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .filters label { min-width: 0; }
+}
