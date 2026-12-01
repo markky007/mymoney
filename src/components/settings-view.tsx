@@ -136,7 +136,7 @@ export function SettingsView({
           </dl>
         </section>
       ) : (
-        <section className="surface">
+        <section className="surface categories-panel">
           <SectionHead title="หมวดงบของคุณ" description="การเปลี่ยนชื่อสะท้อนในประวัติ หมวดที่มีประวัติให้เก็บถาวรแทนการลบ" action={
             <button
               className="primary"
