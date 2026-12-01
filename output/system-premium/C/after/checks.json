@@ -1,0 +1,1166 @@
+[
+  {
+    "name": "expense",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 48
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "portfolio",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 48
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "expense",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "portfolio",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "expense",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "portfolio",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "expense",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 48
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "portfolio",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 48
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "expense",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "portfolio",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "expense",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ],
+    "tableAlternative": true
+  },
+  {
+    "name": "portfolio",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ],
+    "tableAlternative": true
+  }
+]

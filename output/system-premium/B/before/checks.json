@@ -1,0 +1,2462 @@
+[
+  {
+    "name": "entry-add",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-edit",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI · ค่าอาหาร",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "budget",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกงบ",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "salary",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือน",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-add",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ใช้จ่ายเก็บ/ลงทุน",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-edit",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "archive",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "delete",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-add",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-edit",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI · ค่าอาหาร",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "budget",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกงบ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "salary",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-add",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ใช้จ่ายเก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-edit",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "archive",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "delete",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-add",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-edit",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI · ค่าอาหาร",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "budget",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกงบ",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "salary",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-add",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ใช้จ่ายเก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-edit",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "archive",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "delete",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-add",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-edit",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI · ค่าอาหาร",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "budget",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกงบ",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "salary",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือน",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-add",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ใช้จ่ายเก็บ/ลงทุน",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-edit",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 48
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "archive",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "delete",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-add",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-edit",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI · ค่าอาหาร",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "budget",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกงบ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "salary",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-add",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ใช้จ่ายเก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-edit",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "archive",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "delete",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-add",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "entry-edit",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่มที่พักแ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI · ค่าอาหาร",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการ",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "budget",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกงบ",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "salary",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-add",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ใช้จ่ายเก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "category-edit",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกหมวด",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "archive",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  },
+  {
+    "name": "delete",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ยืนยัน",
+        "height": 44
+      }
+    ],
+    "fits": true,
+    "focusTrap": true,
+    "actionReachable": true,
+    "scrollLocked": false,
+    "escClosed": true,
+    "focusReturned": true
+  }
+]

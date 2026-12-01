@@ -1,0 +1,81 @@
+{
+  "baseline": "8dccd57",
+  "changedSourceFiles": [
+    "src/app/globals.css",
+    "src/components/export-panel.tsx",
+    "src/components/finance-app.tsx",
+    "src/components/first-use.tsx",
+    "src/components/recurring-panel.tsx",
+    "src/components/settings-view.tsx",
+    "src/components/snapshot-form.tsx",
+    "src/components/trends/chart-with-table.tsx",
+    "src/components/trends/trends-view.tsx",
+    "src/components/ui/controls.tsx"
+  ],
+  "outsideUI": [],
+  "checks": [
+    {
+      "path": "src/components/export-panel.tsx",
+      "hooksUnchanged": true,
+      "handlersUnchanged": true,
+      "chartCalculationsUnchanged": true,
+      "componentSetupUnchanged": true
+    },
+    {
+      "path": "src/components/finance-app.tsx",
+      "hooksUnchanged": true,
+      "handlersUnchanged": true,
+      "chartCalculationsUnchanged": true,
+      "componentSetupUnchanged": true
+    },
+    {
+      "path": "src/components/first-use.tsx",
+      "hooksUnchanged": true,
+      "handlersUnchanged": true,
+      "chartCalculationsUnchanged": true,
+      "componentSetupUnchanged": true
+    },
+    {
+      "path": "src/components/recurring-panel.tsx",
+      "hooksUnchanged": true,
+      "handlersUnchanged": true,
+      "chartCalculationsUnchanged": true,
+      "componentSetupUnchanged": true
+    },
+    {
+      "path": "src/components/settings-view.tsx",
+      "hooksUnchanged": true,
+      "handlersUnchanged": true,
+      "chartCalculationsUnchanged": true,
+      "componentSetupUnchanged": true
+    },
+    {
+      "path": "src/components/snapshot-form.tsx",
+      "hooksUnchanged": true,
+      "handlersUnchanged": true,
+      "chartCalculationsUnchanged": true,
+      "componentSetupUnchanged": true
+    },
+    {
+      "path": "src/components/trends/chart-with-table.tsx",
+      "hooksUnchanged": true,
+      "handlersUnchanged": true,
+      "chartCalculationsUnchanged": true,
+      "componentSetupUnchanged": true
+    },
+    {
+      "path": "src/components/trends/trends-view.tsx",
+      "hooksUnchanged": true,
+      "handlersUnchanged": true,
+      "chartCalculationsUnchanged": true,
+      "componentSetupUnchanged": true
+    },
+    {
+      "path": "src/components/ui/controls.tsx",
+      "hooksUnchanged": true,
+      "handlersUnchanged": true,
+      "chartCalculationsUnchanged": true,
+      "componentSetupUnchanged": true
+    }
+  ]
+}

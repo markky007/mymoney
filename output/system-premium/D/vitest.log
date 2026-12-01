@@ -1,0 +1,13 @@
+
+> mymoney@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/mexz/Documents/Freelance/MyMoney
+
+
+ Test Files  8 passed (8)
+      Tests  49 passed (49)
+   Start at  16:03:18
+   Duration  205ms (import 44%, tests 35%, transform 14%, worker 7%)
+

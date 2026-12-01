@@ -1,0 +1,11 @@
+
+ ⛅️ wrangler 4.169.1
+────────────────────
+✨ Read 79 files from the assets directory /Users/mexz/Documents/Freelance/MyMoney/.open-next/assets
+Total Upload: 6081.05 KiB / gzip: 1243.95 KiB
+Your Worker has access to the following bindings:
+Binding                   Resource         
+env.DB (mymoney)          D1 Database      
+env.ASSETS                Assets           
+
+--dry-run: exiting now.

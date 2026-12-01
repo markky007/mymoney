@@ -1,0 +1,278 @@
+[
+  {
+    "state": "main-loading",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "transactions-loading",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "settings-loading",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "trend-loading",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "recurring-loading",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "snapshot-loading",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "main-error",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "trend-error",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "recurring-error",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "snapshot-error",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "month-empty",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "transactions-empty",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "transactions-filtered-empty",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "categories-empty",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "recurring-empty",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "trend-empty",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "money-validation",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "snapshot-validation",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "category-validation",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "entry-validation",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "onboarding-validation",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "export-pending",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "export-error",
+    "theme": "light",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "main-loading",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "transactions-loading",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "settings-loading",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "trend-loading",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "recurring-loading",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "snapshot-loading",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "main-error",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "trend-error",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "recurring-error",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "snapshot-error",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "month-empty",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "transactions-empty",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "transactions-filtered-empty",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "categories-empty",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "recurring-empty",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "trend-empty",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "money-validation",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "snapshot-validation",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "category-validation",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "entry-validation",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "onboarding-validation",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "export-pending",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  },
+  {
+    "state": "export-error",
+    "theme": "dark",
+    "overflow": false,
+    "shared": true
+  }
+]

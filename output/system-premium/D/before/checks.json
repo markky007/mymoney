@@ -1,0 +1,1154 @@
+[
+  {
+    "name": "general",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "recurring-editor",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 48
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่ม · ใช้จ",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI",
+        "height": 104
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 60.390625
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการประจำ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "general",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "recurring-editor",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่ม · ใช้จ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI",
+        "height": 104
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 60.390625
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "general",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "recurring-editor",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่ม · ใช้จ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI",
+        "height": 104
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 60.390625
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "general",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "recurring-editor",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 48
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่ม · ใช้จ",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI",
+        "height": 104
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 60.390625
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการประจำ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "general",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "recurring-editor",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่ม · ใช้จ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI",
+        "height": 104
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 60.390625
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "general",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "recurring-editor",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "เลือกหมวดอาหารและเครื่องดื่ม · ใช้จ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "ข้อมูลสมมติสำหรับตรวจ UI",
+        "height": 104
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 60.390625
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  }
+]

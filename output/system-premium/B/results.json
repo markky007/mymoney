@@ -1,0 +1,9 @@
+{
+  "lint": "pass",
+  "typecheck": "pass",
+  "vitest": "pass",
+  "d1": "pass",
+  "build": "pass",
+  "worker": "known history assertion",
+  "playwright": "8 passed; known trends heading"
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "name": "onboarding",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เริ่มใช้งาน · ตั้งงบภายหลังได้",
+        "height": 48
+      }
+    ]
+  },
+  {
+    "name": "onboarding",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เริ่มใช้งาน · ตั้งงบภายหลังได้",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "onboarding",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เริ่มใช้งาน · ตั้งงบภายหลังได้",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "onboarding",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เริ่มใช้งาน · ตั้งงบภายหลังได้",
+        "height": 48
+      }
+    ]
+  },
+  {
+    "name": "onboarding",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เริ่มใช้งาน · ตั้งงบภายหลังได้",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "onboarding",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เริ่มใช้งาน · ตั้งงบภายหลังได้",
+        "height": 44
+      }
+    ]
+  }
+]

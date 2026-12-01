@@ -1,0 +1,158 @@
+[
+  {
+    "batch": "A",
+    "blocks": "Categories and recurring displays; SectionHead; approved rows",
+    "files": [
+      "src/components/settings-view.tsx",
+      "src/components/recurring-panel.tsx",
+      "src/app/globals.css"
+    ],
+    "commits": [
+      "7d16019",
+      "f3276f9"
+    ],
+    "before": 12,
+    "after": 12,
+    "minTouch": 44,
+    "results": {
+      "lint": "pass",
+      "typecheck": "pass",
+      "vitest": "pass",
+      "d1": "pass",
+      "build": "pass",
+      "worker": "known history assertion",
+      "playwright": "8 passed; known trends heading"
+    }
+  },
+  {
+    "batch": "B",
+    "blocks": "All native dialogs; sticky actions/header; document scroll lock",
+    "files": [
+      "DESIGN.md",
+      "src/app/globals.css"
+    ],
+    "commits": [
+      "c6e7fc2",
+      "ef43a73"
+    ],
+    "before": 48,
+    "after": 48,
+    "minTouch": 44,
+    "results": {
+      "lint": "pass",
+      "typecheck": "pass",
+      "vitest": "pass",
+      "d1": "pass",
+      "build": "pass",
+      "worker": "known history assertion",
+      "playwright": "8 passed; known trends heading"
+    }
+  },
+  {
+    "batch": "C",
+    "blocks": "Expense/portfolio charts; non-color marks; exact tables; snapshot surface",
+    "files": [
+      "src/components/trends/chart-with-table.tsx",
+      "src/components/snapshot-form.tsx",
+      "src/app/globals.css"
+    ],
+    "commits": [
+      "afb02ce"
+    ],
+    "before": 12,
+    "after": 12,
+    "minTouch": 44,
+    "results": {
+      "lint": "pass",
+      "typecheck": "pass",
+      "vitest": "pass",
+      "d1": "pass",
+      "build": "pass",
+      "worker": "known history assertion",
+      "playwright": "8 passed; known trends heading"
+    }
+  },
+  {
+    "batch": "D",
+    "blocks": "Settings/recurring forms; primary JSON export; shared form measure",
+    "files": [
+      "src/components/recurring-panel.tsx",
+      "src/components/export-panel.tsx",
+      "src/components/ui/controls.tsx",
+      "src/app/globals.css",
+      "DESIGN.md"
+    ],
+    "commits": [
+      "479bd80",
+      "d533a2e",
+      "d6aeab3"
+    ],
+    "before": 12,
+    "after": 12,
+    "minTouch": 44,
+    "results": {
+      "lint": "pass",
+      "typecheck": "pass",
+      "vitest": "pass",
+      "d1": "pass",
+      "build": "pass",
+      "worker": "known history assertion",
+      "playwright": "8 passed; known trends heading"
+    }
+  },
+  {
+    "batch": "E",
+    "blocks": "Onboarding; chart/settings/category/recurring skeletons; shared feedback",
+    "files": [
+      "src/components/first-use.tsx",
+      "src/components/finance-app.tsx",
+      "src/components/trends/trends-view.tsx",
+      "src/components/trends/chart-with-table.tsx",
+      "src/components/snapshot-form.tsx",
+      "src/components/recurring-panel.tsx",
+      "src/components/ui/controls.tsx",
+      "src/app/globals.css"
+    ],
+    "commits": [
+      "603f0a9"
+    ],
+    "before": 6,
+    "after": 6,
+    "minTouch": 46,
+    "results": {
+      "lint": "pass",
+      "typecheck": "pass",
+      "vitest": "pass",
+      "d1": "pass",
+      "build": "pass",
+      "worker": "known history assertion",
+      "playwright": "8 passed; known trends heading"
+    }
+  },
+  {
+    "batch": "F",
+    "blocks": "Invalid/hover/focus/disabled/reduced-motion; unique error associations",
+    "files": [
+      "src/app/globals.css",
+      "src/components/ui/controls.tsx",
+      "DESIGN.md"
+    ],
+    "commits": [
+      "302d61e",
+      "a868f94",
+      "ec7a3b9"
+    ],
+    "before": 36,
+    "after": 36,
+    "minTouch": 44,
+    "results": {
+      "lint": "pass",
+      "typecheck": "pass",
+      "vitest": "pass",
+      "d1": "pass",
+      "build": "pass",
+      "worker": "known history assertion",
+      "playwright": "8 passed; known trends heading"
+    }
+  }
+]

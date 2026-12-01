@@ -1,0 +1,87 @@
+
+> mymoney@0.1.0 build:worker
+> opennextjs-cloudflare build
+
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+App directory: /Users/mexz/Documents/Freelance/MyMoney
+Next.js version : 16.4.6
+@opennextjs/cloudflare version: 1.20.19
+@opennextjs/aws version: 4.2.1
+workerd compatibility_date: 2026-11-30
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+
+> mymoney@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 14ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1307ms
+  Running TypeScript ...
+  Finished TypeScript in 1402ms ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/7) ...
+  Generating static pages using 9 workers (1/7) 
+  Generating static pages using 9 workers (3/7) 
+  Generating static pages using 9 workers (5/7) 
+✓ Generating static pages using 9 workers (7/7) in 50ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/categories
+├ ƒ /api/categories/[id]
+├ ƒ /api/categories/reorder
+├ ƒ /api/export
+├ ƒ /api/health
+├ ƒ /api/months/[month]
+├ ƒ /api/months/[month]/budgets
+├ ƒ /api/months/[month]/prepare
+├ ƒ /api/months/[month]/salary
+├ ƒ /api/months/[month]/snapshot
+├ ƒ /api/recurring
+├ ƒ /api/recurring/[id]
+├ ƒ /api/settings
+├ ƒ /api/setup
+├ ƒ /api/transactions
+├ ƒ /api/transactions/[id]
+├ ƒ /api/trends
+├ ƒ /month
+├ ƒ /settings
+├ ƒ /transactions
+└ ƒ /trends
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand
+
+WARN Node.js middleware support is experimental in cloudflare, and not officially maintained by OpenNext maintainers. Use at your own risk.
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling Node.js middleware...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 2.511s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+[35mWorker saved in `.open-next/worker.js` 🚀
+[0m
+OpenNext build complete.

@@ -1,0 +1,26 @@
+[
+  {
+    "theme": "light",
+    "ids": [
+      "field-error-amountSatang",
+      "field-error-amountSatang"
+    ],
+    "unique": false,
+    "associations": [
+      true,
+      false
+    ]
+  },
+  {
+    "theme": "dark",
+    "ids": [
+      "field-error-amountSatang",
+      "field-error-amountSatang"
+    ],
+    "unique": false,
+    "associations": [
+      true,
+      false
+    ]
+  }
+]
