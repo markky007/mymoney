@@ -1,0 +1,998 @@
+[
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "width": 390,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "controls": [
+      {
+        "name": "เลือกเดือน (ค.ศ.)",
+        "tag": "INPUT",
+        "height": 48
+      },
+      {
+        "name": "เดือนปัจจุบัน",
+        "tag": "BUTTON",
+        "height": 46
+      },
+      {
+        "name": "เพิ่มรายการ",
+        "tag": "BUTTON",
+        "height": 48
+      },
+      {
+        "name": "ประเภททุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "หมวดทุกหมวดอาหารและเครื่องดื่มที่พักและสาธารณูปโภคเดินทางช้อปปิ้งและพักผ่อนเงินสำรองฉุกเฉินลงทุนระยะยาว",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "ล้างตัวกรอง",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      }
+    ],
+    "money": [
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "width": 768,
+    "viewport": 768,
+    "scrollWidth": 768,
+    "controls": [
+      {
+        "name": "เลือกเดือน (ค.ศ.)",
+        "tag": "INPUT",
+        "height": 48
+      },
+      {
+        "name": "เดือนปัจจุบัน",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "เพิ่มรายการ",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ประเภททุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "หมวดทุกหมวดอาหารและเครื่องดื่มที่พักและสาธารณูปโภคเดินทางช้อปปิ้งและพักผ่อนเงินสำรองฉุกเฉินลงทุนระยะยาว",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "ล้างตัวกรอง",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      }
+    ],
+    "money": [
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "width": 1280,
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "controls": [
+      {
+        "name": "เลือกเดือน (ค.ศ.)",
+        "tag": "INPUT",
+        "height": 48
+      },
+      {
+        "name": "เดือนปัจจุบัน",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "เพิ่มรายการ",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ประเภททุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "หมวดทุกหมวดอาหารและเครื่องดื่มที่พักและสาธารณูปโภคเดินทางช้อปปิ้งและพักผ่อนเงินสำรองฉุกเฉินลงทุนระยะยาว",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "ล้างตัวกรอง",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      }
+    ],
+    "money": [
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "state": "empty",
+    "overflow": false
+  },
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "state": "filtered-empty",
+    "overflow": false
+  },
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "state": "long",
+    "overflow": false
+  },
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "focus": ".filters select",
+    "style": "solid",
+    "width": "3px",
+    "offset": "3px"
+  },
+  {
+    "engine": "chromium",
+    "theme": "light",
+    "focus": ".entry-actions button",
+    "style": "solid",
+    "width": "3px",
+    "offset": "3px"
+  },
+  {
+    "engine": "chromium",
+    "theme": "dark",
+    "width": 390,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "controls": [
+      {
+        "name": "เลือกเดือน (ค.ศ.)",
+        "tag": "INPUT",
+        "height": 48
+      },
+      {
+        "name": "เดือนปัจจุบัน",
+        "tag": "BUTTON",
+        "height": 46
+      },
+      {
+        "name": "เพิ่มรายการ",
+        "tag": "BUTTON",
+        "height": 48
+      },
+      {
+        "name": "ประเภททุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "หมวดทุกหมวดอาหารและเครื่องดื่มที่พักและสาธารณูปโภคเดินทางช้อปปิ้งและพักผ่อนเงินสำรองฉุกเฉินลงทุนระยะยาว",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "ล้างตัวกรอง",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      }
+    ],
+    "money": [
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "theme": "dark",
+    "width": 768,
+    "viewport": 768,
+    "scrollWidth": 768,
+    "controls": [
+      {
+        "name": "เลือกเดือน (ค.ศ.)",
+        "tag": "INPUT",
+        "height": 48
+      },
+      {
+        "name": "เดือนปัจจุบัน",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "เพิ่มรายการ",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ประเภททุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "หมวดทุกหมวดอาหารและเครื่องดื่มที่พักและสาธารณูปโภคเดินทางช้อปปิ้งและพักผ่อนเงินสำรองฉุกเฉินลงทุนระยะยาว",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "ล้างตัวกรอง",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      }
+    ],
+    "money": [
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "theme": "dark",
+    "width": 1280,
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "controls": [
+      {
+        "name": "เลือกเดือน (ค.ศ.)",
+        "tag": "INPUT",
+        "height": 48
+      },
+      {
+        "name": "เดือนปัจจุบัน",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "เพิ่มรายการ",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ประเภททุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "หมวดทุกหมวดอาหารและเครื่องดื่มที่พักและสาธารณูปโภคเดินทางช้อปปิ้งและพักผ่อนเงินสำรองฉุกเฉินลงทุนระยะยาว",
+        "tag": "SELECT",
+        "height": 48
+      },
+      {
+        "name": "ล้างตัวกรอง",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      }
+    ],
+    "money": [
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "theme": "dark",
+    "state": "empty",
+    "overflow": false
+  },
+  {
+    "engine": "chromium",
+    "theme": "dark",
+    "state": "filtered-empty",
+    "overflow": false
+  },
+  {
+    "engine": "chromium",
+    "theme": "dark",
+    "state": "long",
+    "overflow": false
+  },
+  {
+    "engine": "chromium",
+    "theme": "dark",
+    "focus": ".filters select",
+    "style": "solid",
+    "width": "3px",
+    "offset": "3px"
+  },
+  {
+    "engine": "chromium",
+    "theme": "dark",
+    "focus": ".entry-actions button",
+    "style": "solid",
+    "width": "3px",
+    "offset": "3px"
+  },
+  {
+    "engine": "webkit",
+    "theme": "light",
+    "width": 390,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "controls": [
+      {
+        "name": "เลือกเดือน (ค.ศ.)",
+        "tag": "INPUT",
+        "height": 46
+      },
+      {
+        "name": "เดือนปัจจุบัน",
+        "tag": "BUTTON",
+        "height": 46
+      },
+      {
+        "name": "เพิ่มรายการ",
+        "tag": "BUTTON",
+        "height": 48
+      },
+      {
+        "name": "ประเภททุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "tag": "SELECT",
+        "height": 29
+      },
+      {
+        "name": "หมวดทุกหมวดอาหารและเครื่องดื่มที่พักและสาธารณูปโภคเดินทางช้อปปิ้งและพักผ่อนเงินสำรองฉุกเฉินลงทุนระยะยาว",
+        "tag": "SELECT",
+        "height": 29
+      },
+      {
+        "name": "ล้างตัวกรอง",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      }
+    ],
+    "money": [
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "theme": "dark",
+    "width": 390,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "controls": [
+      {
+        "name": "เลือกเดือน (ค.ศ.)",
+        "tag": "INPUT",
+        "height": 46
+      },
+      {
+        "name": "เดือนปัจจุบัน",
+        "tag": "BUTTON",
+        "height": 46
+      },
+      {
+        "name": "เพิ่มรายการ",
+        "tag": "BUTTON",
+        "height": 48
+      },
+      {
+        "name": "ประเภททุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "tag": "SELECT",
+        "height": 29
+      },
+      {
+        "name": "หมวดทุกหมวดอาหารและเครื่องดื่มที่พักและสาธารณูปโภคเดินทางช้อปปิ้งและพักผ่อนเงินสำรองฉุกเฉินลงทุนระยะยาว",
+        "tag": "SELECT",
+        "height": 29
+      },
+      {
+        "name": "ล้างตัวกรอง",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "แก้ไข รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      },
+      {
+        "name": "ลบ รายได้เสริม 2026-11-20",
+        "tag": "BUTTON",
+        "height": 44
+      }
+    ],
+    "money": [
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  }
+]
