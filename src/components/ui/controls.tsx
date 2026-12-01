@@ -65,18 +65,21 @@ export function EmptyState({
 }) {
   return (
     <div className="empty">
+      <svg className="empty-icon" aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 4h16v16H4zM4 14h5l2 2h2l2-2h5" />
+      </svg>
       <h2>{title}</h2>
       {children && <div className="empty-content">{children}</div>}
     </div>
   );
 }
-export function Loading() {
+export function Loading({ layout = "summary" }: { layout?: "summary" | "month" | "transactions" | "shell" | "form" }) {
   return (
-    <div className="loading" role="status" aria-label="กำลังโหลดข้อมูล">
-      <div />
-      <div />
-      <div />
-      <span>กำลังโหลดข้อมูล…</span>
+    <div className="loading" data-layout={layout} role="status" aria-label="กำลังโหลดข้อมูล">
+      <span className="sr-only">กำลังโหลดข้อมูล…</span>
+      <div className="skeleton-controls" aria-hidden="true"><i /><i /><i /></div>
+      <div className="skeleton-overview" aria-hidden="true"><i /><i /><i /></div>
+      <div className="skeleton-content" aria-hidden="true"><i /><i /><i /><i /></div>
     </div>
   );
 }

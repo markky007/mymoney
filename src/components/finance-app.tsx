@@ -297,7 +297,7 @@ export function FinanceApp() {
         {message && <Notice>{message}</Notice>}
         {(state.status === "loading" ||
           (state.status === "ready" && state.url !== acceptedUrl)) && (
-          <Loading />
+          <Loading layout={view === "/month" ? "month" : view === "/transactions" ? "transactions" : "summary"} />
         )}
         {state.status === "error" && (
           <Notice error>
