@@ -40,7 +40,7 @@ export function SnapshotForm({
     return () => controller.abort();
   }, [month, retry]);
   return (
-    <section className="surface settings-form">
+    <section className="surface settings-form snapshot-form">
       <SectionHead title={<>มูลค่าพอร์ต · {formatMonth(month)}</>} description="มูลค่ารวมเงินเก็บและเงินลงทุน ณ สิ้นเดือน (บาท) แยกจากยอดเก็บ/ลงทุนที่บันทึกระหว่างเดือน" />
       {error ? (
         <Notice error>

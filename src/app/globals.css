@@ -739,3 +739,11 @@ dialog .actions > button { min-height: var(--control-height); }
   dialog .actions { gap: var(--space-2); }
   dialog .actions > button.primary, dialog .actions > button.danger { min-height: var(--control-height-mobile); }
 }
+
+/* Analytics reuses existing surfaces; series have non-color identities. */
+.trends-view { font-variant-numeric: tabular-nums; }
+.chart-legend span[data-pattern="true"] { background: var(--surface) !important; border: var(--border-width) dashed currentColor; }
+.chart-scroll, .table-scroll { border-radius: var(--radius-control); }
+.table-scroll th:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.chart-section .history-chart g[tabindex]:focus-visible { outline: var(--focus-width) solid var(--text); outline-offset: var(--focus-offset); }
+.snapshot-form > [role="status"] { font-size: var(--text-body); font-variant-numeric: tabular-nums; }

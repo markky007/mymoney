@@ -42,9 +42,9 @@ export function ChartWithTable({
       <ul className="chart-legend">
         {series.map((s, i) => (
           <li key={s.name}>
-            <span style={{ background: colors[i % 3] }} aria-hidden="true" />
+            <span data-pattern={s.pattern || i > 0 ? "true" : undefined} style={{ background: colors[i % 3], color: colors[i % 3] }} aria-hidden="true" />
             {s.name}
-            {s.pattern ? " (เส้นประ)" : ""}
+            {s.pattern || i > 0 ? " (เส้นประ)" : ""}
           </li>
         ))}
       </ul>
@@ -112,27 +112,24 @@ export function ChartWithTable({
                             x2={x(i)}
                             y2={y(v)}
                             strokeWidth="2"
-                            strokeDasharray={s.pattern ? "7 5" : undefined}
+                            strokeDasharray={s.pattern || j > 0 ? "7 5" : undefined}
                           />
                         )}
-                        <circle cx={x(i)} cy={y(v)} r={s.pattern ? 5 : 3} />
-                        <circle
-                          cx={x(i)}
-                          cy={y(v)}
-                          r="22"
-                          fill="transparent"
-                          stroke="none"
-                        />
+                        <circle cx={x(i)} cy={y(v)} r={s.pattern ? 5 : 3} fill={j > 0 ? "var(--surface)" : undefined} />
+
                       </>
                     ) : (
                       <rect
                         x={x(i) - 24 + (j * 48) / series.length}
                         y={Math.min(y(0), y(v))}
                         rx="3"
+                        fill={j > 0 ? "var(--surface)" : undefined}
+                        strokeDasharray={s.pattern || j > 0 ? "7 5" : undefined}
                         width={40 / series.length}
                         height={Math.max(1, Math.abs(y(0) - y(v)))}
                       />
                     )}
+                    <circle cx={x(i)} cy={y(v)} r="22" fill="transparent" stroke="none" />
                   </g>
                 ),
               )}
