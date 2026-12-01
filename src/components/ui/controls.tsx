@@ -74,6 +74,47 @@ export function EmptyState({
   );
 }
 export function Loading({ layout = "summary" }: { layout?: "summary" | "month" | "transactions" | "shell" | "form" }) {
+  if (layout === "month") return (
+    <div className="loading month-loading month-overview" data-layout="month" role="status" aria-label="กำลังโหลดข้อมูล">
+      <span className="sr-only">กำลังโหลดข้อมูล…</span>
+      <div className="metrics" aria-hidden="true">
+        {[0, 1, 2].map(index => <div className="metric-card" key={index}><i /><i className="skeleton-money" /><i /></div>)}
+      </div>
+      <div className="hero-detail-grid" aria-hidden="true">
+        <div className="surface">
+          <div className="section-head"><i /></div>
+          <div className="income-strip">{[0, 1, 2].map(index => <div key={index}><i /><i className="skeleton-money" /></div>)}</div>
+          <i className="skeleton-flow" />
+          <div className="hero-stats">{[0, 1, 2].map(index => <div key={index}><i /><i className="skeleton-money" /><i /></div>)}</div>
+          <i />
+        </div>
+        <div className="surface">
+          <div className="section-head"><i /></div>
+          {[0, 1, 2, 3, 4].map(index => <div className="skeleton-category-row" key={index}><i className="skeleton-icon" /><i /><i /></div>)}
+        </div>
+      </div>
+      <div className="skeleton-budget-heading" aria-hidden="true"><i /><i /></div>
+      <div className="budget-grid" aria-hidden="true">
+        {[4, 2].map((count, index) => <div className="surface budget-panel" key={index}>
+          <div className="section-head"><i /></div>
+          {Array.from({ length: count }, (_, row) => <div className="budget-row skeleton-budget-row" key={row}>
+            <div className="skeleton-category"><i className="skeleton-icon" /><i /></div>
+            <div className="budget-amount"><i className="skeleton-money" /><i /><i className="progress" /></div>
+            <span><i /><i /></span>
+          </div>)}
+        </div>)}
+      </div>
+      <div className="surface recent-card" aria-hidden="true">
+        <div className="section-head"><i /></div>
+        {[0, 1, 2, 3, 4].map(index => <div className="entry" key={index}>
+          <div className="entry-info"><i /><i /></div>
+          <div className="entry-meta"><i /></div>
+          <i className="amount skeleton-money" />
+          <div className="entry-actions"><i /></div>
+        </div>)}
+      </div>
+    </div>
+  );
   return (
     <div className="loading" data-layout={layout} role="status" aria-label="กำลังโหลดข้อมูล">
       <span className="sr-only">กำลังโหลดข้อมูล…</span>

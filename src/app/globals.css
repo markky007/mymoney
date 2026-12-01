@@ -655,3 +655,38 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
 @media (max-width: 374px) {
   .month-overview .recent-card .entry-actions { grid-column: 1 / -1; grid-row: 3; }
 }
+
+/* Month skeleton mirrors approved block structure without fabricated values. */
+.loading.month-loading { gap: var(--space-6); }
+.month-loading > .metrics, .month-loading > .hero-detail-grid,
+.month-loading > .budget-grid, .month-loading > .skeleton-budget-heading { padding: 0; border: 0; background: transparent; margin: 0; }
+.month-loading > .recent-card { margin: 0; }
+.month-loading i { width: 100%; }
+.month-loading .metric-card { min-height: calc(var(--control-height) * 3 + var(--space-8)); }
+.month-loading .metric-card > i:first-child { width: 60%; }
+.month-loading .skeleton-money { height: var(--space-6); }
+.month-loading .metric-card .skeleton-money { height: var(--space-9); }
+.month-loading .section-head > i { width: 60%; height: var(--space-6); }
+.month-loading .income-strip > div { display: grid; gap: var(--space-2); }
+.month-loading .skeleton-flow { height: var(--space-2); margin-top: var(--space-6); }
+.month-loading .hero-stats > div { display: grid; gap: var(--space-2); }
+.skeleton-category-row { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, .5fr); align-items: center; gap: var(--space-3); min-height: calc(var(--space-8) * 2); }
+.month-loading .skeleton-icon { width: var(--space-8); height: var(--space-8); border-radius: var(--radius-control); }
+.skeleton-budget-heading { display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); }
+.skeleton-budget-heading > i:first-child { width: 60%; height: var(--space-6); }
+.skeleton-budget-heading > i:last-child { width: var(--control-height); height: var(--control-height); }
+.skeleton-category { display: flex; gap: var(--space-2); align-items: center; min-width: 0; }
+.skeleton-category > i:last-child { width: 60%; }
+.skeleton-budget-row .budget-amount { display: grid; gap: var(--space-2); }
+.skeleton-budget-row > span { display: grid; gap: var(--space-1); }
+.month-loading .entry-meta { width: 60%; }
+.month-loading .entry-actions { width: calc(var(--control-height) * 2); }
+.month-loading .entry > .skeleton-money { width: calc(var(--control-height) * 2); }
+@media (max-width: 767px) {
+  .loading.month-loading { gap: var(--space-4); }
+  .month-loading .metric-card { min-height: calc(var(--control-height) * 2 + var(--space-8)); }
+  .month-loading .metric-card .skeleton-money { height: var(--space-6); }
+  .month-loading .income-strip > div { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+  .month-loading .hero-stats > div { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+  .month-loading .hero-stats > div > i:last-child { grid-column: 2; }
+}
