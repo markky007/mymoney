@@ -3,7 +3,7 @@ import { formatMoney } from "@/lib/domain/money";
 import { formatMonth } from "@/lib/domain/calendar";
 import { sumSafe } from "@/lib/domain/totals";
 import { MetricCard, SectionHead } from "../ui/presentation";
-import { Notice } from "../ui/controls";
+import { EmptyState, Notice } from "../ui/controls";
 import { ExpenseCategoryIcon } from "./expense-category-icon";
 
 const percent = (amount: number, total: number) => total > 0
@@ -77,7 +77,7 @@ export function MonthHero({ data, navigate, editSalary }: {
             </a>
           </li>)}
           {otherAmount > 0 && <li className="hero-other"><span>อื่น ๆ ({categories.length - 5} หมวด)</span><span>{formatMoney(otherAmount)} <small>· {percent(otherAmount, data.expenseSatang)}</small></span></li>}
-        </ul> : <div className="hero-empty"><ExpenseCategoryIcon name="ค่าใช้จ่าย" /><p>ยังไม่มีค่าใช้จ่ายในเดือนนี้</p><small>เมื่อเพิ่มรายการ จะแสดงสัดส่วนแต่ละหมวดที่นี่</small></div>}
+        </ul> : <EmptyState title="ยังไม่มีค่าใช้จ่ายในเดือนนี้">เมื่อเพิ่มรายการ จะแสดงสัดส่วนแต่ละหมวดที่นี่</EmptyState>}
         <a className="hero-all" href={transactionsPath} onClick={event => { event.preventDefault(); navigate(transactionsPath); }}>ดูรายการใช้จ่ายทั้งหมด <span aria-hidden="true">↗</span></a>
       </div>
       </div>
