@@ -4,7 +4,8 @@ import { api, decimal } from "@/lib/client/api";
 import type { Category } from "@/lib/domain/models";
 import { clampDay, monthOf, bangkokToday } from "@/lib/domain/calendar";
 import { parseMoney, formatMoney } from "@/lib/domain/money";
-import { Form, Loading, MoneyInput, Notice, useMutation } from "./ui/controls";
+import { SectionHead } from "./ui/presentation";
+import { EmptyState, Form, Loading, MoneyInput, Notice, useMutation } from "./ui/controls";
 type Template = {
   id: string;
   category_id: string;
@@ -68,18 +69,8 @@ export function RecurringPanel({
       ? `${year + 1}-01`
       : `${year}-${String(number + 1).padStart(2, "0")}`;
   return (
-    <section className="surface">
-      <div className="section-head">
-        <h2>รายการประจำ</h2>
-        {!editing && (
-          <button onClick={() => edit("new")}>เพิ่มรายการประจำ</button>
-        )}
-      </div>
-      <p className="muted">
-        สร้างล่วงหน้าทั้งเดือนและรวมในยอดจริง การเพิ่ม แก้
-        หรือเปิด/ปิดมีผลเดือนถัดไป ({effective}) รายการที่สร้างแล้วคงเดิม
-        ลบรายการจริงแล้วจะไม่สร้างกลับ
-      </p>
+    <section className="surface recurring-panel">
+      <SectionHead title="รายการประจำ" description={<>สร้างล่วงหน้าทั้งเดือนและรวมในยอดจริง การเพิ่ม แก้ หรือเปิด/ปิดมีผลเดือนถัดไป ({effective}) รายการที่สร้างแล้วคงเดิม ลบรายการจริงแล้วจะไม่สร้างกลับ</>} action={!editing && <button onClick={() => edit("new")}>เพิ่มรายการประจำ</button>} />
       {error && (
         <Notice error>
           {error}
@@ -87,22 +78,20 @@ export function RecurringPanel({
         </Notice>
       )}
       {!templates && !error && <Loading />}
-      {templates?.length === 0 && <p>ยังไม่มีรายการประจำ</p>}
+      {templates?.length === 0 && <EmptyState title="ยังไม่มีรายการประจำ" />}
       {!editing &&
         templates?.map((template) => (
-          <article className="category-row" key={template.id}>
-            <div>
-              <strong>
-                {categories.find((c) => c.id === template.category_id)?.name} ·{" "}
-                {formatMoney(template.amount_satang)} บาท
-              </strong>
+          <article className="entry" key={template.id}>
+            <div className="entry-info"><strong>{categories.find((c) => c.id === template.category_id)?.name}</strong></div>
+            <strong className="amount">{formatMoney(template.amount_satang)} บาท</strong>
+            <div className="entry-meta">
               <span className="muted">
                 วันที่ {template.day_of_month} ·{" "}
                 {template.active ? "เปิด" : "ปิด"} · เริ่มใช้{" "}
                 {template.effective_month}
               </span>
             </div>
-            <button onClick={() => edit(template)}>แก้ไขรายการประจำ</button>
+            <div className="entry-actions"><button onClick={() => edit(template)}>แก้ไขรายการประจำ</button></div>
           </article>
         ))}
       {editing && (

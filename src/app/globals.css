@@ -707,3 +707,15 @@ select {
   .transactions-loading .skeleton-filter-control { height: var(--control-height-mobile); }
   .transactions-loading .list-totals > span { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 }
+
+/* Approved list pattern applied to category and recurring displays. */
+.category-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: calc(var(--control-height) * 2 + var(--space-6)); gap: var(--space-3) var(--space-4); padding-block: var(--space-5); }
+.category-info > strong { font-size: var(--text-body); font-weight: var(--weight-label); }
+.category-actions { align-self: center; }
+.recurring-panel { font-variant-numeric: tabular-nums; }
+.recurring-panel .entry-meta { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .category-row { grid-template-columns: minmax(0, 1fr); }
+  .category-actions { padding-left: calc(var(--control-height) + var(--space-3)); }
+  .recurring-panel .entry-actions { grid-column: 1 / -1; grid-row: 3; justify-content: start; }
+}
