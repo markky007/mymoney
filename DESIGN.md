@@ -1,44 +1,227 @@
-# MyMoney — Design system ที่ใช้จริงใน Phase 1
+---
+name: MyMoney
+description: ระบบภาพสำหรับจัดสรรเงินรายเดือนภาษาไทย
+colors:
+  canvas: "#f6f8fb"
+  surface: "#ffffff"
+  surface-muted: "#eef2f7"
+  text: "#172b4d"
+  muted: "#52627a"
+  border: "#d8e0ea"
+  control: "#7c8aa0"
+  primary: "#2458c6"
+  primary-hover: "#1b45a0"
+  primary-soft: "#eaf0fc"
+  positive: "#176349"
+  positive-soft: "#eaf5ef"
+  warning: "#805200"
+  warning-soft: "#fff4d6"
+  negative: "#b22d3c"
+  negative-soft: "#fbecef"
+typography:
+  headline:
+    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: 1.4
+  headline-mobile:
+    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: 1.4
+  title:
+    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: 1.5
+  body:
+    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 500
+    lineHeight: 1.5
+  metric:
+    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontSize: "36px"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.025em"
+  metric-compact:
+    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontSize: "30px"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.025em"
+rounded:
+  control: "8px"
+  surface: "16px"
+  tag: "6px"
+  segmented: "10px"
+spacing:
+  step-4: "4px"
+  step-8: "8px"
+  step-12: "12px"
+  step-16: "16px"
+  step-20: "20px"
+  step-24: "24px"
+  step-32: "32px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.control}"
+    padding: "9px 16px"
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+  button-secondary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    padding: "9px 16px"
+  button-danger:
+    backgroundColor: "{colors.negative}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.control}"
+    padding: "9px 16px"
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    padding: "10px 12px"
+    width: "100%"
+  nav-item:
+    textColor: "{colors.muted}"
+    rounded: "{rounded.control}"
+    padding: "12px"
+  entry-tag:
+    backgroundColor: "{colors.surface-muted}"
+    rounded: "{rounded.tag}"
+    padding: "2px 8px"
+  surface:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.surface}"
+    padding: "24px"
+  metric-featured:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.surface}"
+    padding: "24px"
+    typography: "{typography.metric}"
+  section-tabs:
+    backgroundColor: "{colors.surface-muted}"
+    rounded: "{rounded.segmented}"
+    padding: "4px"
+  income-strip:
+    backgroundColor: "{colors.surface}"
+    padding: "20px 24px"
+---
+# Design System: MyMoney
 
-วันที่ตรวจ render: 1 ธันวาคม 2026 (Asia/Bangkok). แหล่งจริง: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/`; ภาพและผลตรวจใน `docs/verification.md`
+## Overview
 
-ทิศทาง D01: A · ภาษาไทย · light theme. Surface mode: Operate. หน้าเดือนให้เห็นใช้จ่าย/งบเหลือ/เก็บลงทุนก่อนส่วนรายหมวด; หลีกเลี่ยงการใช้ยอดเก็บเป็นรายจ่าย. ไม่มีธีมใหม่หรือ chart library ใน Phase 1
+MyMoney เป็นเครื่องมือจัดสรรเงินรายเดือนภาษาไทยในโหมด Operate: เห็นสถานะการเงิน อ่านยอด และลงมือทำต่อได้ในพื้นที่เดียว ใช้ palette เดิมและ Noto Sans Thai ที่ self-host ไม่สร้างชื่อแบรนด์หรืออุปมาใหม่
 
-## Tokens
+หน้าจอใช้ความต่างของตัวเลข น้ำหนักหัวข้อ เส้นขอบ และแนวจัดวางร่วมกัน เพื่อแยกเงินใช้จ่าย เงินเก็บ/ลงทุน และมูลค่าพอร์ตอย่างชัดเจน สีช่วยอธิบายสถานะพร้อมข้อความเสมอ
 
-| บทบาท                            | ค่าที่ใช้                   |
-| -------------------------------- | --------------------------- |
-| canvas / surface / muted surface | #F6F8FB / #FFFFFF / #EEF2F7 |
-| text / muted text                | #172B4D / #52627A           |
-| border / control border          | #D8E0EA / #7C8AA0           |
-| primary / hover / soft           | #2458C6 / #1B45A0 / #EAF0FC |
-| positive / soft                  | #176349 / #EAF5EF           |
-| warning / soft                   | #805200 / #FFF4D6           |
-| negative / soft                  | #B22D3C / #FBECEF           |
+**Key Characteristics:**
+- ลำดับข้อมูลทางการเงินชัดเจน
+- พื้นขาวบน canvas อ่อน ใช้เส้นขอบสร้างระดับ
+- ภาษาไทยและจำนวนเงินอ่านได้ทั้งมือถือและ desktop
 
-Noto Sans Thai variable font self-host ผ่าน next/font/local, weights 400–600 ที่ประกาศใช้; fallback Tahoma/system-ui/sans-serif. Font source จาก google/fonts พร้อม OFL ใน `src/app/fonts/`. Body 16px/1.6, labels 14px, secondary 13px, headings 24/18/16px. Metric 32px desktop และ 28px ที่พื้นที่แคบ; tabular numerals, จำนวนเงินสองตำแหน่งสม่ำเสมอ ไม่มีการตัดยอดเป็น M หรือ ellipsis
+เอกสารนี้ merge/refresh ระบบที่ใช้งานหลัง UI redesign วันที่ 1 ธันวาคม 2026 จาก `src/app/globals.css`, `src/app/layout.tsx`, `src/components/ui/presentation.tsx` และหน้าจอจริงใน `src/components/` ค่าใน frontmatter เป็น token หลัก; sidecar เก็บส่วนขยาย ไม่มี North Star แบบอุปมาเพราะไม่ได้กำหนดไว้
 
-Spacing หลัก 4/8/12/16/24/32/48px. Radius controls 8px/panels 12px. Control ≥44px, primary mobile ≥48px. ปกติใช้เส้นแบ่ง; shadow เฉพาะ dialog. Focus ring 3px/offset 3px, selection/caret/scrollbar ใช้ palette เดียวกัน. Transition 150ms และปิดเมื่อ reduced-motion
+## Colors
 
-## Composition และ components
+คง palette D01: A · light theme เดิม สี primary สำหรับการกระทำและยอดสำคัญ สีสถานะไม่แทนความหมายของข้อความ
 
-- AppShell: sticky desktop sidebar, mobile bottom navigation; content fluid ถึง 1264px รวม padding. Mobile <768px; tablet 768–1023px; desktop ≥1024px
-- MonthPicker ใช้ native month input และแสดงชื่อเดือนไทย/ค.ศ. ในหัวเรื่อง; native picker เองขึ้นกับ locale ของ browser/OS
-- Month summary แยก S, expense budget remaining, C; income strip แยก salary/extra/unallocated
-- Budget rows แยก expense/saving; progress มี accessible text และคำว่าเกิน/เหลือ/ถึงแผน. Saving ถึงแผนใช้ positive ไม่ negative
-- Budget editor desktop แทรกใน section เดิม; mobile เป็น whole-month panel. Preview รวม draft และแจ้งเกิน salary โดยไม่บล็อก save
-- EntryPanel เป็น native modal dialog: desktop ด้านข้าง, mobile เต็ม viewport, visualViewport resize, sticky actions, trap/return focus และ dirty confirmation
-- MoneyInput เป็น string ขณะกรอก/inputMode=decimal; parse แบบ exact ก่อนส่ง integer satang. ไม่จัด comma ระหว่างพิมพ์จึงไม่กระโดด caret/ไม่ตัด IME
-- CategorySelect แยก kind; archived option มีเฉพาะหมวดเดิมของรายการที่กำลังแก้. Transaction rows wrap notes/names, amount ชิดขวา, mobile actions อยู่แถวถัดไป
-- Settings แยก general/categories ให้เห็นครั้งละ section; เรียงด้วยปุ่มขึ้น/ลงที่มีชื่อ accessible ไม่ต้องลาก
-- Notice status/error, skeleton loading, EmptyState, field summary/inline errors และ native confirm dialog ใช้งานจริง. ไม่มี loading totals ที่แทนข้อมูลยังไม่มาด้วยศูนย์
+### Primary
+- **Primary / Primary hover / Primary soft:** ปุ่มหลัก navigation ที่เลือก และ summary ยอดเหลือ
 
-## หลักฐานและข้อจำกัด
+### Secondary
+- **Positive / Positive soft:** เงินเก็บ/ลงทุนและสถานะถึงแผน
+- **Warning / Warning soft:** ข้อควรตรวจ เช่น จัดสรรเกินเงินเดือน
+- **Negative / Negative soft:** รายจ่ายเกินงบ ข้อผิดพลาด และปุ่มลบ
 
-ตรวจ 320–1440px, 200% CSS zoom, ข้อมูลไทยยาว/27 หมวด/โน้ต 500 code points/จำนวนเงินเพดาน และ keyboard focus ใน Chromium. ค่า contrast และข้อจำกัดอุปกรณ์จริงดู verification. ไม่ถือเป็นการตรวจทุกหน้าของ Phase 2/3 หรือ WCAG certification. Impeccable context launcher ไม่พร้อม (engine ไม่ได้ติดตั้ง); ใช้ PRODUCT, D01 และ UX-UI-DESIGN ที่มีอยู่โดยตรง ไม่สร้างทิศทางสุ่มใหม่
+### Neutral
+- **Canvas / Surface / Surface muted:** พื้นหน้า พื้น panel และพื้นที่สถานะรอง
+- **Text / Muted:** เนื้อหาหลักและคำอธิบาย
+- **Border / Control:** เส้นแบ่งพื้นผิวและขอบช่องกรอกที่ชัดกว่า
 
-## Phase 3 — Trends (1 ธันวาคม 2026)
+**The Financial Meaning Rule.** สี positive ใช้กับเงินเก็บและความสำเร็จของแผน; negative ใช้กับรายจ่ายเกินงบ พร้อมคำอธิบายสถานะ ไม่ตีความเงินเก็บเป็นรายจ่าย
 
-คง tokens และ D01 เดิมทั้งหมด. `/trends` มี 2 มุมมองใช้จ่าย/เงินเก็บและพอร์ต, ช่วง 12 เดือนหรือปี ค.ศ., category selector, สูตร disclosure และ SnapshotForm เดิม. ChartWithTable ใช้ native SVG bar/line ไม่มี library เพิ่ม; primary/positive/muted และเส้นประ+ขนาดจุดแยกซีรีส์. เงินหน่วยบาท, rate เป็น %, ตารางแสดงค่าจริงทุกเดือนรวม N/A. Bar มีฐาน 0 และ remaining แสดงค่าติดลบได้; snapshot gap ไม่ลากเส้นข้าม.
+## Typography
 
-SVG อยู่ใน region เลื่อนแนวนอนได้บนมือถือเพื่อรักษาขนาด label; ตารางอยู่ใน region แยกกัน ไม่มี page overflow. จุดข้อมูล focus/click แสดงข้อความไทย role=status; ตารางอ่าน/แตะได้โดยไม่ต้อง hover. Line hit area ขยายและรองรับ keyboard focus. กราฟไม่ animate จึงไม่รบกวน reduced motion. ไม่มี dual axis, donut หรือ theme ใหม่. ภาพและขอบเขตตรวจจริงดู docs/phase-3-verification.md.
+**Display Font / Body Font:** Noto Sans Thai variable self-host ผ่าน `next/font/local` (400–600), fallback Tahoma/system-ui/sans-serif; font และ OFL อยู่ใน `src/app/fonts/`
+
+### Hierarchy
+- **Headline:** ชื่อหน้า 28px desktop / 24px mobile
+- **Title:** หัวข้อ section 20px; หัวข้อย่อย 16px
+- **Metric:** 36px desktop / 30px พื้นที่แคบและ mobile, น้ำหนัก 600
+- **Body:** 16px/1.6, ย่อหน้าไม่เกิน 72ch
+- **Label:** 14px; รายละเอียด navigation มือถือ 13px และข้อมูลรองบางส่วน 12px
+
+**The Money First Rule.** จำนวนเงินใช้ tabular numerals และ formatMoney; ยอดเงินจริงแสดงสองตำแหน่ง ไม่ย่อเป็น M หรือซ่อนด้วย ellipsis ปรับ grid ให้รองรับความกว้างก่อน
+
+## Layout
+
+- AppShell ใช้ sidebar กว้าง 224px ตั้งแต่ 1024px; ช่วง 1024–1199px ลดเหลือ 192px ต่ำกว่า 1024px ใช้ bottom navigation สี่รายการ พร้อม safe-area และที่ว่างท้าย main
+- main กว้างสูงสุด 1344px รวม padding ซ้าย/ขวา 32px จึงเหลือ content 1280px ช่วง 768–1199px padding 24px; ต่ำกว่า 768px padding แนวนอน 16px
+- PageHeader รวมชื่อหน้า คำอธิบาย ตัวเลือกเดือน และปุ่มหลัก; wrap ตามพื้นที่ ไม่ใช้คำตกแต่งเหนือหัวข้อ
+- จังหวะระหว่างส่วน 24px; surface desktop padding 24px, mobile 20px แนวตั้ง/16px แนวนอน; budget/chart grid gap 24px ลดเป็น 16px บนมือถือ
+- หน้าเดือน: งบรายจ่ายเหลือ/เกิน → ใช้จ่ายแล้ว → เก็บ/ลงทุนแล้ว ในสามคอลัมน์เท่ากัน; ตามด้วยรายได้และการจัดสรรเต็มแถว; budget expense/saving สองคอลัมน์เท่ากันตั้งแต่ 1200px; รายการล่าสุดเต็มแถวด้านล่าง
+- mobile summary ใบแรกเต็มแถว แล้วอีกสองใบ; ถ้า formatted amount ยาวอย่างน้อย 10 ตัวให้ stack ทั้งชุด ช่วง 768–1399px stack เมื่อยาวอย่างน้อย 12 ตัว แนวโน้มใช้ summary คอลัมน์เดียวบนมือถือ
+- ข้อมูลรายหมวดและรายการใช้แนวยอดร่วมกัน mobile ให้ชื่อหมวด/metadata/actions แยกแถวและ wrap ได้ กราฟกับตารางมี scroll region ของตนเอง
+
+## Elevation & Depth
+
+พื้นขาวบน canvas อ่อนและเส้นขอบสร้างระดับ Surface ปกติไม่มีเงา Dialog ใช้ `0 16px 64px #172b4d30` และ backdrop `#172b4d66`
+
+**The Border Before Shadow Rule.** พื้นผิวปกติใช้สีและเส้นขอบสร้างระดับ ใช้เงาเฉพาะ dialog
+
+## Shapes
+
+Surface และ dialog โค้ง 16px; controls 8px; tag 6px และ segmented group 10px Entry panel desktop โค้งเฉพาะมุมซ้าย และเต็ม viewport แบบมุมตรงบน mobile ใช้ border 1px กับพื้นผิว/controls
+
+## Components
+
+- **Buttons:** primary สีน้ำเงิน, secondary พื้นขาว, danger สี negative; สูงอย่างน้อย 44px, padding 9px 16px; primary action บน mobile ที่กำหนดสูง 48px Hover เปลี่ยนพื้น/ขอบ, focus ring 3px offset 3px, disabled ลด opacity เป็น 0.6
+- **Inputs / Fields:** label 14px อยู่เหนือช่อง พื้นขาว ขอบ control, padding 10px 12px สูงอย่างน้อย 44px MoneyInput เก็บ string ขณะพิมพ์และ parse exact เป็นสตางค์ ไม่แทรก comma ระหว่างกรอก ช่องผิดพลาดมีข้อความและขอบ negative
+- **Navigation / Selection:** sidebar item มี icon และชื่อ; selected ใช้ primary soft กับ primary text และ aria-current Mobile เปลี่ยนเป็น bottom navigation Section tabs/segmented ใช้พื้น muted และปุ่มที่เลือกพื้นขาว ไม่ใช่ chip ตกแต่ง
+- **Cards / Containers:** Surface เป็นกรอบร่วม SectionHead จัดหัวข้อ คำอธิบาย และ action โดย wrap ได้ Toolbar ใช้ label จริงและ controls จัดแนวล่างร่วมกัน
+- **MetricCard:** label → ยอด → detail; tone default/featured/positive/over ส่วนเดือนไฮไลต์ยอดเหลือหนึ่งใบ สถานะเกินใช้ negative soft พร้อมคำว่าเกินงบ
+- **Income allocation strip:** เงินเดือน รายได้เสริม และยังไม่จัดสรร แยกสามช่องบนจอกว้าง มีเส้นแบ่ง บนมือถือเรียงเป็นแถว label/yอดและแยก action แก้เงินเดือน
+- **Budget / Transaction rows:** ใช้ progress พร้อม accessible text แยก saving ถึงแผนออกจาก expense เกินงบ TransactionList ใช้ amount ชิดขวา metadata/tag และ actions ในแนวร่วมกัน ข้อความยาว wrap
+- **Entry / Forms:** native dialog มีหัวข้อ ปุ่มปิด และ sticky actions desktop panel 520px mobile เต็ม viewport คง focus trap/return, visualViewport, dirty confirmation และ idempotent mutation เดิม Budget editor ตั้งแต่ 1024px อยู่ในหน้า ต่ำกว่านั้นใช้ panel
+- **Feedback / Settings:** Notice แยก status/error, EmptyState ให้ทางไปต่อ, Loading แสดง skeleton ไม่ปลอมยอดเป็นศูนย์ Settings แยกทั่วไป/หมวด พร้อม drag handle 44px ที่ใช้ keyboard ขึ้น/ลงได้ SnapshotForm แยกมูลค่าพอร์ตสิ้นเดือนจากยอดเก็บระหว่างเดือน ExportPanel ระบุขอบเขตข้อมูลและสถานะกำลังเตรียมไฟล์
+- **ChartWithTable:** native SVG bar/line คู่กับตารางค่าจริง ไม่เพิ่ม chart library แยกซีรีส์ด้วยสี/เส้นประ/จุด; bar ฐานศูนย์ snapshot gap ไม่ลากข้าม มี keyboard focus/click status และคำอธิบายสูตร ไม่มี dual axis/donut หรือ animation ของกราฟ
+- **Motion:** transition สี/พื้น/ขอบ 180ms ease-out; ปิด transition/animation และ smooth scrolling เมื่อ prefers-reduced-motion
+
+## Do's and Don'ts
+
+### Do:
+- **Do** ใช้ PageHeader, SectionHead, MetricCard และ Toolbar ที่มีอยู่ก่อนสร้างรูปแบบใหม่
+- **Do** รักษาชื่อหน้า ตัวเลือกเดือน และการกระทำหลักเป็นชุดเดียวกัน; แสดงสถานะก่อนรายละเอียด
+- **Do** คง label ที่เข้าถึงได้ เป้าหมายกดอย่างน้อย 44px และ focus ring
+- **Do** รองรับข้อความไทยยาว ยอดเงินเพดาน สถานะว่าง และ reduced motion
+
+### Don't:
+- **Don't** ใช้สีเพียงอย่างเดียวอธิบายสถานะหรือเปลี่ยนความหมาย expense/saving
+- **Don't** เพิ่มเงาบน surface ปกติหรือสร้าง palette/font ใหม่
+- **Don't** ย่อหรือตัดยอดเงินเพื่อรักษา grid หรือทำให้ทั้งหน้าเลื่อนแนวนอน
+
+หลักฐานปัจจุบัน: `docs/ui-redesign-verification.md` และ `.impeccable/review/` (22 ภาพ: month/transactions/trends/portfolio/settings/categories ที่ 375/552/1440px, entry ที่ 375/1440px, month-long/empty ที่ 375px) ผล lint, typecheck, 44 unit tests, Worker build และ 6 browser tests อ้างจากรายงานนั้น ไม่ใช่การรันใหม่ในรอบเอกสารนี้
+
+ประวัติที่ยังเก็บอ้างอิง: `docs/verification.md` คือ Phase 1 (320–1440px, 200% CSS zoom, ชื่อไทยยาว/27 หมวด/โน้ต 500 code points/ยอดเพดาน/keyboard); `docs/phase-3-verification.md` คือ Phase 3 Trends วันที่ 1 ธันวาคม 2026 ไม่ใช่หลักฐาน layout redesign ปัจจุบัน ค่าเดิม h1/h2 24/18px, metric 32/28px, panel 12px, main 1264px และ transition 150ms เป็นประวัติที่ถูกแทนที่แล้ว
+
+ขอบเขต: Chromium กับ viewport จำลอง ไม่ใช่ WCAG certification หรือการตรวจอุปกรณ์จริงทุกชนิด Native date/month ขึ้นกับ browser/OS Impeccable CLI context/detector ใช้ไม่ได้เพราะ engine ไม่ได้ติดตั้ง; ไม่อ้างว่าผ่าน detector รายละเอียด PRODUCT.md ที่ยังกล่าวว่าไม่มีแอป/โค้ดหน้าจอและ UI ไทยเป็นข้อเสนอล้าสมัย เก็บเป็น drift ที่ต้องแก้แยกจากเอกสาร visual system นี้
+
+
+## iPhone 17 adaptation — 1 ธันวาคม 2026
+
+อ้างอิงกฎ responsive ปัจจุบันใน CSS และ `docs/iphone17-verification.md`: viewport-fit=cover พร้อม safe-area สี่ด้านและเปิด zoom ตามปกติ. Mobile surface padding 16px, SectionHead 18px, secondary metric 24px, featured/trends metric 30px. Summary stack เมื่อยอดยาวอย่างน้อย 11 ตัว; จอ ≤374px ใช้เกณฑ์ 10 ตัว; tablet กฎ 12 ตัวคงเดิม. กฎนี้แทนรายละเอียด mobile ก่อนหน้า
+
+ปุ่มแก้เงินเดือนอยู่หัวข้อรายได้. Mobile budget แยกชื่อ/สถานะกับยอด/progress เป็นสองแถว; metadata/actions ของ transaction อยู่แถวร่วมกัน ยกเว้นจอแคบ. Select สูง 48px ใช้ SVG chevron และ native picker. ตารางกราฟเปิด/ซ่อนด้วยปุ่ม aria-expanded/controls บนมือถือ และแสดงตามเดิมบน desktop. Export เป็นสองคอลัมน์บนมือถือ. Dialog ติดตาม visualViewport resize/scroll; landscape จอเตี้ยใช้ navigation แนวนอนเป้าสัมผัส 44px

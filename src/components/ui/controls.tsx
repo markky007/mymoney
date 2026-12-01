@@ -66,7 +66,7 @@ export function EmptyState({
   return (
     <div className="empty">
       <h2>{title}</h2>
-      {children && <p>{children}</p>}
+      {children && <div className="empty-content">{children}</div>}
     </div>
   );
 }
@@ -210,8 +210,10 @@ export function Modal({
     ref.current?.showModal();
     resize();
     viewport?.addEventListener("resize", resize);
+    viewport?.addEventListener("scroll", resize);
     return () => {
       viewport?.removeEventListener("resize", resize);
+      viewport?.removeEventListener("scroll", resize);
       previous?.focus();
     };
   }, [panel]);

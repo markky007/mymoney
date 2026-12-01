@@ -16,6 +16,7 @@ import type {
   Settings,
   Summary,
 } from "@/lib/domain/models";
+import { PageHeader, SectionHead, Toolbar } from "./ui/presentation";
 import { Loading, Notice, EmptyState } from "./ui/controls";
 import { MonthView } from "./budget/month-view";
 import { SettingsView } from "./settings-view";
@@ -256,34 +257,13 @@ export function FinanceApp() {
           พื้นที่การเงินส่วนตัวของคุณ
         </p>
       </aside>
-      <main id="main" tabIndex={-1}>
-        <header className="page-head">
-          <div>
-            <h1>
-              {view === "/settings"
-                ? "ตั้งค่า"
-                : view === "/trends"
-                  ? "แนวโน้ม"
-                  : view === "/transactions"
-                    ? "รายการ"
-                    : "ภาพรวมเดือน"}
-            </h1>
-            <p className="muted">
-              {view === "/settings" ? "ตั้งค่าเริ่มต้นและหมวดงบของคุณ" : title}
-            </p>
-          </div>
-          {data &&
-            !data.setup &&
-            (view === "/month" || view === "/transactions") && (
-              <button className="primary" onClick={() => editEntry("new")}>
-                เพิ่มรายการ
-              </button>
-            )}
-        </header>
+      <main id="main" tabIndex={-1} data-view={view}>
+        <PageHeader title={view === "/settings" ? "ตั้งค่า" : view === "/trends" ? "แนวโน้ม" : view === "/transactions" ? "รายการ" : "ภาพรวมเดือน"}
+          description={view === "/settings" ? "ตั้งค่าเริ่มต้นและหมวดงบของคุณ" : title}>
         {view !== "/settings" && (
           <div className="month-bar">
             <label>
-              เลือกเดือน (ค.ศ.)
+              <span className="month-label">เลือกเดือน (ค.ศ.)</span>
               <input
                 type="month"
                 min="1000-01"
@@ -305,6 +285,14 @@ export function FinanceApp() {
             )}
           </div>
         )}
+          {data &&
+            !data.setup &&
+            (view === "/month" || view === "/transactions") && (
+              <button className="primary" onClick={() => editEntry("new")}>
+                เพิ่มรายการ
+              </button>
+            )}
+        </PageHeader>
         {message && <Notice>{message}</Notice>}
         {(state.status === "loading" ||
           (state.status === "ready" && state.url !== acceptedUrl)) && (
@@ -329,6 +317,7 @@ export function FinanceApp() {
               refresh={refresh}
               onDirty={onDirty}
               initialSection={url.searchParams.get("section") ?? "general"}
+              navigate={navigate}
             />
           ) : view === "/trends" ? (
             <TrendsView
@@ -361,7 +350,7 @@ export function FinanceApp() {
             />
           ) : (
             <>
-              <section className="filters" aria-label="ตัวกรองรายการ">
+              <Toolbar label="ตัวกรองรายการ">
                 <label>
                   ประเภท
                   <select
@@ -408,7 +397,7 @@ export function FinanceApp() {
                 >
                   ล้างตัวกรอง
                 </button>
-              </section>
+              </Toolbar>
               {data.list && (
                 <>
                   <section className="list-totals" aria-label="ยอดตามตัวกรอง">
@@ -431,7 +420,8 @@ export function FinanceApp() {
                       </strong>
                     </span>
                   </section>
-                  <section className="surface">
+                  <section className="surface transactions-panel">
+                    <SectionHead title="รายการของเดือนนี้" description="แสดงรายการตามตัวกรองที่เลือก" />
                     {data.list.entries.length ? (
                       <TransactionList
                         entries={data.list.entries}

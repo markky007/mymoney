@@ -1,3 +1,5 @@
+import { useCompactLayout } from "../ui/use-compact-layout";
+import { SectionHead } from "../ui/presentation";
 import { useId, useState } from "react";
 export type Series = {
   name: string;
@@ -20,6 +22,8 @@ export function ChartWithTable({
   unit?: string;
 }) {
   const [selected, setSelected] = useState("แตะหรือโฟกัสจุดข้อมูลเพื่อดูค่า");
+  const compact = useCompactLayout();
+  const [tableOpen, setTableOpen] = useState(false);
   const id = useId(),
     values = series
       .flatMap((s) => s.values)
@@ -32,7 +36,7 @@ export function ChartWithTable({
   const colors = ["var(--primary)", "var(--positive)", "var(--muted)"];
   return (
     <section className="surface chart-section">
-      <h2 id={id}>{title}</h2>
+      <SectionHead title={<span id={id}>{title}</span>} />
       <p className="muted">
         หน่วย: {unit} · N/A = ไม่มีข้อมูลหรือไม่มีฐานคำนวณ
       </p>
@@ -45,6 +49,7 @@ export function ChartWithTable({
           </li>
         ))}
       </ul>
+      <p className="chart-scroll-hint">เลื่อนกราฟแนวนอนเพื่อดูครบทุกเดือน · ดูค่าจริงในตารางด้านล่าง</p>
       <div
         className="chart-scroll"
         role="region"
@@ -140,7 +145,18 @@ export function ChartWithTable({
         </svg>
       </div>
       <p role="status">{selected}</p>
+      <button
+        type="button"
+        className="chart-data-toggle"
+        aria-expanded={tableOpen || !compact}
+        aria-controls={`${id}-table`}
+        onClick={() => setTableOpen(!tableOpen)}
+      >
+        {tableOpen ? "ซ่อนตารางข้อมูล" : `ดูตารางข้อมูล (${labels.length} เดือน)`}
+      </button>
       <div
+        id={`${id}-table`}
+        hidden={compact && !tableOpen}
         className="table-scroll"
         role="region"
         aria-label={`ตาราง ${title}`}

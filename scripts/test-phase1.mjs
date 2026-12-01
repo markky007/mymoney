@@ -139,7 +139,7 @@ export async function testPhase1(runtime, token) {
   assert.equal(summary.savingSatang, 6000);
   assert.equal(summary.incomeSatang, 1234);
   assert.equal(summary.unallocatedSatang, -11000);
-  assert.equal(summary.expenseRemainingSatang, -500);
+  assert.equal(summary.expenseRemainingSatang, -12500);
   checks++;
   const filtered = await call(
     `/transactions?month=2027-01&kind=saving&categoryId=${saving.id}`,

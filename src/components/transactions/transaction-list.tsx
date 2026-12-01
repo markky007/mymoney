@@ -25,15 +25,6 @@ export function TransactionList({
                 {entry.categoryName ??
                   (entry.incomeKind === "salary" ? "เงินเดือน" : "รายได้เสริม")}
               </strong>
-              <span className="muted">
-                {entry.occurredOn} ·{" "}
-                {entry.kind === "saving"
-                  ? "เก็บ/ลงทุน"
-                  : entry.type === "income"
-                    ? "รายได้"
-                    : "ใช้จ่าย"}
-                {entry.archivedAt ? " · หมวดเก็บถาวร" : ""}
-              </span>
               {entry.recurringTemplateId && (
                 <small>
                   รายการประจำ
@@ -43,6 +34,13 @@ export function TransactionList({
                 </small>
               )}
               {entry.note && <p>{entry.note}</p>}
+            </div>
+            <div className="entry-meta">
+              <span className={`entry-kind ${entry.kind === "saving" || entry.type === "income" ? "positive" : "muted"}`}>
+                {entry.kind === "saving" ? "เก็บ/ลงทุน" : entry.type === "income" ? "รายได้" : "ใช้จ่าย"}
+              </span>
+              <span className="muted">{entry.occurredOn}</span>
+              {entry.archivedAt && <small>หมวดเก็บถาวร</small>}
             </div>
             <strong
               className={`amount ${entry.kind === "saving" || entry.type === "income" ? "positive" : ""}`}

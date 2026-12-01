@@ -1,4 +1,5 @@
 "use client";
+import { SectionHead } from "./ui/presentation";
 import { useRef, useState } from "react";
 import { Notice } from "./ui/controls";
 export function ExportPanel() {
@@ -37,11 +38,8 @@ export function ExportPanel() {
   }
   return (
     <section className="surface">
-      <h2>ส่งออกข้อมูล</h2>
-      <p className="muted">
-        ข้อมูลทุกเดือน · จำนวนเงินเป็นสตางค์ · ยังไม่มีการสำรองอัตโนมัติ
-      </p>
-      <div className="actions">
+      <SectionHead title="ส่งออกข้อมูล" description="ข้อมูลทุกเดือน · จำนวนเงินเป็นสตางค์ · ยังไม่มีการสำรองอัตโนมัติ" />
+      <div className="actions export-actions">
         {[
           ["json", "JSON ทั้งระบบ"],
           ["transactions", "CSV รายการ"],

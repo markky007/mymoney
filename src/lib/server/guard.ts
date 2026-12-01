@@ -1,12 +1,9 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { headers } from "next/headers";
-import { accessConfig, verifyAccess } from "./access";
+import { authorizeAccess } from "./access";
 
 export async function requireAccess() {
-  return verifyAccess(
-    (await headers()).get("Cf-Access-Jwt-Assertion"),
-    accessConfig(getCloudflareContext().env),
-  );
+  return authorizeAccess(await headers(), getCloudflareContext().env);
 }
 
 export function requireSameOrigin(

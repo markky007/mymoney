@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T04:55:33.667796+00:00",
+  "title": "Design System: MyMoney",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "canvas",
+        "tonalRamp": [
+          "oklch(15.00% 0.0045 258.32)",
+          "oklch(26.43% 0.0045 258.32)",
+          "oklch(37.86% 0.0045 258.32)",
+          "oklch(49.29% 0.0045 258.32)",
+          "oklch(60.71% 0.0045 258.32)",
+          "oklch(72.14% 0.0045 258.32)",
+          "oklch(83.57% 0.0045 258.32)",
+          "oklch(95.00% 0.0045 258.32)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 0.00)",
+          "oklch(26.43% 0.0000 0.00)",
+          "oklch(37.86% 0.0000 0.00)",
+          "oklch(49.29% 0.0000 0.00)",
+          "oklch(60.71% 0.0000 0.00)",
+          "oklch(72.14% 0.0000 0.00)",
+          "oklch(83.57% 0.0000 0.00)",
+          "oklch(95.00% 0.0000 0.00)"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "surface-muted",
+        "tonalRamp": [
+          "oklch(15.00% 0.0080 253.85)",
+          "oklch(26.43% 0.0080 253.85)",
+          "oklch(37.86% 0.0080 253.85)",
+          "oklch(49.29% 0.0080 253.85)",
+          "oklch(60.71% 0.0080 253.85)",
+          "oklch(72.14% 0.0080 253.85)",
+          "oklch(83.57% 0.0080 253.85)",
+          "oklch(95.00% 0.0080 253.85)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "text",
+        "tonalRamp": [
+          "oklch(15.00% 0.0676 260.37)",
+          "oklch(26.43% 0.0676 260.37)",
+          "oklch(37.86% 0.0676 260.37)",
+          "oklch(49.29% 0.0676 260.37)",
+          "oklch(60.71% 0.0676 260.37)",
+          "oklch(72.14% 0.0676 260.37)",
+          "oklch(83.57% 0.0676 260.37)",
+          "oklch(95.00% 0.0676 260.37)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "muted",
+        "tonalRamp": [
+          "oklch(15.00% 0.0434 258.35)",
+          "oklch(26.43% 0.0434 258.35)",
+          "oklch(37.86% 0.0434 258.35)",
+          "oklch(49.29% 0.0434 258.35)",
+          "oklch(60.71% 0.0434 258.35)",
+          "oklch(72.14% 0.0434 258.35)",
+          "oklch(83.57% 0.0434 258.35)",
+          "oklch(95.00% 0.0434 258.35)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "border",
+        "tonalRamp": [
+          "oklch(15.00% 0.0162 253.91)",
+          "oklch(26.43% 0.0162 253.91)",
+          "oklch(37.86% 0.0162 253.91)",
+          "oklch(49.29% 0.0162 253.91)",
+          "oklch(60.71% 0.0162 253.91)",
+          "oklch(72.14% 0.0162 253.91)",
+          "oklch(83.57% 0.0162 253.91)",
+          "oklch(95.00% 0.0162 253.91)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "control",
+        "tonalRamp": [
+          "oklch(15.00% 0.0370 259.40)",
+          "oklch(26.43% 0.0370 259.40)",
+          "oklch(37.86% 0.0370 259.40)",
+          "oklch(49.29% 0.0370 259.40)",
+          "oklch(60.71% 0.0370 259.40)",
+          "oklch(72.14% 0.0370 259.40)",
+          "oklch(83.57% 0.0370 259.40)",
+          "oklch(95.00% 0.0370 259.40)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.1808 262.66)",
+          "oklch(26.43% 0.1808 262.66)",
+          "oklch(37.86% 0.1808 262.66)",
+          "oklch(49.29% 0.1808 262.66)",
+          "oklch(60.71% 0.1808 262.66)",
+          "oklch(72.14% 0.1808 262.66)",
+          "oklch(83.57% 0.1808 262.66)",
+          "oklch(95.00% 0.1808 262.66)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "primary-hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.1553 262.87)",
+          "oklch(26.43% 0.1553 262.87)",
+          "oklch(37.86% 0.1553 262.87)",
+          "oklch(49.29% 0.1553 262.87)",
+          "oklch(60.71% 0.1553 262.87)",
+          "oklch(72.14% 0.1553 262.87)",
+          "oklch(83.57% 0.1553 262.87)",
+          "oklch(95.00% 0.1553 262.87)"
+        ]
+      },
+      "primary-soft": {
+        "role": "primary",
+        "displayName": "primary-soft",
+        "tonalRamp": [
+          "oklch(15.00% 0.0174 264.49)",
+          "oklch(26.43% 0.0174 264.49)",
+          "oklch(37.86% 0.0174 264.49)",
+          "oklch(49.29% 0.0174 264.49)",
+          "oklch(60.71% 0.0174 264.49)",
+          "oklch(72.14% 0.0174 264.49)",
+          "oklch(83.57% 0.0174 264.49)",
+          "oklch(95.00% 0.0174 264.49)"
+        ]
+      },
+      "positive": {
+        "role": "secondary",
+        "displayName": "positive",
+        "tonalRamp": [
+          "oklch(15.00% 0.0842 165.33)",
+          "oklch(26.43% 0.0842 165.33)",
+          "oklch(37.86% 0.0842 165.33)",
+          "oklch(49.29% 0.0842 165.33)",
+          "oklch(60.71% 0.0842 165.33)",
+          "oklch(72.14% 0.0842 165.33)",
+          "oklch(83.57% 0.0842 165.33)",
+          "oklch(95.00% 0.0842 165.33)"
+        ]
+      },
+      "positive-soft": {
+        "role": "secondary",
+        "displayName": "positive-soft",
+        "tonalRamp": [
+          "oklch(15.00% 0.0141 162.47)",
+          "oklch(26.43% 0.0141 162.47)",
+          "oklch(37.86% 0.0141 162.47)",
+          "oklch(49.29% 0.0141 162.47)",
+          "oklch(60.71% 0.0141 162.47)",
+          "oklch(72.14% 0.0141 162.47)",
+          "oklch(83.57% 0.0141 162.47)",
+          "oklch(95.00% 0.0141 162.47)"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "warning",
+        "tonalRamp": [
+          "oklch(15.00% 0.1024 72.16)",
+          "oklch(26.43% 0.1024 72.16)",
+          "oklch(37.86% 0.1024 72.16)",
+          "oklch(49.29% 0.1024 72.16)",
+          "oklch(60.71% 0.1024 72.16)",
+          "oklch(72.14% 0.1024 72.16)",
+          "oklch(83.57% 0.1024 72.16)",
+          "oklch(95.00% 0.1024 72.16)"
+        ]
+      },
+      "warning-soft": {
+        "role": "secondary",
+        "displayName": "warning-soft",
+        "tonalRamp": [
+          "oklch(15.00% 0.0409 90.24)",
+          "oklch(26.43% 0.0409 90.24)",
+          "oklch(37.86% 0.0409 90.24)",
+          "oklch(49.29% 0.0409 90.24)",
+          "oklch(60.71% 0.0409 90.24)",
+          "oklch(72.14% 0.0409 90.24)",
+          "oklch(83.57% 0.0409 90.24)",
+          "oklch(95.00% 0.0409 90.24)"
+        ]
+      },
+      "negative": {
+        "role": "secondary",
+        "displayName": "negative",
+        "tonalRamp": [
+          "oklch(15.00% 0.1686 19.68)",
+          "oklch(26.43% 0.1686 19.68)",
+          "oklch(37.86% 0.1686 19.68)",
+          "oklch(49.29% 0.1686 19.68)",
+          "oklch(60.71% 0.1686 19.68)",
+          "oklch(72.14% 0.1686 19.68)",
+          "oklch(83.57% 0.1686 19.68)",
+          "oklch(95.00% 0.1686 19.68)"
+        ]
+      },
+      "negative-soft": {
+        "role": "secondary",
+        "displayName": "negative-soft",
+        "tonalRamp": [
+          "oklch(15.00% 0.0167 3.65)",
+          "oklch(26.43% 0.0167 3.65)",
+          "oklch(37.86% 0.0167 3.65)",
+          "oklch(49.29% 0.0167 3.65)",
+          "oklch(60.71% 0.0167 3.65)",
+          "oklch(72.14% 0.0167 3.65)",
+          "oklch(83.57% 0.0167 3.65)",
+          "oklch(95.00% 0.0167 3.65)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "headline",
+        "purpose": "ชื่อหน้า desktop"
+      },
+      "headline-mobile": {
+        "displayName": "headline-mobile",
+        "purpose": "ชื่อหน้า mobile"
+      },
+      "title": {
+        "displayName": "title",
+        "purpose": "หัวข้อ section"
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "เนื้อหาหลัก"
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "label ของ controls"
+      },
+      "metric": {
+        "displayName": "metric",
+        "purpose": "ยอดสรุป desktop"
+      },
+      "metric-compact": {
+        "displayName": "metric-compact",
+        "purpose": "ยอดสรุปพื้นที่แคบ"
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 16px 64px #172b4d30",
+        "purpose": "เฉพาะ native dialog"
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "180ms ease-out",
+        "purpose": "background, border-color, color; ปิดเมื่อ reduced motion"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "767px"
+      },
+      {
+        "name": "sidebar",
+        "value": "1024px"
+      },
+      {
+        "name": "two-column-budget",
+        "value": "1200px"
+      },
+      {
+        "name": "wide-money-stack-max",
+        "value": "1399px"
+      }
+    ],
+    "previewNotes": "Tonal ramps สังเคราะห์เพื่อ preview เท่านั้น ไม่ใช่ token palette เพิ่มเติม; snippets อิง CSS ที่ใช้งานและมี fallback สำหรับ shadow DOM แยกเดี่ยว",
+    "mobileAdaptation": {
+      "target": "iPhone 17",
+      "viewportFit": "cover",
+      "surfacePadding": "16px",
+      "sectionHeading": "18px",
+      "secondaryMetric": "24px",
+      "featuredMetric": "30px",
+      "selectMinHeight": "48px",
+      "chartTables": "toggle on mobile; visible on desktop",
+      "safeArea": "all four edges",
+      "verification": "docs/iphone17-verification.md"
+    }
+  },
+  "components": [
+    {
+      "name": "Button primary",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "การกระทำที่ใช้จริงในแอป",
+      "html": "<button class=\"ds-btn-primary\">เพิ่มรายการ</button>",
+      "css": ".ds-btn-primary{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--border,#d8e0ea);border-radius:8px;padding:9px 16px;font-weight:500;cursor:pointer;transition:background 180ms ease-out,border-color 180ms ease-out,color 180ms ease-out;background:var(--primary,#2458c6);color:#fff;border-color:var(--primary,#2458c6)}.ds-btn-primary:hover{background:var(--primary-hover,#1b45a0);}.ds-btn-primary:active{background:var(--primary-soft,#eaf0fc)}.ds-btn-primary:focus-visible{outline:3px solid var(--primary,#2458c6);outline-offset:3px}.ds-btn-primary:disabled{opacity:.6;cursor:wait} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Button secondary",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "การกระทำที่ใช้จริงในแอป",
+      "html": "<button class=\"ds-btn-secondary\">ตั้งงบเดือนนี้</button>",
+      "css": ".ds-btn-secondary{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--border,#d8e0ea);border-radius:8px;padding:9px 16px;font-weight:500;cursor:pointer;transition:background 180ms ease-out,border-color 180ms ease-out,color 180ms ease-out;background:var(--surface,#fff);color:var(--text,#172b4d);border-color:var(--border,#d8e0ea)}.ds-btn-secondary:hover{background:var(--surface-muted,#eef2f7);border-color:var(--control,#7c8aa0);}.ds-btn-secondary:active{background:var(--primary-soft,#eaf0fc)}.ds-btn-secondary:focus-visible{outline:3px solid var(--primary,#2458c6);outline-offset:3px}.ds-btn-secondary:disabled{opacity:.6;cursor:wait} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Button danger",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "การกระทำที่ใช้จริงในแอป",
+      "html": "<button class=\"ds-btn-danger\">ลบรายการ</button>",
+      "css": ".ds-btn-danger{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--border,#d8e0ea);border-radius:8px;padding:9px 16px;font-weight:500;cursor:pointer;transition:background 180ms ease-out,border-color 180ms ease-out,color 180ms ease-out;background:var(--negative,#b22d3c);color:#fff;border-color:var(--negative,#b22d3c)}.ds-btn-danger:hover{background:var(--surface-muted,#eef2f7);}.ds-btn-danger:active{background:var(--primary-soft,#eaf0fc)}.ds-btn-danger:focus-visible{outline:3px solid var(--primary,#2458c6);outline-offset:3px}.ds-btn-danger:disabled{opacity:.6;cursor:wait} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "MoneyInput",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "ช่องกรอกพร้อม label ที่เข้าถึงได้",
+      "html": "<label class=\"ds-label\">จำนวนเงิน (บาท)<input class=\"ds-input\" inputmode=\"decimal\" value=\"1500.00\"></label>",
+      "css": ".ds-label{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:var(--text,#172b4d)}.ds-input{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;color:var(--text,#172b4d);background:var(--surface,#fff);border:1px solid var(--control,#7c8aa0);border-radius:8px;padding:10px 12px;min-height:44px;width:100%;min-width:0;caret-color:var(--primary,#2458c6)}.ds-input:focus-visible{outline:3px solid var(--primary,#2458c6);outline-offset:3px}.ds-input[aria-invalid=\"true\"]{border-color:var(--negative,#b22d3c)} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Sidebar navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "สถานะหน้าปัจจุบันใน sidebar",
+      "html": "<nav class=\"ds-nav\" aria-label=\"เมนูหลัก\"><a href=\"#month\" aria-current=\"page\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 11h18\"/></svg>เดือนนี้</a><a href=\"#transactions\">รายการ</a></nav>",
+      "css": ".ds-nav{display:grid;gap:8px;width:224px}.ds-nav a{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;display:flex;align-items:center;gap:12px;padding:12px;min-height:48px;border-radius:8px;color:var(--muted,#52627a);text-decoration:none;transition:background 180ms ease-out,color 180ms ease-out}.ds-nav a:hover{background:var(--canvas,#f6f8fb);color:var(--text,#172b4d)}.ds-nav a[aria-current=\"page\"]{background:var(--primary-soft,#eaf0fc);color:var(--primary,#2458c6);font-weight:600}.ds-nav a:focus-visible{outline:3px solid var(--primary,#2458c6);outline-offset:3px} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Entry kind",
+      "kind": "chip",
+      "refersTo": "entry-tag",
+      "description": "ชนิดรายการใน TransactionList",
+      "html": "<span class=\"ds-tag\">ใช้จ่าย</span> <span class=\"ds-tag ds-tag-positive\">เก็บ/ลงทุน</span>",
+      "css": ".ds-tag{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;display:inline-flex;padding:2px 8px;background:var(--surface-muted,#eef2f7);color:var(--text,#172b4d);border-radius:6px;font-size:12px}.ds-tag-positive{background:var(--positive-soft,#eaf5ef);color:var(--positive,#176349)} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Surface and SectionHead",
+      "kind": "card",
+      "refersTo": "surface",
+      "description": "กรอบเนื้อหาร่วม",
+      "html": "<section class=\"ds-surface\"><div class=\"ds-section\"><h2>รายการล่าสุด</h2><p>ข้อมูลที่บันทึกในเดือนนี้</p></div></section>",
+      "css": ".ds-surface{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;background:var(--surface,#fff);color:var(--text,#172b4d);border:1px solid var(--border,#d8e0ea);border-radius:16px;padding:24px;min-width:0}.ds-section{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}.ds-section h2{margin:0;font-size:20px;line-height:1.5;font-weight:600}.ds-section p{margin:0;font-size:14px;color:var(--muted,#52627a)} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Featured MetricCard",
+      "kind": "card",
+      "refersTo": "metric-featured",
+      "description": "กรอบเนื้อหาร่วม",
+      "html": "<div class=\"ds-metric\"><span>งบรายจ่ายเหลือ</span><strong>12,500.00</strong><small>ส่วนที่เหลือจากงบรายจ่ายของคุณ</small></div>",
+      "css": ".ds-metric{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;display:flex;flex-direction:column;gap:12px;min-width:0;padding:24px;border:1px solid var(--primary,#2458c6);border-radius:16px;background:var(--primary,#2458c6);color:white}.ds-metric>span,.ds-metric small{font-size:14px;color:#edf2ff}.ds-metric strong{font-size:36px;line-height:1.3;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.ds-metric small{margin-top:auto} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Section tabs",
+      "kind": "custom",
+      "refersTo": "section-tabs",
+      "description": "รูปแบบข้อมูลร่วมของหน้าเดือนและส่วนตั้งค่า",
+      "html": "<div class=\"ds-tabs\" role=\"group\" aria-label=\"ส่วนตั้งค่า\"><button aria-pressed=\"true\">ทั่วไป</button><button aria-pressed=\"false\">หมวดงบ</button></div>",
+      "css": ".ds-tabs{display:flex;gap:4px;padding:4px;width:fit-content;max-width:100%;background:var(--surface-muted,#eef2f7);border-radius:10px}.ds-tabs button{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--border,#d8e0ea);border-radius:8px;padding:9px 16px;font-weight:500;cursor:pointer;transition:background 180ms ease-out,border-color 180ms ease-out,color 180ms ease-out;font-size:14px;border-color:transparent;background:transparent;color:var(--text,#172b4d)}.ds-tabs button:hover{background:var(--surface-muted,#eef2f7);border-color:var(--control,#7c8aa0)}.ds-tabs button[aria-pressed=\"true\"]{background:var(--surface,#fff);color:var(--primary,#2458c6);border-color:var(--border,#d8e0ea);font-weight:600}.ds-tabs button:focus-visible{outline:3px solid var(--primary,#2458c6);outline-offset:3px} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    },
+    {
+      "name": "Income allocation strip",
+      "kind": "custom",
+      "refersTo": "income-strip",
+      "description": "รูปแบบข้อมูลร่วมของหน้าเดือนและส่วนตั้งค่า",
+      "html": "<section class=\"ds-income\"><div><span>เงินเดือน</span><strong>45,000.00</strong></div><div><span>รายได้เสริม</span><strong>3,000.00</strong></div><div><span>ยังไม่จัดสรรจากเงินเดือน</span><strong>5,000.00</strong></div></section>",
+      "css": ".ds-income{font-family:\"Noto Sans Thai\",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:20px 24px;border:1px solid var(--border,#d8e0ea);border-radius:16px;background:var(--surface,#fff);color:var(--text,#172b4d)}.ds-income>div{display:flex;flex-wrap:wrap;gap:8px 12px;min-width:0}.ds-income>div+div{border-left:1px solid var(--border,#d8e0ea);padding-left:24px}.ds-income span{font-size:14px;color:var(--muted,#52627a);flex-basis:100%}.ds-income strong{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}@media(max-width:767px){.ds-income{grid-template-columns:minmax(0,1fr);gap:0;padding:20px 16px}.ds-income>div{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 0}.ds-income>div+div{border-left:0;border-top:1px solid var(--border,#d8e0ea);padding-left:0}.ds-income strong{font-size:18px;text-align:right}} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "",
+    "overview": "MyMoney เป็นเครื่องมือจัดสรรเงินรายเดือนภาษาไทยในโหมด Operate: เห็นสถานะการเงิน อ่านยอด และลงมือทำต่อได้ในพื้นที่เดียว ใช้ palette เดิมและ Noto Sans Thai ที่ self-host ไม่สร้างชื่อแบรนด์หรืออุปมาใหม่\n\nหน้าจอใช้ความต่างของตัวเลข น้ำหนักหัวข้อ เส้นขอบ และแนวจัดวางร่วมกัน เพื่อแยกเงินใช้จ่าย เงินเก็บ/ลงทุน และมูลค่าพอร์ตอย่างชัดเจน สีช่วยอธิบายสถานะพร้อมข้อความเสมอ",
+    "keyCharacteristics": [
+      "ลำดับข้อมูลทางการเงินชัดเจน",
+      "พื้นขาวบน canvas อ่อน ใช้เส้นขอบสร้างระดับ",
+      "ภาษาไทยและจำนวนเงินอ่านได้ทั้งมือถือและ desktop"
+    ],
+    "rules": [
+      {
+        "name": "Financial Meaning",
+        "body": "สี positive ใช้กับเงินเก็บและความสำเร็จของแผน; negative ใช้กับรายจ่ายเกินงบ พร้อมคำอธิบายสถานะ ไม่ตีความเงินเก็บเป็นรายจ่าย",
+        "section": "colors"
+      },
+      {
+        "name": "Money First",
+        "body": "จำนวนเงินใช้ tabular numerals และ formatMoney; ยอดเงินจริงแสดงสองตำแหน่ง ไม่ย่อเป็น M หรือซ่อนด้วย ellipsis ปรับ grid ให้รองรับความกว้างก่อน",
+        "section": "typography"
+      },
+      {
+        "name": "Border Before Shadow",
+        "body": "พื้นผิวปกติใช้สีและเส้นขอบสร้างระดับ ใช้เงาเฉพาะ dialog",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do ใช้ PageHeader, SectionHead, MetricCard และ Toolbar ที่มีอยู่ก่อนสร้างรูปแบบใหม่",
+      "Do รักษาชื่อหน้า ตัวเลือกเดือน และการกระทำหลักเป็นชุดเดียวกัน; แสดงสถานะก่อนรายละเอียด",
+      "Do คง label ที่เข้าถึงได้ เป้าหมายกดอย่างน้อย 44px และ focus ring",
+      "Do รองรับข้อความไทยยาว ยอดเงินเพดาน สถานะว่าง และ reduced motion"
+    ],
+    "donts": [
+      "Don't ใช้สีเพียงอย่างเดียวอธิบายสถานะหรือเปลี่ยนความหมาย expense/saving",
+      "Don't เพิ่มเงาบน surface ปกติหรือสร้าง palette/font ใหม่",
+      "Don't ย่อหรือตัดยอดเงินเพื่อรักษา grid หรือทำให้ทั้งหน้าเลื่อนแนวนอน"
+    ]
+  }
+}

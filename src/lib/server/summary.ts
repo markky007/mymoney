@@ -61,7 +61,11 @@ export async function monthlySummary(db: D1Database, month: string) {
     ...totals,
     budgetSatang,
     expenseBudgetSatang,
-    expenseRemainingSatang: expenseBudgetSatang - totals.expenseSatang,
+    expenseRemainingSatang: sumSafe([
+      salarySatang ?? 0,
+      -totals.expenseSatang,
+      -totals.savingSatang,
+    ]),
     extraSatang: sumSafe(
       entries
         .filter((t) => t.incomeKind === "extra")

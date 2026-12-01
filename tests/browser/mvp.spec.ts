@@ -170,6 +170,49 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
 
   await page.getByRole("link", { name: "ตั้งค่า", exact: true }).click();
   await page.getByRole("button", { name: "หมวดงบ", exact: true }).click();
+  await expect(page).toHaveURL(/section=categories/);
+  const categoryRows = page.locator(".category-row");
+  await expect(categoryRows).toHaveCount(2);
+  const originalOrder = await categoryRows.locator("strong").allTextContents();
+  await expect(page.getByRole("button", { name: /^เลื่อน .* (ขึ้น|ลง)$/ })).toHaveCount(0);
+  const handle = categoryRows.first().getByRole("button", { name: /^จัดลำดับ/ });
+  const source = await handle.boundingBox();
+  const target = await categoryRows.nth(1).boundingBox();
+  if (!source || !target) throw new Error("Missing category drag bounds");
+  await page.mouse.move(source.x + source.width / 2, source.y + source.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await expect(categoryRows.first().locator("strong")).toHaveText(originalOrder[1]);
+  await page.reload();
+  await page.getByRole("button", { name: "หมวดงบ", exact: true }).click();
+  await expect(categoryRows.first().locator("strong")).toHaveText(originalOrder[1]);
+  await categoryRows.first().getByRole("button", { name: /^จัดลำดับ/ }).press("ArrowDown");
+  await expect(categoryRows.locator("strong")).toHaveText(originalOrder);
+  await page.setViewportSize({ width: 390, height: 900 });
+  await categoryRows.first().scrollIntoViewIfNeeded();
+  const touchSource = await categoryRows.first().locator(".category-drag-handle").boundingBox();
+  const touchTarget = await categoryRows.nth(1).boundingBox();
+  if (!touchSource || !touchTarget) throw new Error("Missing touch drag bounds");
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchStart", touchPoints: [{ x: touchSource.x + 22, y: touchSource.y + 22 }],
+  });
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchMove", touchPoints: [{ x: touchTarget.x + 30, y: touchTarget.y + touchTarget.height / 2 }],
+  });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(categoryRows.first().locator("strong")).toHaveText(originalOrder[1]);
+  await categoryRows.first().getByRole("button", { name: /^จัดลำดับ/ }).press("ArrowDown");
+  await expect(categoryRows.locator("strong")).toHaveText(originalOrder);
+  await cdp.detach();
+  await expect(page.locator(".category-drag-handle").first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "/tmp/mymoney-settings-drag-mobile.png", fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.screenshot({ path: "/tmp/mymoney-settings-drag-desktop.png", fullPage: true });
+
+
   await page
     .locator(".category-row")
     .filter({ hasText: "อาหารและเครื่องดื่ม" })

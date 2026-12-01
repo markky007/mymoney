@@ -1,5 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { accessConfig, verifyAccess } from "./access";
+import { authorizeAccess, requestOrigin } from "./access";
 import { requireSameOrigin } from "./guard";
 import { MutationConflict } from "./mutations";
 import type { ApiErrorCode } from "../domain/contracts";
@@ -37,10 +37,7 @@ export async function handle(
   const fail = (code: ApiErrorCode, message: string, status: number) =>
     Response.json({ ok: false, error: { code, message } }, { status, headers });
   try {
-    await verifyAccess(
-      request.headers.get("Cf-Access-Jwt-Assertion"),
-      accessConfig(env),
-    );
+    await authorizeAccess(request.headers, env);
   } catch {
     return fail("UNAUTHORIZED", "กรุณาเข้าสู่ระบบอีกครั้งเพื่อบันทึกต่อ", 401);
   }
@@ -48,7 +45,7 @@ export async function handle(
   const key = request.headers.get("Idempotency-Key") ?? "";
   if (request.method !== "GET") {
     try {
-      requireSameOrigin(request, env.APP_ORIGIN);
+      requireSameOrigin(request, requestOrigin(request, env.APP_ORIGIN));
     } catch {
       return fail("FORBIDDEN", "คำขอบันทึกไม่ได้รับอนุญาต", 403);
     }

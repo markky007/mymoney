@@ -1,4 +1,5 @@
 "use client";
+import { SectionHead } from "./ui/presentation";
 import { useEffect, useState } from "react";
 import { api, decimal } from "@/lib/client/api";
 import { formatMonth } from "@/lib/domain/calendar";
@@ -40,11 +41,7 @@ export function SnapshotForm({
   }, [month, retry]);
   return (
     <section className="surface settings-form">
-      <h2>มูลค่าพอร์ต · {formatMonth(month)}</h2>
-      <p className="muted">
-        มูลค่ารวมเงินเก็บและเงินลงทุน ณ สิ้นเดือน (บาท)
-        แยกจากยอดเก็บ/ลงทุนที่บันทึกระหว่างเดือน
-      </p>
+      <SectionHead title={<>มูลค่าพอร์ต · {formatMonth(month)}</>} description="มูลค่ารวมเงินเก็บและเงินลงทุน ณ สิ้นเดือน (บาท) แยกจากยอดเก็บ/ลงทุนที่บันทึกระหว่างเดือน" />
       {error ? (
         <Notice error>
           {error}

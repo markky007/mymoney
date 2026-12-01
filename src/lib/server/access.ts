@@ -63,3 +63,29 @@ export async function verifyAccess(
     throw new Error("Unauthorized");
   return { subject: payload.sub, email: payload.email };
 }
+
+export function isLocalDevelopment(headers: Headers) {
+  return (
+    process.env.NODE_ENV === "development" &&
+    process.env.LOCAL_DEV_AUTH === "1" &&
+    /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(headers.get("host") ?? "") &&
+    !["forwarded", "cf-connecting-ip", "cf-ray", "cf-access-jwt-assertion"].some(
+      (name) => headers.has(name),
+    ) &&
+    ["x-forwarded-host"].every(
+      (name) => !headers.has(name) || headers.get(name) === headers.get("host"),
+    )
+  );
+}
+
+export async function authorizeAccess(headers: Headers, env: CloudflareEnv) {
+  if (isLocalDevelopment(headers))
+    return { subject: "local-development", email: "local@localhost" };
+  return verifyAccess(headers.get("Cf-Access-Jwt-Assertion"), accessConfig(env));
+}
+
+export function requestOrigin(request: Request, configuredOrigin?: string) {
+  return isLocalDevelopment(request.headers)
+    ? `http://${request.headers.get("host")}`
+    : configuredOrigin;
+}

@@ -12,7 +12,9 @@ import {
   Notice,
   useMutation,
 } from "../ui/controls";
+import { MetricCard, SectionHead } from "../ui/presentation";
 import { TransactionList } from "../transactions/transaction-list";
+import { ExpenseCategoryIcon } from "./expense-category-icon";
 const desktopQuery = "(min-width: 1024px)";
 function subscribeDesktop(change: () => void) {
   const query = window.matchMedia(desktopQuery);
@@ -126,12 +128,7 @@ export function MonthView({
     </>
   );
   return (
-    <>
-      <div className="actions">
-        <button onClick={() => navigate(`/trends?month=${data.month}`)}>
-          บันทึกมูลค่าพอร์ตสิ้นเดือน
-        </button>
-      </div>
+    <div className="month-overview">
       {!!data.futureRecurringCount && (
         <Notice>
           ยอดจริงรวมรายการประจำในอนาคต {data.futureRecurringCount} รายการ ·{" "}
@@ -139,165 +136,136 @@ export function MonthView({
         </Notice>
       )}
       <section className="metrics" aria-label="สรุปเดือน">
-        <div>
-          <span>ใช้จ่ายแล้ว</span>
-          <strong>{formatMoney(data.expenseSatang)}</strong>
-        </div>
-        <div>
-          <span>
-            {data.expenseRemainingSatang < 0
-              ? "รายจ่ายเกินงบ"
-              : "งบรายจ่ายเหลือ"}
-          </span>
-          <strong className={data.expenseRemainingSatang < 0 ? "negative" : ""}>
-            {formatMoney(Math.abs(data.expenseRemainingSatang))}
-          </strong>
-        </div>
-        <div>
-          <span>เก็บ / ลงทุนแล้ว</span>
-          <strong className="positive">{formatMoney(data.savingSatang)}</strong>
-        </div>
+        <MetricCard label={data.expenseRemainingSatang < 0 ? "รายจ่ายเกินงบ" : "งบรายจ่ายเหลือ"}
+          value={formatMoney(Math.abs(data.expenseRemainingSatang))}
+          detail="เงินเดือนหักใช้จ่ายและเก็บ / ลงทุนที่บันทึกแล้ว"
+          tone={data.expenseRemainingSatang < 0 ? "over" : "featured"} />
+        <MetricCard label="ใช้จ่ายแล้ว" value={formatMoney(data.expenseSatang)} detail="ยอดรายจ่ายที่บันทึกในเดือนนี้" />
+        <MetricCard label="เก็บ / ลงทุนแล้ว" value={formatMoney(data.savingSatang)} detail="ยอดที่บันทึกเข้าหมวดเก็บและลงทุน" tone="positive" />
       </section>
-      <section className="income-strip">
-        <div>
-          <span className="muted">เงินเดือน</span>
-          <strong>{formatMoney(data.salarySatang ?? 0)}</strong>
-          <button
-            onClick={() => {
-              setSalary(decimal(data.salarySatang ?? 0));
-              setSalaryOpen(true);
-              mutation.setError("");
-            }}
-          >
-            แก้เงินเดือน
-          </button>
-        </div>
-        <div>
-          <span className="muted">รายได้เสริม</span>
-          <strong>{formatMoney(data.extraSatang)}</strong>
-        </div>
-        <div>
-          <span className="muted">ยังไม่จัดสรรจากเงินเดือน</span>
-          <strong
-            className={(data.unallocatedSatang ?? 0) < 0 ? "warning" : ""}
-          >
-            {formatMoney(data.unallocatedSatang ?? 0)}
-          </strong>
-        </div>
-      </section>
-      <section className="surface">
-        <div className="section-head">
+      <section className="surface income-card" aria-label="รายได้และการจัดสรร">
+        <SectionHead title="รายได้และการจัดสรร" description="งบแต่ละหมวดจัดสรรจากเงินเดือน · รายได้เสริมแสดงแยกจากงบ" action={<button
+              onClick={() => {
+                setSalary(decimal(data.salarySatang ?? 0));
+                setSalaryOpen(true);
+                mutation.setError("");
+              }}
+            >
+              แก้เงินเดือน
+            </button>} />
+          <div className="income-strip">
           <div>
-            <h2>งบของเดือนนี้</h2>
-            <p className="muted">เงินเดือน − งบทุกหมวด · รายได้เสริมแสดงแยก</p>
+            <span className="muted">เงินเดือน</span>
+            <strong>{formatMoney(data.salarySatang ?? 0)}</strong>
+
           </div>
-          <button
-            onClick={() => {
-              setDraft(
-                Object.fromEntries(
-                  data.rows.map((row) => [
-                    row.categoryId,
-                    decimal(row.budgetSatang),
-                  ]),
-                ),
-              );
-              setEditor(true);
-              mutation.setError("");
-            }}
-          >
-            ตั้งงบเดือนนี้
-          </button>
-        </div>
-        {editor && desktop && (
-          <section aria-label="แก้ไขงบเดือนนี้">{budgetForm}</section>
-        )}
-        {data.budgetSatang === 0 && data.rows.length > 0 && (
-          <Notice>ยังไม่ได้ตั้งงบเดือนนี้ บันทึกรายการได้ตามปกติ</Notice>
-        )}
-        {data.rows.length === 0 && (
-          <EmptyState title="เริ่มจากหมวดงบที่คุณใช้จริง">
-            <button onClick={() => navigate("/settings?section=categories")}>
-              เพิ่มหมวด
-            </button>
-          </EmptyState>
-        )}
-        {!(editor && desktop) &&
-          (["expense", "saving"] as const).map((kind) => (
-            <div className="budget-section" key={kind}>
-              <h3>{kind === "expense" ? "ใช้จ่าย" : "เก็บ / ลงทุน"}</h3>
-              <div className="budget-head">
-                <span>หมวด</span>
-                <span>บันทึกแล้ว / งบ</span>
-                <span>สถานะ</span>
-              </div>
-              {data.rows
-                .filter((row) => row.kind === kind)
-                .map((row) => (
-                  <div className="budget-row" key={row.categoryId}>
-                    <button
-                      className="category-link"
-                      onClick={() =>
-                        navigate(
-                          `/transactions?month=${data.month}&kind=${kind}&categoryId=${row.categoryId}`,
-                        )
-                      }
-                    >
-                      {row.name}
-                      {row.archivedAt && <small>เก็บถาวร</small>}
-                    </button>
-                    <div className="budget-amount">
-                      <span>
-                        {formatMoney(row.actualSatang)} /{" "}
-                        {formatMoney(row.budgetSatang)}
-                      </span>
-                      <div
-                        className={`progress ${kind === "saving" ? "saving" : row.remainingSatang < 0 ? "over" : ""}`}
-                        role="img"
-                        aria-label={
-                          row.percentage === null
-                            ? "ยังไม่ตั้งงบ"
-                            : `${row.percentage.toFixed(0)}% ของงบ`
+          <div>
+            <span className="muted">รายได้เสริม</span>
+            <strong>{formatMoney(data.extraSatang)}</strong>
+          </div>
+          <div>
+            <span className="muted">ยังไม่จัดสรรจากเงินเดือน</span>
+            <strong
+              className={(data.unallocatedSatang ?? 0) < 0 ? "warning" : ""}
+            >
+              {formatMoney(data.unallocatedSatang ?? 0)}
+            </strong>
+          </div>
+          </div>
+      </section>
+      <section className="budget-overview" aria-label="งบของเดือนนี้">
+        <SectionHead title="งบของเดือนนี้" description="แยกเงินใช้จ่ายและเงินเก็บ ติดตามได้ในที่เดียว" action={
+          <button onClick={() => {
+            setDraft(Object.fromEntries(data.rows.map((row) => [row.categoryId, decimal(row.budgetSatang)])));
+            setEditor(true); mutation.setError("");
+          }}>ตั้งงบเดือนนี้</button>
+        } />
+        {editor && desktop && <section className="surface budget-editor" aria-label="แก้ไขงบเดือนนี้">{budgetForm}</section>}
+        {data.budgetSatang === 0 && data.rows.length > 0 && <Notice>ยังไม่ได้ตั้งงบเดือนนี้ บันทึกรายการได้ตามปกติ</Notice>}
+        {data.rows.length === 0 ? (
+          <div className="surface"><EmptyState title="เริ่มจากหมวดงบที่คุณใช้จริง">
+            <button onClick={() => navigate("/settings?section=categories")}>เพิ่มหมวด</button>
+          </EmptyState></div>
+        ) : !(editor && desktop) && (
+          <div className="budget-grid">
+            {(["expense", "saving"] as const).map((kind) => (
+              <section className={`surface budget-panel budget-${kind}`} key={kind}>
+                <SectionHead title={kind === "expense" ? "ใช้จ่าย" : "เก็บ / ลงทุน"}
+                  description={kind === "expense" ? "ยอดที่บันทึกเทียบกับงบรายจ่าย" : "ยอดเก็บและลงทุนเทียบกับแผน"} />
+                {data.rows.some((row) => row.kind === kind) ? <>
+                  <div className="budget-head"><span>หมวด</span><span>บันทึกแล้ว / งบ</span><span>สถานะ</span></div>
+                  {data.rows.filter((row) => row.kind === kind).map((row) => (
+                    <div className="budget-row" key={row.categoryId}>
+                      <button
+                        className="category-link"
+                        onClick={() =>
+                          navigate(
+                            `/transactions?month=${data.month}&kind=${kind}&categoryId=${row.categoryId}`,
+                          )
                         }
                       >
-                        <i
-                          style={{
-                            width: `${Math.min(100, row.percentage ?? (row.actualSatang ? 100 : 0))}%`,
-                          }}
-                        />
+                        {kind === "expense" && <ExpenseCategoryIcon name={row.name} />}
+                        <span>{row.name}
+                          {row.archivedAt && <small>เก็บถาวร</small>}
+                        </span>
+                      </button>
+                      <div className="budget-amount">
+                        <span>
+                          {formatMoney(row.actualSatang)} /{" "}
+                          {formatMoney(row.budgetSatang)}
+                        </span>
+                        <div
+                          className={`progress ${kind === "saving" ? "saving" : row.remainingSatang < 0 ? "over" : ""}`}
+                          role="img"
+                          aria-label={
+                            row.percentage === null
+                              ? "ยังไม่ตั้งงบ"
+                              : `${row.percentage.toFixed(0)}% ของงบ`
+                          }
+                        >
+                          <i
+                            style={{
+                              width: `${Math.min(100, row.percentage ?? (row.actualSatang ? 100 : 0))}%`,
+                            }}
+                          />
+                        </div>
                       </div>
-                    </div>
-                    <span
-                      className={
-                        kind === "saving"
-                          ? "positive"
+                      <span
+                        className={
+                          kind === "saving"
+                            ? "positive"
+                            : row.remainingSatang < 0
+                              ? "negative"
+                              : "muted"
+                        }
+                      >
+                        {kind === "saving"
+                          ? row.remainingSatang <= 0 && row.actualSatang > 0
+                            ? "ถึงแผนแล้ว"
+                            : "เหลือตามแผน"
                           : row.remainingSatang < 0
-                            ? "negative"
-                            : "muted"
-                      }
-                    >
-                      {kind === "saving"
-                        ? row.remainingSatang <= 0 && row.actualSatang > 0
-                          ? "ถึงแผนแล้ว"
-                          : "เหลือตามแผน"
-                        : row.remainingSatang < 0
-                          ? "เกินงบ"
-                          : "เหลือ"}
-                      <strong>
-                        {formatMoney(Math.abs(row.remainingSatang))}
-                      </strong>
-                    </span>
-                  </div>
-                ))}
-            </div>
-          ))}
+                            ? "เกินงบ"
+                            : "เหลือ"}
+                        <strong>
+                          {formatMoney(Math.abs(row.remainingSatang))}
+                        </strong>
+                      </span>
+                    </div>
+                  ))}
+                </> : <EmptyState title={kind === "expense" ? "ยังไม่มีหมวดใช้จ่าย" : "ยังไม่มีหมวดเก็บ / ลงทุน"}>
+                  <button onClick={() => navigate("/settings?section=categories")}>เพิ่มหมวด</button>
+                </EmptyState>}
+                {kind === "saving" && <div className="portfolio-link">
+                  <p className="muted">ติดตามมูลค่าพอร์ตจากยอดรวมสิ้นเดือน</p>
+                  <button onClick={() => navigate(`/trends?month=${data.month}&tab=portfolio`)}>บันทึกมูลค่าพอร์ตสิ้นเดือน</button>
+                </div>}
+              </section>
+            ))}
+          </div>
+        )}
       </section>
-      <section className="surface">
-        <div className="section-head">
-          <h2>รายการล่าสุด</h2>
-          <button onClick={() => navigate(`/transactions?month=${data.month}`)}>
-            ดูรายการทั้งหมด
-          </button>
-        </div>
+      <section className="surface recent-card">
+        <SectionHead title="รายการล่าสุด" action={<button onClick={() => navigate(`/transactions?month=${data.month}`)}>ดูรายการทั้งหมด</button>} />
         {data.recent.length ? (
           <TransactionList
             entries={data.recent}
@@ -361,6 +329,6 @@ export function MonthView({
           </Form>
         </Modal>
       )}
-    </>
+    </div>
   );
 }

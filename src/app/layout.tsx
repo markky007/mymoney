@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 import { requireAccess } from "@/lib/server/guard";
@@ -13,6 +13,12 @@ const noto = localFont({
 export const metadata: Metadata = {
   title: "MyMoney · จัดสรรเงินรายเดือน",
   description: "จัดงบ บันทึกรายจ่าย และแยกเงินเก็บในแต่ละเดือน",
+};
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f6f8fb",
 };
 export const dynamic = "force-dynamic";
 export default async function RootLayout({

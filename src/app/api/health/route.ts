@@ -1,15 +1,12 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { accessConfig, verifyAccess } from "@/lib/server/access";
+import { authorizeAccess } from "@/lib/server/access";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const { env } = getCloudflareContext();
   try {
-    await verifyAccess(
-      request.headers.get("Cf-Access-Jwt-Assertion"),
-      accessConfig(env),
-    );
+    await authorizeAccess(request.headers, env);
   } catch {
     return Response.json(
       {

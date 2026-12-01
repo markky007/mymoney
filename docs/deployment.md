@@ -1,5 +1,32 @@
 # Deployment status — 1 ธันวาคม 2026 (Asia/Bangkok)
 
+## iPhone 17 responsive release — สำเร็จ
+
+1 ธันวาคม 2026: deployed version `62a4a817-9a6e-4949-b643-90235e42a019` ด้วย OpenNext. Rollback code target ก่อนหน้านี้ `f97cc603-f70c-4016-bad0-d59ea1cafaa4`. DB/ASSETS และ Cron เดิม; ไม่ทำ migration. Worker checks 215, browser tests 7 (รวม WebKit iPhone17), unit tests49, lint และ production build ผ่าน. Anonymous month/health HTTP302 หลัง deploy. ไม่ได้ยืนยัน authenticated production smoke รอบนี้หรือทดสอบเครื่องจริง. รายละเอียด `docs/iphone17-verification.md`.
+
+## Monthly remaining balance and expense icons — สำเร็จ
+
+- Deploy ตามคำสั่งผู้ใช้วันที่ 1 ธันวาคม 2026 ผ่าน `npm exec -- opennextjs-cloudflare deploy` สำเร็จทั้ง upload และ triggers.
+- URL: [MyMoney](https://mymoney.tanakit-wo.workers.dev/month)
+- Active version: `d402af03-45c8-47f2-96fb-4b470ce6530c`; rollback code target: `f97cc603-f70c-4016-bad0-d59ea1cafaa4`.
+- ยอดงบรายจ่ายเหลือใช้เงินเดือนหักรายจ่ายและเก็บ/ลงทุนที่บันทึกจริง; เพิ่มไอคอน SVG ตามชื่อหมวดใช้จ่ายพร้อม fallback สำหรับหมวดอื่น.
+- Gates: 49 tests, lint, Next/OpenNext build และ 215 compiled Worker checks ผ่าน. ปรับค่าคาดหวัง Worker test ให้ตรงสูตรใหม่. ไอคอนตรวจบน local dev ด้วยข้อมูลสมมติที่ 375/1440px แล้ว ไม่ล้นจอ.
+- ไม่มี migration หรือการแก้ production data ใน release นี้; DB/ASSETS และ Cron เดิม. ไม่ได้ตรวจ authenticated production UI ในรอบนี้.
+
+## UI redesign production release — สำเร็จ
+
+วันที่ 1 ธันวาคม 2026 ผู้ใช้สั่ง deploy หลังปรับ UI ทุกหน้าหลักและผ่านการตรวจใน `docs/ui-redesign-verification.md`.
+
+- URL: [MyMoney](https://mymoney.tanakit-wo.workers.dev/month)
+- Deploy ด้วย `npm exec -- opennextjs-cloudflare deploy` จาก build ที่ผ่าน gates แล้ว: upload และ triggers สำเร็จ.
+- Active version: `f97cc603-f70c-4016-bad0-d59ea1cafaa4`; rollback code target ก่อน release: `d26d4afc-ea8c-4481-b883-25bd937e447f`.
+- ตรวจ D1 remote migrations list: ไม่มี migration ค้าง. Release นี้ไม่ apply migration ไม่เปลี่ยน schema หรือ production data เพื่อ smoke test.
+- DB/ASSETS binding และ Cron `0 17 L * *` คงเดิม; ไม่เปลี่ยน Access/secrets.
+- ก่อน deploy compiled Worker checks ผ่าน 215 ข้อ (51 foundation, 91 Phase 1, 53 Phase 2, 20 Phase 3). Build/typecheck/lint, 44 unit tests และ 6 browser tests ผ่านในรอบ UI verification ก่อนหน้านี้.
+- Authenticated Microsoft Edge owner session: hard reload หน้าเดือนแสดง UI ใหม่ ยอดเหลือมาก่อนใช้จ่าย/เก็บลงทุน รายได้เต็มแถว และงบสองประเภทแยกส่วน โหลดข้อมูลจริงได้. ไม่บันทึก screenshot หรือยอดเงินจริงในหลักฐาน release.
+- Anonymous `/month` และ `/api/health` ตอบ HTTP 302 หลัง deploy. ไม่อ้างว่า authenticated health ผ่าน: browser control timeout ระหว่างตรวจหน้าถัดไป จึงตรวจยืนยัน production รอบนี้ได้เฉพาะหน้าเดือนกับ HTTP anonymous.
+- Worker upload 6,057.51 KiB / gzip 1,239.24 KiB; startup ที่ deploy รายงาน 134 ms ไม่ใช่ latency benchmark.
+
 ## Phase 3 production release — สำเร็จ
 
 ผู้ใช้สั่งเริ่ม Phase 3 และ migrate/deploy ในแชตนี้. D08 ยืนยันตาม Spec แล้ว. วันที่ 1 ธันวาคม 2026 release T30–T33 ผ่าน local gates และ authenticated production smoke ตาม [Phase 3 verification](phase-3-verification.md).

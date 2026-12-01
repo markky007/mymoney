@@ -1,5 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { accessConfig, verifyAccess } from "@/lib/server/access";
+import { authorizeAccess, requestOrigin } from "@/lib/server/access";
 import { requireSameOrigin } from "@/lib/server/guard";
 import { MutationConflict } from "@/lib/server/mutations";
 import { readSettings, updateDefaultSalary } from "@/lib/server/settings";
@@ -19,10 +19,7 @@ function failure(code: ApiErrorCode, message: string, status: number) {
 export async function GET(request: Request) {
   const { env } = getCloudflareContext();
   try {
-    await verifyAccess(
-      request.headers.get("Cf-Access-Jwt-Assertion"),
-      accessConfig(env),
-    );
+    await authorizeAccess(request.headers, env);
   } catch {
     return failure("UNAUTHORIZED", "กรุณาเข้าสู่ระบบ", 401);
   }
@@ -39,15 +36,12 @@ export async function GET(request: Request) {
 export async function PUT(request: Request) {
   const { env } = getCloudflareContext();
   try {
-    await verifyAccess(
-      request.headers.get("Cf-Access-Jwt-Assertion"),
-      accessConfig(env),
-    );
+    await authorizeAccess(request.headers, env);
   } catch {
     return failure("UNAUTHORIZED", "กรุณาเข้าสู่ระบบ", 401);
   }
   try {
-    requireSameOrigin(request, env.APP_ORIGIN);
+    requireSameOrigin(request, requestOrigin(request, env.APP_ORIGIN));
   } catch {
     return failure("FORBIDDEN", "คำขอบันทึกไม่ได้รับอนุญาต", 403);
   }

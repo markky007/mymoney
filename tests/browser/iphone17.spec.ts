@@ -1,0 +1,91 @@
+import { devices, expect, test } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+import { categories, entries, history, month, summary } from "../fixtures/ui-preview";
+
+test.use({ ...devices["iPhone 17"], browserName: "webkit" });
+
+test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewport", async ({ page }) => {
+  test.setTimeout(120000);
+  let shownSummary = structuredClone(summary);
+  await page.route("**/api/**", async route => {
+    const path = new URL(route.request().url()).pathname;
+    const data = path === "/api/categories" ? categories
+      : path === "/api/settings" ? { defaultSalarySatang: 5000000, currency: "THB", timezone: "Asia/Bangkok" }
+      : path === "/api/setup" ? { available: false }
+      : path === "/api/recurring" ? []
+      : path === "/api/trends" ? history
+      : path.endsWith("/snapshot") ? null
+      : path === "/api/transactions" ? { entries, totals: { incomeSatang: 5500000, expenseSatang: 2750000, savingSatang: 1500000 }, hasMonthlyEntries: true }
+      : shownSummary;
+    await route.fulfill({ json: { ok: true, data } });
+  });
+  const directory = ".impeccable/review/iphone17";
+  await mkdir(directory, { recursive: true });
+  const surfaces = [
+    ["month", "/month"], ["transactions", "/transactions"],
+    ["trends", "/trends?year=2026"], ["portfolio", "/trends?year=2026&tab=portfolio"],
+    ["settings", "/settings"], ["categories", "/settings?section=categories"],
+  ];
+  for (const [orientation, device] of [["portrait", devices["iPhone 17"]], ["landscape", devices["iPhone 17 landscape"]]] as const) {
+    await page.setViewportSize(device.viewport);
+    for (const [name, path] of surfaces) {
+      await page.goto(`${path}${path.includes("?") ? "&" : "?"}month=${month}`);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.getByRole("status", { name: "กำลังโหลดข้อมูล" })).toHaveCount(0);
+      if (name === "trends" || name === "portfolio") await expect(page.locator(".chart-section")).toHaveCount(4);
+      if (name === "settings") await expect(page.getByRole("button", { name: "JSON ทั้งระบบ" })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} ${orientation}`).toBe(true);
+      await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /viewport-fit=cover/);
+      for (const select of await page.getByRole("combobox").all()) {
+        expect((await select.boundingBox())!.height, `select touch target ${name}`).toBeGreaterThanOrEqual(44);
+      }
+      const links = page.getByRole("navigation", { name: "เมนูหลัก" }).getByRole("link");
+      for (const link of await links.all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      if (name === "month") {
+        const metrics = page.locator(".metrics .metric-card");
+        for (const amount of await metrics.locator(":scope > strong").all()) expect((await amount.boundingBox())!.height).toBeLessThan(50);
+        if (orientation === "portrait") {
+          const a = await metrics.nth(1).boundingBox(), b = await metrics.nth(2).boundingBox();
+          expect(a!.y).toBe(b!.y);
+          expect((await metrics.last().boundingBox())!.y + (await metrics.last().boundingBox())!.height).toBeLessThan(600);
+        }
+      }
+      await page.screenshot({ path: `${directory}/${name}-${orientation}.png`, fullPage: true, scale: "css" });
+    }
+  }
+  await page.setViewportSize(devices["iPhone 17"].viewport);
+  await page.goto(`/trends?month=${month}&year=2026`);
+  const chart = page.locator(".chart-section").first();
+  await expect(chart.locator(".chart-data-toggle")).toHaveAttribute("aria-expanded", "false");
+  await expect(chart.getByRole("table")).toHaveCount(0);
+  await chart.getByRole("button", { name: /ดูตารางข้อมูล/ }).tap();
+  await expect(chart.getByRole("table")).toBeVisible();
+  await chart.getByRole("button", { name: "ซ่อนตารางข้อมูล" }).tap();
+  await expect(chart.getByRole("table")).toHaveCount(0);
+  await page.getByRole("navigation", { name: "เมนูหลัก" }).getByRole("link", { name: "เดือนนี้" }).tap();
+  await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).tap();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  const amount = dialog.getByRole("textbox", { name: "จำนวนเงิน (บาท)" });
+  expect(await amount.evaluate(el => getComputedStyle(el).fontSize)).toBe("16px");
+  await amount.fill("1234.50");
+  await page.screenshot({ path: `${directory}/entry-portrait.png`, scale: "css" });
+  // A reduced visual area checks layout resilience; this does not emulate a physical iOS keyboard.
+  await page.setViewportSize({ width: 402, height: 380 });
+  await dialog.getByRole("textbox", { name: "โน้ต" }).focus();
+  const save = dialog.getByRole("button", { name: "บันทึกรายการ", exact: true });
+  await save.scrollIntoViewIfNeeded();
+  const saveBounds = await save.boundingBox();
+  expect(saveBounds!.y + saveBounds!.height).toBeLessThanOrEqual(381);
+  await page.screenshot({ path: `${directory}/entry-short.png`, scale: "css" });
+  page.once("dialog", js => js.accept());
+  await dialog.getByRole("button", { name: "ปิด", exact: true }).tap();
+  await page.setViewportSize(devices["iPhone 17"].viewport);
+  shownSummary = { ...summary, expenseSatang: 9999999999, expenseRemainingSatang: -9999999999 };
+  await page.reload();
+  await expect(page.getByText("รายจ่ายเกินงบ", { exact: true })).toBeVisible();
+  for (const amount of await page.locator(".metrics .metric-card > strong").all()) expect((await amount.boundingBox())!.height).toBeLessThan(50);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `${directory}/month-large.png`, fullPage: true, scale: "css" });
+});

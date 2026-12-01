@@ -12,10 +12,10 @@ Foundation สำหรับเว็บงบส่วนตัว: Next.js Ap
 npm ci
 cp .dev.vars.example .dev.vars
 npm run db:migrate:local
-npm run dev
+npm run dev:local
 ```
 
-ตั้ง .dev.vars เป็น team domain, application audience, owner email และ APP_ORIGIN ของ environment. ไม่ใส่ token ลงไฟล์. ไม่มี bypass: เมื่อยังไม่ตั้ง Access หรือไม่มี JWT ที่ลงนามถูกต้อง จะเห็น 401 ซึ่งเป็นพฤติกรรมที่ตั้งใจ. Dev ใช้ D1 local จาก Wrangler/OpenNext; tests ใช้ synthetic identities/temporary D1 แยก ไม่ seed ข้อมูลลง production
+ตั้ง .dev.vars เป็น team domain, application audience, owner email และ APP_ORIGIN ของ environment. ไม่ใส่ token ลงไฟล์. ใช้ `npm run dev:local` เพื่อเข้า loopback ใน development ได้โดยไม่ login; ใช้ `npm run dev` เพื่อบังคับ Access. Production และคำขอผ่าน Tunnel ยังต้องมี Access JWT ที่ลงนามถูกต้อง. Dev ใช้ D1 local จาก Wrangler/OpenNext; tests ใช้ synthetic identities/temporary D1 แยก ไม่ seed ข้อมูลลง production
 
 ```sh
 npm run typecheck

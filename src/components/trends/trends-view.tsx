@@ -11,6 +11,7 @@ import { formatMoney } from "@/lib/domain/money";
 import type { Category } from "@/lib/domain/models";
 import { ChartWithTable } from "./chart-with-table";
 import { EmptyState, Loading, Notice } from "../ui/controls";
+import { SectionHead, Toolbar, MetricCard } from "../ui/presentation";
 import { SnapshotForm } from "../snapshot-form";
 const money = (v: number | null) => (v === null ? "N/A" : formatMoney(v));
 const percent = (v: number | null) =>
@@ -83,7 +84,7 @@ export function TrendsView({
       ? `${formatMonth(rows[0].month)} – ${formatMonth(rows[11].month)}`
       : "12 เดือน";
   return (
-    <>
+    <div className="trends-view">
       <div className="section-tabs" aria-label="มุมมองแนวโน้ม">
         <button aria-pressed={!portfolio} onClick={() => select("tab", "")}>
           ใช้จ่าย
@@ -95,7 +96,7 @@ export function TrendsView({
           เงินเก็บและพอร์ต
         </button>
       </div>
-      <div className="filters">
+      <Toolbar label="ตัวกรองแนวโน้ม">
         <label>
           ช่วงเวลา
           <select
@@ -139,7 +140,7 @@ export function TrendsView({
             ))}
           </select>
         </label>
-      </div>
+      </Toolbar>
       {error?.url === endpoint ? (
         <Notice error>
           {error.message}
@@ -149,12 +150,7 @@ export function TrendsView({
         <Loading />
       ) : (
         <>
-          <div className="section-head">
-            <div>
-              <h2>{title}</h2>
-              <p className="muted">ข้อมูลที่บันทึกจริง · THB · Asia/Bangkok</p>
-            </div>
-          </div>
+          <SectionHead title={title} description="ข้อมูลที่บันทึกจริง · THB · Asia/Bangkok" />
           {rows.some((r) => r.month >= monthOf(bangkokToday())) && (
             <Notice>
               เดือนปัจจุบันยังไม่สิ้นสุดและเดือนอนาคตยังไม่เริ่ม
@@ -173,23 +169,11 @@ export function TrendsView({
           {portfolio ? (
             <>
               <div className="metrics">
-                <div>
-                  <span>เก็บ/ลงทุนรวม C</span>
-                  <strong>{money(saving)}</strong>
-                </div>
-                <div>
-                  <span>รายได้รวม I</span>
-                  <strong>{money(income)}</strong>
-                </div>
-                <div>
-                  <span>อัตราเงินเก็บ ΣC / ΣI</span>
-                  <strong>
-                    {percent(
-                      saving === null || !income ? null : saving / income,
-                    )}
-                  </strong>
-                </div>
+                <MetricCard label="เก็บ/ลงทุนรวม C" value={money(saving)} tone="positive" />
+                <MetricCard label="รายได้รวม I" value={money(income)} />
+                <MetricCard label="อัตราเงินเก็บ ΣC / ΣI" value={percent(saving === null || !income ? null : saving / income)} />
               </div>
+              <div className="chart-grid">
               <ChartWithTable
                 title="เงินเก็บและรายได้"
                 labels={labels}
@@ -225,9 +209,10 @@ export function TrendsView({
                 unit="สัดส่วน"
                 line
               />
+              </div>
             </>
           ) : (
-            <>
+            <div className="chart-grid">
               <ChartWithTable
                 title="ค่าใช้จ่ายรายเดือน S"
                 labels={labels}
@@ -260,7 +245,7 @@ export function TrendsView({
                 unit="สัดส่วน"
                 line
               />
-            </>
+            </div>
           )}
           <details className="surface">
             <summary>สูตรและข้อจำกัดของตัวเลข</summary>
@@ -291,6 +276,6 @@ export function TrendsView({
         onDirty={onDirty}
         onSaved={reload}
       />
-    </>
+    </div>
   );
 }

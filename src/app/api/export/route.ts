@@ -1,5 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { accessConfig, verifyAccess } from "@/lib/server/access";
+import { authorizeAccess } from "@/lib/server/access";
 import {
   exportColumns,
   readExport,
@@ -16,10 +16,7 @@ export async function GET(request: Request) {
     "X-Content-Type-Options": "nosniff",
   };
   try {
-    await verifyAccess(
-      request.headers.get("Cf-Access-Jwt-Assertion"),
-      accessConfig(env),
-    );
+    await authorizeAccess(request.headers, env);
   } catch {
     return Response.json(
       { error: "กรุณาเข้าสู่ระบบอีกครั้ง" },

@@ -1,13 +1,10 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse, type NextRequest } from "next/server";
-import { accessConfig, verifyAccess } from "./lib/server/access";
+import { authorizeAccess } from "./lib/server/access";
 
 export async function proxy(request: NextRequest) {
   try {
-    await verifyAccess(
-      request.headers.get("Cf-Access-Jwt-Assertion"),
-      accessConfig(getCloudflareContext().env),
-    );
+    await authorizeAccess(request.headers, getCloudflareContext().env);
     const response = NextResponse.next();
     response.headers.set("Cache-Control", "private, no-store");
     return response;

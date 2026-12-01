@@ -8,12 +8,12 @@
 npm ci
 cp .dev.vars.example .dev.vars
 npm run db:migrate:local
-npm run dev
+npm run dev:local
 ```
 
-เปิด http://127.0.0.1:3000 — Phase 1 มีหน้าเดือน รายการ และตั้งค่าแล้ว (ทุกหน้าต้องผ่าน Access). ครั้งแรกเลือกเงินเดือนและหมวดเอง แล้วตั้งงบหรือเริ่มบันทึกรายการได้
+เปิด http://127.0.0.1:3000 — โหมด `dev:local` เข้าใช้งานได้ทันทีเฉพาะ loopback ใน development; ใช้ฐานข้อมูล D1 local. คำขอผ่าน Tunnel ยังต้องผ่าน Access. ครั้งแรกเลือกเงินเดือนและหมวดเอง แล้วตั้งงบหรือเริ่มบันทึกรายการได้
 
-**ถ้าเห็น 401:** แอปบังคับ Cloudflare Access แม้ในเครื่อง ไม่มีปุ่มข้าม login. ถ้าต้องการเปิดผ่าน browser ให้สร้าง Cloudflare Tunnel แบบมี hostname ของตัวเองชี้ไป `http://127.0.0.1:3000` แล้วสร้าง Access application ครอบ hostname นั้นโดย allow เฉพาะอีเมลคุณ. ตั้ง `.dev.vars` ให้ ACCESS_TEAM_DOMAIN เป็น team URL, ACCESS_AUDIENCE เป็น AUD ของ application, ACCESS_ALLOWED_EMAIL เป็นอีเมลคุณ และ APP_ORIGIN เป็น HTTPS URL ของ tunnel จากนั้น restart dev และเข้า URL ของ tunnel เพื่อ login (Tunnel นี้เปิดทางเข้ามายังเครื่องคุณผ่าน Access)
+**โหมด Access:** ใช้ `npm run dev` เพื่อบังคับ Cloudflare Access แม้ในเครื่อง. ถ้าต้องการเปิดผ่าน browser ให้สร้าง Cloudflare Tunnel แบบมี hostname ของตัวเองชี้ไป `http://127.0.0.1:3000` แล้วสร้าง Access application ครอบ hostname นั้นโดย allow เฉพาะอีเมลคุณ. ตั้ง `.dev.vars` ให้ ACCESS_TEAM_DOMAIN เป็น team URL, ACCESS_AUDIENCE เป็น AUD ของ application, ACCESS_ALLOWED_EMAIL เป็นอีเมลคุณ และ APP_ORIGIN เป็น HTTPS URL ของ tunnel จากนั้น restart dev และเข้า URL ของ tunnel เพื่อ login (Tunnel นี้เปิดทางเข้ามายังเครื่องคุณผ่าน Access)
 
 หากยังไม่ตั้ง Cloudflare ทดสอบ foundation ทั้งเส้นทางด้วยข้อมูลและ JWT สมมติได้:
 

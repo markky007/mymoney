@@ -1,7 +1,8 @@
 "use client";
+import { SectionHead } from "./ui/presentation";
 import { RecurringPanel } from "./recurring-panel";
 import { ExportPanel } from "./export-panel";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Category, Settings } from "@/lib/domain/models";
 import { decimal } from "@/lib/client/api";
 import { parseMoney } from "@/lib/domain/money";
@@ -21,8 +22,10 @@ export function SettingsView({
   refresh,
   onDirty,
   initialSection,
+  navigate,
 }: {
   initialSection: string;
+  navigate: (url: string) => void;
   data: Settings;
   categories: Category[];
   refresh: () => Promise<void>;
@@ -38,6 +41,18 @@ export function SettingsView({
     action: "delete" | "archive";
   } | null>(null);
   const mutation = useMutation();
+  const drag = useRef<{ from: number; to: number; pointerId: number } | null>(null);
+  const [dropIndex, setDropIndex] = useState<number | null>(null);
+  function reorder(from: number, to: number) {
+    if (mutation.pending || from === to || to < 0 || to >= categories.length) return;
+    const ids = categories.map((category) => category.id);
+    ids.splice(to, 0, ids.splice(from, 1)[0]);
+    void mutation.run("/categories/reorder", "PUT", { ids }, refresh);
+  }
+  function cancelDrag() {
+    drag.current = null;
+    setDropIndex(null);
+  }
   const [dirty, setDirty] = useState(false);
   function mark() {
     setDirty(true);
@@ -57,6 +72,7 @@ export function SettingsView({
     if (!dirty || window.confirm("ทิ้งการแก้ไขที่ยังไม่บันทึกหรือไม่?")) {
       clear();
       setTab(value);
+      navigate(`/settings?section=${value}`);
       setSalary(decimal(data.defaultSalarySatang));
     }
   }
@@ -78,11 +94,7 @@ export function SettingsView({
       </div>
       {tab === "general" ? (
         <section className="surface settings-form">
-          <h2>เงินเดือนเริ่มต้น</h2>
-          <p className="muted">
-            ใช้กับเดือนที่ยังไม่สร้างเท่านั้น
-            เงินเดือนของเดือนเดิมแก้ได้ที่หน้าเดือน
-          </p>
+          <SectionHead title="เงินเดือนเริ่มต้น" description="ใช้กับเดือนที่ยังไม่สร้างเท่านั้น เงินเดือนของเดือนเดิมแก้ได้ที่หน้าเดือน" />
           <Form
             submit={() =>
               mutation.run(
@@ -151,48 +163,70 @@ export function SettingsView({
               เพิ่มหมวดใช้จ่ายหรือเก็บ/ลงทุนที่คุณต้องการ
             </EmptyState>
           )}
+          <p className="muted" id="category-reorder-help">
+            ลากที่จุดจับเพื่อจัดลำดับ แล้วปล่อยเพื่อบันทึก หรือใช้ปุ่มลูกศรขึ้น/ลงเมื่อเลือกจุดจับ
+          </p>
           {categories.map((category, index) => (
-            <article className="category-row" key={category.id}>
-              <div>
-                <strong>{category.name}</strong>
-                <span className="muted">
-                  {category.kind === "saving" ? "เก็บ/ลงทุน" : "ใช้จ่าย"}
-                  {category.archivedAt ? " · เก็บถาวร" : ""}
-                </span>
+            <article
+              className={`category-row${dropIndex === index ? " category-drop-target" : ""}`}
+              key={category.id}
+              data-category-index={index}
+            >
+              <div className="category-heading">
+                <button
+                  type="button"
+                  className="category-drag-handle"
+                  aria-label={`จัดลำดับ ${category.name}`}
+                  aria-describedby="category-reorder-help"
+                  disabled={mutation.pending || categories.length < 2}
+                  onPointerDown={(event) => {
+                    if (!event.isPrimary || event.button !== 0) return;
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                    drag.current = { from: index, to: index, pointerId: event.pointerId };
+                    setDropIndex(index);
+                  }}
+                  onPointerMove={(event) => {
+                    if (!drag.current || drag.current.pointerId !== event.pointerId) return;
+                    const row = document.elementFromPoint(event.clientX, event.clientY)
+                      ?.closest<HTMLElement>("[data-category-index]");
+                    if (!row) return;
+                    const target = Number(row.dataset.categoryIndex);
+                    drag.current.to = target;
+                    setDropIndex(target);
+                  }}
+                  onPointerUp={(event) => {
+                    if (!drag.current || drag.current.pointerId !== event.pointerId) return;
+                    const { from, to } = drag.current;
+                    cancelDrag();
+                    event.currentTarget.releasePointerCapture(event.pointerId);
+                    reorder(from, to);
+                  }}
+                  onPointerCancel={cancelDrag}
+                  onLostPointerCapture={cancelDrag}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      cancelDrag();
+                    } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                      event.preventDefault();
+                      reorder(index, index + (event.key === "ArrowUp" ? -1 : 1));
+                    }
+                  }}
+                >
+                  <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+                    {[6, 12, 18].map((y) => (
+                      <g key={y}><circle cx="6" cy={y} r="1.5" /><circle cx="14" cy={y} r="1.5" /></g>
+                    ))}
+                  </svg>
+                </button>
+                <div className="category-info">
+                  <strong>{category.name}</strong>
+                  <span className="muted">
+                    {category.kind === "saving" ? "เก็บ/ลงทุน" : "ใช้จ่าย"}
+                    {category.archivedAt ? " · เก็บถาวร" : ""}
+                  </span>
+                </div>
               </div>
               <div className="category-actions">
-                <button
-                  disabled={mutation.pending || index === 0}
-                  aria-label={`เลื่อน ${category.name} ขึ้น`}
-                  onClick={() => {
-                    const ids = categories.map((c) => c.id);
-                    [ids[index - 1], ids[index]] = [ids[index], ids[index - 1]];
-                    void mutation.run(
-                      "/categories/reorder",
-                      "PUT",
-                      { ids },
-                      refresh,
-                    );
-                  }}
-                >
-                  เลื่อนขึ้น
-                </button>
-                <button
-                  disabled={mutation.pending || index === categories.length - 1}
-                  aria-label={`เลื่อน ${category.name} ลง`}
-                  onClick={() => {
-                    const ids = categories.map((c) => c.id);
-                    [ids[index + 1], ids[index]] = [ids[index], ids[index + 1]];
-                    void mutation.run(
-                      "/categories/reorder",
-                      "PUT",
-                      { ids },
-                      refresh,
-                    );
-                  }}
-                >
-                  เลื่อนลง
-                </button>
                 <button
                   disabled={mutation.pending}
                   onClick={() => {

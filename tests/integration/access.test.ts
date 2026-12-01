@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   createLocalJWKSet,
   exportJWK,
@@ -6,7 +6,7 @@ import {
   SignJWT,
   type JWTVerifyGetKey,
 } from "jose";
-import { accessConfig, verifyAccess } from "../../src/lib/server/access";
+import { accessConfig, verifyAccess, authorizeAccess, requestOrigin } from "../../src/lib/server/access";
 import { requireSameOrigin } from "../../src/lib/server/guard";
 
 const config = {
@@ -104,5 +104,39 @@ describe("Access", () => {
     expect(() =>
       requireSameOrigin(request("https://app.invalid"), "https://app.invalid"),
     ).not.toThrow();
+  });
+});
+
+
+describe("local development access", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const env = {} as CloudflareEnv;
+  const localHeaders = () => new Headers({ host: "127.0.0.1:3000" });
+  it("allows explicitly enabled loopback development and uses its mutation origin", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("LOCAL_DEV_AUTH", "1");
+    expect((await authorizeAccess(localHeaders(), env)).subject).toBe("local-development");
+    const request = new Request("http://127.0.0.1:3000/api/settings", {
+      method: "PUT",
+      headers: { host: "127.0.0.1:3000", origin: "http://127.0.0.1:3000", "content-type": "application/json" },
+    });
+    expect(() => requireSameOrigin(request, requestOrigin(request, "https://tunnel.invalid"))).not.toThrow();
+    request.headers.set("origin", "https://evil.invalid");
+    expect(() => requireSameOrigin(request, requestOrigin(request))).toThrow();
+  });
+  it("rejects disabled mode, production, public hosts and tunnel headers", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("LOCAL_DEV_AUTH", "0");
+    await expect(authorizeAccess(localHeaders(), env)).rejects.toThrow();
+    vi.stubEnv("LOCAL_DEV_AUTH", "1");
+    vi.stubEnv("NODE_ENV", "production");
+    await expect(authorizeAccess(localHeaders(), env)).rejects.toThrow();
+    vi.stubEnv("NODE_ENV", "development");
+    await expect(authorizeAccess(new Headers({ host: "dev.example.com" }), env)).rejects.toThrow();
+    for (const name of ["forwarded", "x-forwarded-host", "cf-connecting-ip", "cf-ray", "cf-access-jwt-assertion"]) {
+      const headers = localHeaders();
+      headers.set(name, "external");
+      await expect(authorizeAccess(headers, env)).rejects.toThrow();
+    }
   });
 });
