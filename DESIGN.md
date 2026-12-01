@@ -224,7 +224,7 @@ Surface และ dialog โค้ง 16px; controls 8px; tag 6px และ segm
 
 อ้างอิงกฎ responsive ปัจจุบันใน CSS และ `docs/iphone17-verification.md`: viewport-fit=cover พร้อม safe-area สี่ด้านและเปิด zoom ตามปกติ. Mobile surface padding 16px, SectionHead 18px, secondary metric 24px, featured/trends metric 30px. Summary stack เมื่อยอดยาวอย่างน้อย 11 ตัว; จอ ≤374px ใช้เกณฑ์ 10 ตัว; tablet กฎ 12 ตัวคงเดิม. กฎนี้แทนรายละเอียด mobile ก่อนหน้า
 
-ปุ่มแก้เงินเดือนอยู่หัวข้อรายได้. Mobile budget แยกชื่อ/สถานะกับยอด/progress เป็นสองแถว; metadata/actions ของ transaction อยู่แถวร่วมกัน ยกเว้นจอแคบ. Select สูง 48px ใช้ SVG chevron และ native picker. ตารางกราฟเปิด/ซ่อนด้วยปุ่ม aria-expanded/controls ทั้งบนมือถือและ desktop. Export เป็นสองคอลัมน์บนมือถือ. Dialog ติดตาม visualViewport resize/scroll; landscape จอเตี้ยใช้ navigation แนวนอนเป้าสัมผัส 44px
+ปุ่มแก้เงินเดือนอยู่หัวข้อรายได้. Mobile budget แยกชื่อ/สถานะกับยอด/progress เป็นสองแถว; metadata/actions ของ transaction อยู่แถวร่วมกัน ยกเว้นจอแคบ. Select สูง 48px ใช้ CSS chevron จาก token และ native picker. ตารางกราฟเปิด/ซ่อนด้วยปุ่ม aria-expanded/controls ทั้งบนมือถือและ desktop. Export เป็นสองคอลัมน์บนมือถือ. Dialog ติดตาม visualViewport resize/scroll; landscape จอเตี้ยใช้ navigation แนวนอนเป้าสัมผัส 44px
 
 ## แนวโน้ม — ธันวาคม 2026
 
@@ -237,7 +237,7 @@ Scope: existing React shared components and global CSS only. No page markup, fin
 
 ### Semantic colors (CSS variables)
 
-Dark mode follows `prefers-color-scheme` only. Declare `color-scheme: light dark`, then `dark` in the dark media query; no manual toggle or persisted preference. Canvas, surface, and muted surface form the depth hierarchy. All authored CSS colors reference variables, including selection, overlay and inverse text. Mobile selects use the native theme-aware chevron.
+Dark mode follows `prefers-color-scheme` only. Declare `color-scheme: light dark`, then `dark` in the dark media query; no manual toggle or persisted preference. Canvas, surface, and muted surface form the depth hierarchy. All authored CSS colors reference variables, including selection, overlay and inverse text. Selects retain native selection behavior with a theme-aware CSS chevron using existing variables.
 
 | Variable | Light | Dark |
 |---|---|---|
@@ -310,3 +310,10 @@ The hero now conforms to the existing system: remaining expense budget/overspend
 ## Batch 1 approved dashboard rollout
 
 Uses existing tokens only. Budget rows emphasize recorded amounts at the title size, with plan/remaining at label size; overspend retains explicit เกินงบ text. Row minimum height follows two control heights plus section spacing, expanding for wrapped Thai names. Category SVGs keep existing mapping, paths and stroke, with shared 32px neutral containers and 20px artwork. Recent entries use aligned category/amount and date/type/action tracks inside the month view only; note text is quieter, income/expense/savings retain visible type labels. All month monetary text inherits tabular numerals. Existing SectionHead, EmptyState and Notice are used throughout. Month loading mirrors three metrics, income/category panels, representative four expense/two saving rows and five recent placeholders (the existing recent-entry cap). Actual category counts/content may change loaded height. No new token, financial rule or wrapper component is introduced.
+
+
+## Batch 2 transactions pilot — for pattern approval
+
+Existing shared select styles now apply appearance:none and explicit control-height tokens so WebKit honors 44px/48px targets. The CSS chevron is functional geometry using the existing muted color, spacing and size variables; native selection behavior is retained. Existing Toolbar stacks filters full-width on mobile. No new tokens or wrappers.
+
+The existing TransactionList owns one category/amount track and one date/type/action track, with a full-width quieter note below; dates use semantic time markup. Separators remain per row instead of adding grouping calculations. The same shared rows keep dashboard recent entries consistent. Amounts remain tabular/right-aligned, and type text distinguishes income, expense and savings. The existing Loading transactions variant mirrors the Toolbar, totals and five representative rows. Empty, filtered-empty and error states keep existing shared components and recovery behavior. Settings categories and RecurringPanel list rollout, including their SectionHead replacements, remain gated on pilot approval; recurring editor is out of scope.

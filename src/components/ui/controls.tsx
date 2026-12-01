@@ -115,6 +115,28 @@ export function Loading({ layout = "summary" }: { layout?: "summary" | "month" |
       </div>
     </div>
   );
+  if (layout === "transactions") return (
+    <div className="loading transactions-loading" data-layout="transactions" role="status" aria-label="กำลังโหลดข้อมูล">
+      <span className="sr-only">กำลังโหลดข้อมูล…</span>
+      <section className="filters" aria-hidden="true">
+        {[0, 1].map(index => <div className="skeleton-filter-field" key={index}><i /><i className="skeleton-filter-control" /></div>)}
+        <i className="skeleton-filter-control" />
+      </section>
+      <section className="list-totals" aria-hidden="true">
+        {[0, 1, 2].map(index => <span key={index}><i /><i className="skeleton-money" /></span>)}
+      </section>
+      <div className="surface transactions-panel" aria-hidden="true">
+        <div className="section-head"><i /></div>
+        {[0, 1, 2, 3, 4].map(index => <div className="entry" key={index}>
+          <div className="entry-info"><i /></div>
+          <div className="entry-meta"><i /></div>
+          <i className="amount skeleton-money" />
+          <div className="entry-actions"><i /></div>
+          {index === 0 && <i className="entry-note" />}
+        </div>)}
+      </div>
+    </div>
+  );
   return (
     <div className="loading" data-layout={layout} role="status" aria-label="กำลังโหลดข้อมูล">
       <span className="sr-only">กำลังโหลดข้อมูล…</span>

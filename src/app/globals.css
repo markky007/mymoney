@@ -687,3 +687,23 @@ select {
   .entry-actions { grid-column: 1 / -1; grid-row: 3; }
   .entry-note { grid-row: 4; }
 }
+
+/* Transactions loading follows the actual Toolbar, totals and shared row tracks. */
+.transactions-loading > .filters, .transactions-loading > .list-totals, .transactions-loading > .transactions-panel { margin: 0; }
+.transactions-loading .filters { align-items: end; }
+.skeleton-filter-field { display: grid; gap: var(--space-2); flex: 1; min-width: 0; }
+.skeleton-filter-field > i:first-child { width: 40%; }
+.transactions-loading .skeleton-filter-control { height: var(--control-height); flex: 1; }
+.transactions-loading .list-totals > span { display: grid; gap: var(--space-2); }
+.transactions-loading .list-totals > span > i:first-child { width: 40%; }
+.transactions-loading .skeleton-money { height: var(--space-6); width: calc(var(--control-height) * 2); }
+.transactions-loading .section-head > i { width: 60%; height: var(--space-6); }
+.transactions-loading .entry-info { min-width: calc(var(--control-height) * 2); }
+.transactions-loading .entry-meta { width: 60%; }
+.transactions-loading .entry-actions { width: calc(var(--control-height) * 2); }
+.transactions-loading .entry-actions > i { width: 100%; height: var(--control-height); }
+.transactions-loading .entry-note { width: 75%; }
+@media (max-width: 767px) {
+  .transactions-loading .skeleton-filter-control { height: var(--control-height-mobile); }
+  .transactions-loading .list-totals > span { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
