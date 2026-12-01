@@ -558,7 +558,7 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
 @media (max-width: 767px) { .trends-controls .filters { display: grid; grid-template-columns: minmax(0, 1fr); } }
 
 /* Monthly dashboard pilot: documented metrics and border-led surfaces. */
-.month-hero { min-width: 0; }
+.month-hero { min-width: 0; font-variant-numeric: tabular-nums; }
 .hero-summary > .metric-card:first-child:not(.metric-over) { background: var(--primary-soft); }
 .hero-summary > .metric-card:first-child:not(.metric-over) > strong { color: var(--primary); }
 .hero-detail-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
