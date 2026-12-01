@@ -229,3 +229,76 @@ Surface และ dialog โค้ง 16px; controls 8px; tag 6px และ segm
 ## แนวโน้ม — ธันวาคม 2026
 
 หน้าแนวโน้มเริ่มช่วงข้อมูลที่ธันวาคม 2026 สรุปยอดก่อนกราฟ ตารางรายละเอียดเปิด–ปิดได้ทุกขนาดหน้าจอ ตัวกรองเรียงคอลัมน์เดียวบนมือถือ กราฟหลักกว้างกว่ากราฟเปรียบเทียบบน desktop โดยใช้ palette และ typography เดิม
+
+
+## Phase 1 approved foundation — 1 December 2026
+
+Scope: existing React shared components and global CSS only. No page markup, financial semantics, data flow, or navigation changes. This section defines the approved token implementation; the existing Thai font, light palette, border-led surfaces, type hierarchy and responsive layout remain authoritative.
+
+### Semantic colors (CSS variables)
+
+Dark mode follows `prefers-color-scheme` only. Declare `color-scheme: light dark`, then `dark` in the dark media query; no manual toggle or persisted preference. Canvas, surface, and muted surface form the depth hierarchy. All authored CSS colors reference variables, including selection, overlay, inverse text and mobile select chevrons.
+
+| Variable | Light | Dark |
+|---|---|---|
+| `--canvas` | #f6f8fb | #0e1726 |
+| `--surface` | #ffffff | #152238 |
+| `--surface-muted` | #eef2f7 | #203149 |
+| `--text` | #172b4d | #edf2fa |
+| `--muted` | #52627a | #b0bfd3 |
+| `--border` | #d8e0ea | #34465f |
+| `--control` | #7c8aa0 | #8193ad |
+| `--primary` | #2458c6 | #91b5ff |
+| `--primary-hover` | #1b45a0 | #b2caff |
+| `--primary-soft` | #eaf0fc | #203658 |
+| `--positive` | #176349 | #77d6ad |
+| `--positive-soft` | #eaf5ef | #183b32 |
+| `--warning` | #805200 | #f3ca78 |
+| `--warning-soft` | #fff4d6 | #41331b |
+| `--negative` | #b22d3c | #ff9ca7 |
+| `--negative-soft` | #fbecef | #432532 |
+| `--on-primary` | #ffffff | #102449 |
+| `--on-primary-muted` | #edf2ff | #102449 |
+| `--danger-fill` | #b22d3c | #b22d3c |
+| `--danger-hover` | #982333 | #982333 |
+| `--on-danger` | #ffffff | #ffffff |
+| `--selection` | #c8d9fc | #304f7b |
+| `--backdrop` | #172b4d66 | #060b14b3 |
+| `--shadow-color` | #172b4d30 | #00000066 |
+| `--chart-remaining` | #a6b7cf | #8193ad |
+
+Normal text, placeholders and status text target ≥4.5:1 against their actual surfaces. Functional control boundaries and focus indicators target ≥3:1. Decorative surface separators (`--border`) are deliberately quiet, do not identify controls, and are exempt from the non-text contrast requirement. Controls use `--control`; selected controls use primary plus a label/state. Income/savings use positive, expense/overspend negative, warning warning, always with text. Filled danger actions use their own fill and inverse foreground so readable status text is never reused as a dark-mode button background.
+
+### Type, spacing, radius, border and elevation tokens
+
+| Tokens | Values / role |
+|---|---|
+| `--text-xs`, `--text-nav`, `--text-sm`, `--text-body` | 12, 13, 14, 16px; metadata, mobile navigation, labels, body |
+| `--text-subtitle`, `--text-title`, `--text-headline-mobile`, `--text-headline` | 18, 20, 24, 28px |
+| `--text-metric-compact`, `--text-metric` | 30, 36px |
+| `--text-hero-stat`, `--text-hero-title`, `--text-hero-mobile-max`, `--text-hero-max` | Existing 22 / 26 / 40 / 48px hero exceptions; tokenization only, review in Batch 1 |
+| `--weight-body`, `--weight-label`, `--weight-strong` | 400, 500, 600 |
+| `--leading-body`, `--leading-label`, `--leading-heading`, `--leading-metric` | 1.6, 1.5, 1.4, 1.3 |
+| `--tracking-heading`, `--tracking-metric`, `--tracking-hero` | -0.02em, -0.025em, -0.04em |
+| `--space-1` through `--space-10` | 4, 8, 12, 16, 20, 24, 28, 32, 36, 40px |
+| `--space-half`, `--space-1-5` | Existing 2px and 6px detail spacing |
+| `--space-section` | `--space-6` (24px) |
+| `--radius-dot`, `--radius-detail`, `--radius-tag`, `--radius-control`, `--radius-segmented`, `--radius-surface` | 2, 4, 6, 8, 10, 16px |
+| `--radius-hero` | Existing 24px exception; no page redesign in this phase |
+| `--border-width`, `--focus-width`, `--focus-offset` | 1px, 3px, 3px |
+| `--shadow-overlay` | 0 16px 64px `--shadow-color`; dialog only; surfaces have no shadow |
+| `--control-height`, `--control-height-mobile` | 44px / 48px |
+| `--opacity-disabled` | 0.6; disabled controls retain their state without hover/active feedback |
+
+All financial numerals use tabular figures, including shared inputs, metrics and definition values. Never truncate amounts. Retain documented breakpoint grids and money-length wrapping.
+
+### States, rhythm and motion
+
+- PageHeader separates title/description from controls; SectionHead wraps actions with the heading; Toolbar aligns field baselines. Existing content and order are preserved.
+- Buttons and inputs use functional borders, visible focus with offset, hover feedback only when enabled, and distinct pressed feedback without moving the layout. Disabled controls use a neutral cursor; no false loading cursor.
+- `--motion-fast`: 120ms for pressed feedback; `--motion-standard`: 180ms for color/background/border; `--ease-out`: ease-out. No entrance animations or chart animation. Reduced motion disables transitions, animations and smooth scrolling.
+- Notice uses a full 1px border, semantic surface and readable text. EmptyState uses a restrained shared icon, title, explanation and existing actions.
+- Extend existing Loading only: `layout="month"`, `"transactions"`, `"shell"`, `"form"` or default `"summary"`. Month reserves hero + budget panels; transactions reserve filters + totals + rows; shell reserves navigation + header + content; form reserves fields. Existing nested form callers get form skeletons from their container without edits. Screen-reader loading status remains available; visible loading uses skeletons only. No shimmer; reduced motion is naturally respected.
+- Native dialog behavior, focus management, visualViewport handling, dirty confirmation and mutation behavior remain unchanged. Shared dialog header/actions receive consistent spacing and semantic surfaces.
+
+Browser theme-color metadata is omitted: CSS variables cannot be resolved in the HTML meta color value, and a fixed light value conflicts with automatic dark mode.
