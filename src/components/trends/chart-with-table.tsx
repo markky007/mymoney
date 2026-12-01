@@ -1,3 +1,4 @@
+import { Notice } from "../ui/controls";
 import { SectionHead } from "../ui/presentation";
 import { useId, useState } from "react";
 export type Series = {
@@ -142,7 +143,7 @@ export function ChartWithTable({
           ))}
         </svg>
       </div>
-      <p role="status">{values.length ? selected : "N/A · ยังไม่มีข้อมูลหรือเดือนก่อนหน้าสำหรับเปรียบเทียบ"}</p>
+      <Notice>{values.length ? selected : "N/A · ยังไม่มีข้อมูลหรือเดือนก่อนหน้าสำหรับเปรียบเทียบ"}</Notice>
       <button
         type="button"
         className="chart-data-toggle"

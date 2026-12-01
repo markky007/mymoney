@@ -1,4 +1,5 @@
 "use client";
+import { SectionHead } from "./ui/presentation";
 import { useState } from "react";
 import { Form, MoneyInput, Notice, useMutation } from "./ui/controls";
 import { parseMoney } from "@/lib/domain/money";
@@ -25,10 +26,7 @@ export function FirstUse({
   const mutation = useMutation();
   return (
     <section className="surface onboarding">
-      <h2>เริ่มวางแผนเงินเดือนของคุณ</h2>
-      <p className="muted">
-        ตั้งเงินเดือนเริ่มต้นและเลือกหมวดที่ใช้จริง ตั้งงบภายหลังได้
-      </p>
+      <SectionHead title="เริ่มวางแผนเงินเดือนของคุณ" description="ตั้งเงินเดือนเริ่มต้นและเลือกหมวดที่ใช้จริง ตั้งงบภายหลังได้" />
       <Form
         submit={() =>
           mutation.run(
@@ -56,6 +54,7 @@ export function FirstUse({
             }}
           />
           <p>เริ่มที่ 0 บาทได้ และปรับเงินเดือนแต่ละเดือนภายหลัง</p>
+          <fieldset className="sample-categories">
           <legend>เลือกหมวดตัวอย่าง (เลือกได้ตามต้องการ)</legend>
           {samples.map((sample, index) => (
             <label className="check-label" key={sample.name}>
@@ -75,6 +74,7 @@ export function FirstUse({
               {sample.kind === "saving" ? "เก็บ/ลงทุน" : "ใช้จ่าย"}
             </label>
           ))}
+          </fieldset>
           <p className="muted">
             เพิ่มหมวดของคุณเองได้ในหน้าตั้งค่า
             จะไม่มีรายการหรือยอดพอร์ตตัวอย่างถูกสร้าง

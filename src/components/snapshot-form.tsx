@@ -48,14 +48,14 @@ export function SnapshotForm({
           <button onClick={() => setRetry(retry + 1)}>ลองอีกครั้ง</button>
         </Notice>
       ) : !state ? (
-        <Loading />
+        <Loading layout="form" />
       ) : (
         <>
-          <p role="status">
+          <Notice>
             {state.data
               ? `บันทึกไว้ ${formatMoney(state.data.valueSatang)} บาท`
               : "ยังไม่ได้บันทึกมูลค่าพอร์ตเดือนนี้"}
-          </p>
+          </Notice>
           <Form
             submit={() =>
               mutation.run(

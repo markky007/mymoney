@@ -77,7 +77,7 @@ export function RecurringPanel({
           <button onClick={() => setReload(reload + 1)}>ลองอีกครั้ง</button>
         </Notice>
       )}
-      {!templates && !error && <Loading />}
+      {!templates && !error && <Loading layout="recurring" />}
       {templates?.length === 0 && !editing && <EmptyState title="ยังไม่มีรายการประจำ" />}
       {!editing &&
         templates?.map((template) => (
