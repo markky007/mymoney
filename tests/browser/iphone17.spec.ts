@@ -43,6 +43,10 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
         expect(monthInput!.height, "month picker touch target").toBe(48);
         expect(currentMonth!.height, "current month touch target").toBe(48);
         expect(currentMonth!.y, "month controls share the same top edge").toBe(monthInput!.y);
+        const monthField = await page.locator(".month-field").boundingBox();
+        expect(monthField!.x + monthField!.width, "month field leaves space before current month button").toBeLessThanOrEqual(currentMonth!.x - 8);
+        await expect(page.locator(".month-value")).toContainText("2026");
+        await expect(page.locator(".month-value")).not.toContainText(/2569|BE/);
         if (name === "month" || name === "transactions") {
           const add = await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).boundingBox();
           const title = await page.locator(".page-title").boundingBox();

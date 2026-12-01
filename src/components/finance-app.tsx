@@ -265,18 +265,27 @@ export function FinanceApp() {
           <div className="month-bar">
             <label>
               <span className="month-label">เลือกเดือน (ค.ศ.)</span>
-              <input
-                type="month"
-                min={view === "/trends" ? "2026-12" : "1000-01"}
-                max="9999-12"
-                value={month}
-                onChange={(event) => {
-                  if (event.target.value)
-                    navigate(
-                      `${view}?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(query)), month: event.target.value })}`,
-                    );
-                }}
-              />
+              <span className="month-field">
+                <span className="month-value" aria-hidden="true">
+                  <span>{title}</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M7 3v4m10-4v4M3 11h18" />
+                  </svg>
+                </span>
+                <input
+                  type="month"
+                  min={view === "/trends" ? "2026-12" : "1000-01"}
+                  max="9999-12"
+                  value={month}
+                  onChange={(event) => {
+                    if (event.target.value)
+                      navigate(
+                        `${view}?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(query)), month: event.target.value })}`,
+                      );
+                  }}
+                />
+              </span>
             </label>
             <button onClick={() => navigate(`${view}?month=${currentMonth}`)}>
               เดือนปัจจุบัน

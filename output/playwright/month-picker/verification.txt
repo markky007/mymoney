@@ -1,0 +1,10 @@
+iPhone month picker correction
+
+Observed: supplied physical iPhone 17 screenshot shows December 2569 BE native month field overlapping the current-month button.
+Change: controlled Gregorian month display; transparent native month input remains interactive inside a clipped field. Keyboard/programmatic focus has a visible wrapper outline.
+Production build: npm run build:worker PASS.
+Browser validation: WebKit and Chromium, Thai/English Buddhist-calendar locales, light/dark, widths 320/402/874/1440, month/transactions/trends: 96 combinations PASS against compiled Worker at 127.0.0.1:3100.
+Checked: 8px separation, mobile 48px heights, no horizontal page overflow, Gregorian displayed value, focus, simulated 360px-wide/70px-high native input cannot intercept current-month button, month change, current-month navigation, add-entry dialog.
+Lint: PASS. TypeScript: PASS in production build.
+Worker suite: 195 foundation/Phase1/Phase2 checks passed, then unrelated existing history-bound assertion failed in scripts/test-phase3.mjs:101 (expected 1000-01, actual 2026-12; HEAD history code already clamps to HISTORY_START=2026-12). No history code changed.
+Limitations: desktop WebKit device emulation is not physical iOS Safari. Physical iPhone confirmation remains necessary. No production deployment performed.
