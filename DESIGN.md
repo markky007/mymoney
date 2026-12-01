@@ -302,9 +302,9 @@ All financial numerals use tabular figures, including shared inputs, metrics and
 Browser theme-color metadata is omitted: CSS variables cannot be resolved in the HTML meta color value, and a fixed light value conflicts with automatic dark mode.
 
 
-## Batch 1 dashboard pilot — proposed for review
+## Batch 1 dashboard pilot — approved
 
-The hero now conforms to the existing system: remaining expense budget/overspend first, spending second, savings/investment third, followed by salary/extra income and a separate income-remaining explanation. Existing financial fields/calculations are preserved. The 24px hero radius, gradient, oversized income type and visible promotional heading are removed; no visual exceptions or new tokens are retained. Existing SectionHead and MetricCard supply the hierarchy. The accessible region name “ทุกบาท มีภาพรวม” is preserved by explicit user decision, without displaying that promotional heading. Future recurring amounts included in totals remain visible with count and amount. Budget rows, icons and recent transactions await pilot approval.
+The hero now conforms to the existing system: remaining expense budget/overspend first, spending second, savings/investment third, followed by salary/extra income and a separate income-remaining explanation. Existing financial fields/calculations are preserved. The 24px hero radius, gradient, oversized income type and visible promotional heading are removed; no visual exceptions or new tokens are retained. Existing SectionHead and MetricCard supply the hierarchy. The accessible region name “ทุกบาท มีภาพรวม” is preserved by explicit user decision, without displaying that promotional heading. Future recurring amounts included in totals remain visible with count and amount. Budget rows, icons and recent transactions follow the approved rollout.
 
 
 ## Batch 1 approved dashboard rollout
@@ -312,11 +312,11 @@ The hero now conforms to the existing system: remaining expense budget/overspend
 Uses existing tokens only. Budget rows emphasize recorded amounts at the title size, with plan/remaining at label size; overspend retains explicit เกินงบ text. Row minimum height follows two control heights plus section spacing, expanding for wrapped Thai names. Category SVGs keep existing mapping, paths and stroke, with shared 32px neutral containers and 20px artwork. Recent entries use aligned category/amount and date/type/action tracks inside the month view only; note text is quieter, income/expense/savings retain visible type labels. All month monetary text inherits tabular numerals. Existing SectionHead, EmptyState and Notice are used throughout. Month loading mirrors three metrics, income/category panels, representative four expense/two saving rows and five recent placeholders (the existing recent-entry cap). Actual category counts/content may change loaded height. No new token, financial rule or wrapper component is introduced.
 
 
-## Batch 2 transactions pilot — for pattern approval
+## Batch 2 transactions pilot — approved
 
 Existing shared select styles now apply appearance:none and explicit control-height tokens so WebKit honors 44px/48px targets. The CSS chevron is functional geometry using the existing muted color, spacing and size variables; native selection behavior is retained. Existing Toolbar stacks filters full-width on mobile. No new tokens or wrappers.
 
-The existing TransactionList owns one category/amount track and one date/type/action track, with a full-width quieter note below; dates use semantic time markup. Separators remain per row instead of adding grouping calculations. The same shared rows keep dashboard recent entries consistent. Amounts remain tabular/right-aligned, and type text distinguishes income, expense and savings. The existing Loading transactions variant mirrors the Toolbar, totals and five representative rows. Empty, filtered-empty and error states keep existing shared components and recovery behavior. Settings categories and RecurringPanel list rollout, including their SectionHead replacements, remain gated on pilot approval; recurring editor is out of scope.
+The existing TransactionList owns one category/amount track and one date/type/action track, with a full-width quieter note below; dates use semantic time markup. Separators remain per row instead of adding grouping calculations. The same shared rows keep dashboard recent entries consistent. Amounts remain tabular/right-aligned, and type text distinguishes income, expense and savings. The existing Loading transactions variant mirrors the Toolbar, totals and five representative rows. Empty, filtered-empty and error states keep existing shared components and recovery behavior. Settings categories and RecurringPanel displays now reuse this approved pattern, including SectionHead; the recurring editor uses the shared form treatment below.
 
 ## Remaining premium rollout: dialog presentation rule
 
@@ -325,3 +325,14 @@ While a native dialog is open, CSS locks document scrolling; the dialog retains 
 ## Form measure token
 
 `--width-form: 560px` names the existing settings/form width already used in the app. Form editors and form skeletons share this measure; it introduces no new visual size, palette, radius or behavior. This token replaces repeated width literals in form presentation only.
+
+
+## Completed premium surfaces — 1 December 2026
+
+The approved dashboard/list patterns now cover settings categories and recurring displays; shared SectionHead owns their headings. Forms keep the existing validation/submission behavior, use the shared form measure and adjacent help/error presentation. JSON backup is the primary export action; CSV formats remain secondary.
+
+Analytics preserves all calculations and exact tables. Comparison series use hollow/dashed marks as well as token colors and labels; existing transparent 44px hit areas cover both line and bar points. Chart/table scrolling is contained on narrow screens.
+
+Existing Loading now provides matching month, transaction, analytics/chart, settings/category, recurring and form/shell variants. Empty and error families use EmptyState and Notice; snapshot/chart statuses also use Notice. Onboarding uses SectionHead and a semantic optional-category fieldset with native checkmarks and ≥44px label targets. All monetary text inherits tabular numerals.
+
+Invalid borders remain negative through hover/focus while the existing 3px focus ring stays visible. Recovery links have ≥44px targets; checkbox focus frames the associated label. Inline money-error descriptions use each input's existing unique ID, without changing field keys or validation. Existing motion tokens, disabled opacity and prefers-reduced-motion rules remain authoritative. Native dialog lifecycle hooks, business handlers, APIs, routes, store behavior, data flow and financial/chart calculations are unchanged.
