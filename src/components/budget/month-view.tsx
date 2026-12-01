@@ -172,10 +172,8 @@ export function MonthView({
                         </span>
                       </button>
                       <div className="budget-amount">
-                        <span>
-                          {formatMoney(row.actualSatang)} /{" "}
-                          {formatMoney(row.budgetSatang)}
-                        </span>
+                        <strong className="budget-actual">{formatMoney(row.actualSatang)}</strong>
+                        <span className="budget-plan">จากงบ {formatMoney(row.budgetSatang)}</span>
                         <div
                           className={`progress ${kind === "saving" ? "saving" : row.remainingSatang < 0 ? "over" : ""}`}
                           role="img"

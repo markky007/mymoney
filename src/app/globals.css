@@ -609,3 +609,20 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
   .hero-category-list a { gap: var(--space-2); }
   .hero-category-amount { font-size: var(--text-sm); }
 }
+
+/* Batch 1: budget rhythm and monetary hierarchy. */
+.month-overview { font-variant-numeric: tabular-nums; }
+.month-overview .budget-head, .month-overview .budget-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .75fr); }
+.month-overview .budget-row { min-height: calc(var(--control-height) * 2 + var(--space-6)); }
+.month-overview .category-link { font-size: var(--text-body); font-weight: var(--weight-label); line-height: var(--leading-label); }
+.budget-actual { display: block; font-size: var(--text-title); line-height: var(--leading-metric); color: var(--text); }
+.budget-plan { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--text-sm); font-weight: var(--weight-body); }
+.month-overview .budget-row > span { font-size: var(--text-sm); }
+.month-overview .budget-row > span strong { font-size: var(--text-sm); font-weight: var(--weight-label); }
+.month-overview .progress { height: var(--space-1-5); }
+@media (max-width: 767px) {
+  .month-overview .budget-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-3); padding-block: var(--space-4); }
+  .month-overview .budget-amount { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--space-3); }
+  .month-overview .budget-plan { margin: 0; text-align: right; }
+  .month-overview .progress { grid-column: 1 / -1; }
+}
