@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
 import type { Entry } from "@/lib/domain/models";
+import { bangkokToday } from "@/lib/domain/calendar";
 import { formatMoney } from "@/lib/domain/money";
 import { ConfirmDialog, Notice, useMutation } from "../ui/controls";
 export function TransactionList({ entries, edit, refresh }: { entries: Entry[]; edit: (entry: Entry) => void; refresh: () => Promise<void> }) {
   const [deleting, setDeleting] = useState<Entry | null>(null), mutation = useMutation();
   return <><div className="entry-list" role="list">{entries.map(entry => <article className="entry" key={entry.id} role="listitem">
-    <div className="entry-info"><strong>{entry.categoryName ?? (entry.incomeKind === "salary" ? "เงินเดือน" : "รายได้เสริม")}</strong><span className="muted">{entry.occurredOn} · {entry.kind === "saving" ? "เก็บ/ลงทุน" : entry.type === "income" ? "รายได้" : "ใช้จ่าย"}{entry.archivedAt ? " · หมวดเก็บถาวร" : ""}</span>{entry.note && <p>{entry.note}</p>}</div>
+    <div className="entry-info"><strong>{entry.categoryName ?? (entry.incomeKind === "salary" ? "เงินเดือน" : "รายได้เสริม")}</strong><span className="muted">{entry.occurredOn} · {entry.kind === "saving" ? "เก็บ/ลงทุน" : entry.type === "income" ? "รายได้" : "ใช้จ่าย"}{entry.archivedAt ? " · หมวดเก็บถาวร" : ""}</span>{entry.recurringTemplateId && <small>รายการประจำ{entry.occurredOn > bangkokToday() ? " · อนาคต (รวมในยอดจริงแล้ว)" : ""}</small>}{entry.note && <p>{entry.note}</p>}</div>
     <strong className={`amount ${entry.kind === "saving" || entry.type === "income" ? "positive" : ""}`}>{formatMoney(entry.amountSatang)}</strong>
     {entry.incomeKind !== "salary" && <div className="entry-actions"><button onClick={() => edit(entry)} aria-label={`แก้ไข ${entry.categoryName ?? "รายได้เสริม"} ${entry.occurredOn}`}>แก้ไข</button><button className="text-danger" onClick={() => { mutation.setError(""); setDeleting(entry); }} aria-label={`ลบ ${entry.categoryName ?? "รายได้เสริม"} ${entry.occurredOn}`}>ลบ</button></div>}
   </article>)}</div>

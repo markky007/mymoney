@@ -1,9 +1,9 @@
 # MyMoney — Implementation task breakdown
 
 วันที่จัดทำ: 30 พฤศจิกายน 2026 (Asia/Bangkok)  
-สถานะล่าสุด: Phase 0 (T01–T06) DONE — 1 ธันวาคม 2026; Phase 1 (T07–T22) DONE — 1 ธันวาคม 2026; Phase 2 เป็นต้นไปยังไม่เริ่ม
+สถานะล่าสุด: Phase 0 (T01–T06) DONE — 1 ธันวาคม 2026; Phase 1 (T07–T22) DONE — 1 ธันวาคม 2026; Phase 2 (T23–T29) DONE — 1 ธันวาคม 2026; Phase 3 (T30–T33) DONE — 1 ธันวาคม 2026; release acceptance ที่เหลือดู T34
 
-หลักฐานและ handoff: [Phase 0](docs/phase-0-verification.md), [Phase 1](docs/verification.md); decisions: [docs/decisions.md](docs/decisions.md); contracts: [docs/contracts.md](docs/contracts.md)
+หลักฐานและ handoff: [Phase 0](docs/phase-0-verification.md), [Phase 1](docs/verification.md), [Phase 2](docs/phase-2-verification.md), [Phase 3](docs/phase-3-verification.md); decisions: [docs/decisions.md](docs/decisions.md); contracts: [docs/contracts.md](docs/contracts.md)
 
 ## 1. ฐานข้อมูลของแผนและขอบเขต
 
@@ -57,7 +57,7 @@ Handoff: changed files, known limits, next tasks
 
 ## 3. Decision gates
 
-ตารางนี้เก็บประเด็นต้นทาง; สถานะล่าสุด: **D01–D05 ACCEPTED โดยผู้ใช้**, **D10 state ACCEPTED โดย Integrator**, D06–D09 และ D10 charts ยัง OPEN ดูข้อสรุปและเจ้าของการตัดสินใจที่ [docs/decisions.md](docs/decisions.md)
+ตารางนี้เก็บประเด็นต้นทาง; สถานะล่าสุด: **D01–D05 ACCEPTED โดยผู้ใช้**, **D10 state ACCEPTED โดย Integrator**, D06–D07 ACCEPTED โดยผู้ใช้ใน Phase 2; D08 ACCEPTED โดยผู้ใช้ใน Phase 3, D10 charts ACCEPTED โดย Integrator; D09 ยัง OPEN ดูข้อสรุปและเจ้าของการตัดสินใจที่ [docs/decisions.md](docs/decisions.md)
 
 | ID | ประเด็นที่ต้องบันทึกข้อสรุป | ฐาน/ข้อเสนอปัจจุบัน | งานที่ต้องรอข้อสรุป |
 | --- | --- | --- | --- |
@@ -312,49 +312,63 @@ docs/                            # decisions, contracts, setup และ release
 
 ## 7. Phase 2 — Export, recurring และ snapshot
 
-### [ ] T23 — Manual export service
+### [x] T23 — Manual export service
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 2 verification](docs/phase-2-verification.md)
 
 - Owner: Domain/Data · Depends: T05, T06, T10 · Source: FR-9; PRODUCT Constraints
 - งานย่อย: CSV transactions/budgets/snapshots/categories แยกไฟล์; JSON ทั้งระบบรวม settings และ recurring templates; ระบุ schema version, exported_at/timezone และหน่วย satang; consistent read strategy; quote CSV/UTF-8 ไทย และป้องกันสูตรจาก field ข้อความ
 - ส่งมอบ: protected download operations และ export fixtures
 - ตรวจรับ: ครบทุกเดือน; JSON ครบทุกตารางที่จำเป็นรวม records เสริมตาม schema จริง; CSV comma/quote/newline/ไทยเปิดได้; ไม่มีข้อมูล auth/secrets; ไม่เพิ่ม import/restore
 
-### [ ] T24 — Export UI และ download feedback
+### [x] T24 — Export UI และ download feedback
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 2 verification](docs/phase-2-verification.md)
 
 - Owner: UI · Depends: T16, T23 · Source: UX ข้อ 5.6, 8
 - งานย่อย: เลือก CSV 4 ตาราง/JSON; loading/retry; ชื่อไฟล์วันที่ Bangkok; ข้อความทุกเดือนและไม่มี auto backup หากยังไม่ทำ
 - ส่งมอบ: Settings → ส่งออกข้อมูล
 - ตรวจรับ: download ผ่าน protected route; กดซ้ำระหว่าง pending ไม่เริ่มซ้ำ; error ไม่แสดงว่าสำรองสำเร็จ; `mymoney-backup-YYYY-MM-DD.json` ได้ข้อมูลจริงครบ
 
-### [ ] T25 — Recurring decisions, schema extension และ templates service
+### [x] T25 — Recurring decisions, schema extension และ templates service
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 2 verification](docs/phase-2-verification.md)
 
 - Owner: Integrator + Domain/Data · Depends: T05, T08–T10, T22; D03, D06–D07 · Source: FR-6; UX ข้อ 10
 - งานย่อย: ปิด decisions รอบ recurring; นิยาม effective month/version ของ template; generation ledger หรือกลไกเทียบเท่า; migrations; CRUD templates; archive interactions
 - ส่งมอบ: updated contracts/schema, template operations และ migration proof
 - ตรวจรับ: กำหนดชัดว่าแก้ template กลางเดือนมีผลต่อเดือนที่ยังไม่เปิดอย่างไร; ledger จำ template/month ที่เคยสร้างและถูกลบได้; migration คงข้อมูล MVP
 
-### [ ] T26 — Recurring generation, lazy fallback และ Cron
+### [x] T26 — Recurring generation, lazy fallback และ Cron
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 2 verification](docs/phase-2-verification.md)
 
 - Owner: Domain/Data · Depends: T04, T09, T25 · Source: FR-6; Spec ข้อ 8; UX ข้อ 10
 - งานย่อย: shared generation service สำหรับ lazy/Cron; day clamp; D1 atomic ledger+transaction; deleted transaction ไม่ย้อนสร้าง; scheduled handler ที่เข้าถึง D1; ตั้ง UTC Cron ให้ตรงต้นเดือน Bangkok และใช้ scheduled timestamp
 - ส่งมอบ: generation service, scheduled handler/config และ concurrency tests
 - ตรวจรับ: Cron+lazy วิ่งพร้อมกันได้หนึ่งรายการต่อ template/month; ลบ/แก้ actual แล้ว retry ไม่คืนของเดิม; template edit ไม่แก้ actual ที่สร้างแล้ว; ก.พ./วัน 31 ถูกต้อง; failure ระหว่าง ledger กับ transaction กู้ retry ได้; Cron ไม่พึ่ง browser Access JWT
 
-### [ ] T27 — Recurring management UI และ actual badges
+### [x] T27 — Recurring management UI และ actual badges
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 2 verification](docs/phase-2-verification.md)
 
 - Owner: UI · Depends: T19, T20, T25, T26 · Source: UX ข้อ 5.3–5.6, 10
 - งานย่อย: template form/active toggle/date preview; recurring badge; edit-instance notice; future actual count/amount หาก D06 เลือกล่วงหน้า; ปรับ month summary copy
 - ส่งมอบ: Settings → รายการประจำ และ UI actual ที่เชื่อม service
 - ตรวจรับ: toggle/แก้ template ไม่เปลี่ยน actual เดิม; ลบ instance แล้วกลับหน้าไม่ฟื้น; รายการอนาคตรวมในยอดและมีคำอธิบายตรง D06; ไม่ใช้คำว่า “ใช้ถึงวันนี้” หากมียอดล่วงหน้า
 
-### [ ] T28 — Portfolio snapshot service และ form
+### [x] T28 — Portfolio snapshot service และ form
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 2 verification](docs/phase-2-verification.md)
 
 - Owner: Domain/Data + UI · Depends: T04–T06, T12, T15, T22; D05 · Source: FR-7; UX ข้อ 5.5
 - งานย่อย: upsert snapshot หนึ่งค่าต่อเดือน; note; SnapshotForm; entry ใน `/trends` และ shortcut จาก `/month`; missing state
 - ส่งมอบ: บันทึก/แก้ snapshot ด้วยข้อมูลจริงก่อนมีกราฟเต็ม
 - ตรวจรับ: snapshot 0 ต่างจากยังไม่บันทึก; concurrent save ไม่สร้างเดือนซ้ำ; แก้ V ไม่เปลี่ยน C; แสดงเดือนและหน่วยชัดเจน
 
-### [ ] T29 — Phase 2 integration gate
+### [x] T29 — Phase 2 integration gate
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 2 verification](docs/phase-2-verification.md)
 
 - Owner: Validation · Depends: T22–T28 · Source: FR-6–FR-9 เฉพาะส่วน Phase 2
 - งานย่อย: ทดสอบ recurring race/delete/edit/effective-month, scheduled timezone, snapshot และ exports หลัง migrations; ตรวจ export รวม generation state ที่เพิ่มใหม่
@@ -363,28 +377,36 @@ docs/                            # decisions, contracts, setup และ release
 
 ## 8. Phase 3 — แนวโน้มและ dashboard
 
-### [ ] T30 — เลือก chart library และสร้าง ChartWithTable
+### [x] T30 — เลือก chart library และสร้าง ChartWithTable
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 3 verification](docs/phase-3-verification.md)
 
 - Owner: UI · Depends: T11, T12, T22; D10 charts · Source: Spec ข้อ 9; UX ข้อ 5.5
 - งานย่อย: เปรียบเทียบตัวเลือกเท่าที่จำเป็น; พิสูจน์ SSR/Workers build, bundle impact, Thai tooltip, touch/keyboard; ทำ bar/line primitive พร้อม data table
 - ส่งมอบ: decision D10 และ ChartWithTable reusable component
 - ตรวจรับ: ไม่พึ่ง hover อย่างเดียว; bar เริ่ม 0; units/legend/line pattern ชัด; missing snapshot เป็น gap; ไม่มี dual axis/donut สำหรับเทียบหลายเดือน
 
-### [ ] T31 — Historical metrics service
+### [x] T31 — Historical metrics service
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 3 verification](docs/phase-3-verification.md)
 
 - Owner: Domain/Data · Depends: T14, T26, T28, T29; D06, D08 · Source: FR-8; Spec ข้อ 6; UX ข้อ 5.5
 - งานย่อย: 12 เดือนและรายปี ม.ค.–ธ.ค.; S/C/I/V รายเดือน; category budget vs actual; MoM; savings rate; portfolio growth ทั้งสองสูตร; อ่านเดือนก่อนช่วงที่เลือกเพื่อใช้ baseline
 - ส่งมอบ: metrics service และ formula tests
 - ตรวจรับ: MoM=(S−Sprev)/Sprev; savings=C/I; growth=(V−Vprev)/Vprev; adjusted=(V−Vprev−C)/Vprev; baseline 0/ขาดเป็น N/A; ไม่ข้ามเดือนที่ snapshot หาย; range savings ใช้ ΣC/ΣI หากแสดง; query history ไม่ initialize เดือนว่างโดยอัตโนมัติ
 
-### [ ] T32 — Trends page และ metric explanations
+### [x] T32 — Trends page และ metric explanations
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 3 verification](docs/phase-3-verification.md)
 
 - Owner: UI · Depends: T27, T28, T30, T31 · Source: FR-8; UX ข้อ 5.5
 - งานย่อย: 2 tabs ใช้จ่าย/เงินเก็บและพอร์ต; 12 เดือน/เลือกปี; category selector; charts+tables; baseline/สูตร disclosure; เชื่อม snapshot form
 - ส่งมอบ: `/trends` ข้อมูลจริงครอบ FR-8(1)–(6)
 - ตรวจรับ: ช่วงเวลาตรงหัวเรื่อง; ปีแรก/ปีว่างไม่แต่งข้อมูล; savings แสดงฐาน I; เดือนยังไม่สิ้นสุดมีข้อความ; adjusted growth บอกข้อจำกัดเงินถอน/เวลาใส่เงินและไม่อ้างว่าเป็นผลตอบแทนแม่นยำ
 
-### [ ] T33 — Full-product UX, accessibility และ regression gate
+### [x] T33 — Full-product UX, accessibility และ regression gate
+
+- Status: DONE · ตรวจรับและ handoff: [Phase 3 verification](docs/phase-3-verification.md)
 
 - Owner: Validation · Depends: T24, T27–T32 · Source: UX ข้อ 7–9, 11
 - งานย่อย: ตรวจทุกหน้าและ states บนอุปกรณ์เป้าหมาย; keyboard/focus/contrast/live region/reduced motion; Thai IME, long labels/notes, หลักสิบล้าน/สตางค์, หมวดมาก, empty year; network failure/session expiry; ตรวจสูตรจาก fixture กลาง
@@ -394,6 +416,8 @@ docs/                            # decisions, contracts, setup และ release
 ## 9. Release และงานมีเงื่อนไข
 
 ### [ ] T34 — Deployment preparation และ release verification
+
+- Status: IN_PROGRESS · ผู้ใช้อนุญาต deploy MVP หลัง Phase 1 · remote D1 migrations และ Worker deployment สำเร็จ; Phase 2 migrate/deploy พร้อม Cron แล้ว, public routing ผ่าน Access และ authenticated health สำเร็จ; รายละเอียด [deployment](docs/deployment.md). Full-product dependencies ยังคงรอ Phase 2/3
 
 - Owner: Integrator · Depends: T06, T26, T29, T33 · Source: Spec ข้อ 3; UX ข้อ 11
 - งานย่อย: จัดทำ Cloudflare bindings/env/Access policy/Cron checklist; migration order และ backup ก่อน migrate; staging preview; วิธีตรวจ build/deploy และ recovery; document production setup โดยไม่เก็บ secrets

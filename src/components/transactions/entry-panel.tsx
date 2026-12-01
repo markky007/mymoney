@@ -16,6 +16,7 @@ export function EntryPanel({ entry, month, categories, onClose, onSaved, onDirty
   function dirty() { setChanged(true); onDirty(true); }
   function close() { if (!changed || window.confirm("ยังไม่ได้บันทึก ต้องการทิ้งข้อมูลที่กรอกหรือไม่?")) { onDirty(false); onClose(); } }
   return <Modal title={entry ? "แก้ไขรายการ" : "เพิ่มรายการ"} onClose={close} panel pending={mutation.pending}>
+    {entry?.recurringTemplateId && <Notice>แก้เฉพาะรายการนี้ ไม่เปลี่ยนรายการประจำหรือเดือนอื่น</Notice>}
     <p className="muted">{month} · บันทึกตามวันที่ของรายการ</p>
     <Form submit={async () => {
       const amountSatang = parseMoney(amount, false); parseDate(date);

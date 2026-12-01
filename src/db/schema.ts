@@ -72,3 +72,23 @@ export const mutationReceipts = sqliteTable("mutation_receipts", {
   requestHash: text("request_hash").notNull(), responseJson: text("response_json").notNull(),
   createdAt: text("created_at").notNull(),
 }, (t) => [check("receipt_json", sql`json_valid(${t.responseJson})`)]);
+
+export const recurringVersions = sqliteTable("recurring_versions", {
+  id: text("id").primaryKey(),
+  templateId: text("template_id").notNull().references(() => recurringTemplates.id, { onDelete: "restrict" }),
+  effectiveMonth: text("effective_month").notNull(),
+  categoryId: text("category_id").notNull().references(() => categories.id, { onDelete: "restrict" }),
+  amountSatang: integer("amount_satang").notNull(), dayOfMonth: integer("day_of_month").notNull(),
+  note: text("note").notNull(), active: integer("active", {mode: "boolean"}).notNull(),
+}, (t) => [
+  uniqueIndex("version_template_month").on(t.templateId,t.effectiveMonth),
+  check("version_month", sql`length(${t.effectiveMonth})=7 AND ${t.effectiveMonth} GLOB '[1-9][0-9][0-9][0-9]-[0-1][0-9]' AND substr(${t.effectiveMonth},6,2) BETWEEN '01' AND '12'`),
+  check("version_amount", sql`typeof(${t.amountSatang})='integer' AND ${t.amountSatang} BETWEEN 1 AND ${maxSatang}`),
+  check("version_day", sql`typeof(${t.dayOfMonth})='integer' AND ${t.dayOfMonth} BETWEEN 1 AND 31`),
+  check("version_note", sql`length(${t.note})<=500`), check("version_active", sql`${t.active} IN (0,1)`),
+]);
+export const recurringOccurrences = sqliteTable("recurring_occurrences", {
+  templateId: text("template_id").notNull().references(() => recurringTemplates.id, {onDelete: "restrict"}),
+  month: text("month").notNull().references(() => months.month, {onDelete: "restrict"}),
+  transactionId: text("transaction_id").notNull(), generationToken: text("generation_token").notNull(),
+}, (t) => [uniqueIndex("occurrence_template_month").on(t.templateId,t.month)]);

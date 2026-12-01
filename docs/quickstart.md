@@ -39,7 +39,7 @@ Browser tests ใช้ compiled Worker/D1 แยกในเครื่อง�
 
 ## Deploy ไป Cloudflare (ทำเมื่อพร้อม)
 
-ขั้นตอนนี้สร้างทรัพยากรจริง; ยังไม่ได้ดำเนินการให้ในงานนี้
+สถานะจริงล่าสุด: Phase 2 migrate/deploy Worker พร้อม Cron แล้ว เปิด workers.dev ผ่าน Cloudflare Access และตรวจ authenticated health สำเร็จ — ดู [deployment status](deployment.md). ขั้นตอนด้านล่างเก็บเป็นคู่มือทั่วไป ไม่ต้องสร้างฐานข้อมูลซ้ำ
 
 1. Login และสร้าง D1:
 

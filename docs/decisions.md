@@ -9,11 +9,11 @@
 | D03 ACCEPTED | Archive เก็บประวัติและงบเดิม, ไม่เติมหมวดเข้าเดือนใหม่; แก้รายการเดิมของหมวด archived ได้ แต่เพิ่มหรือย้ายรายการอื่นเข้าหมวดนั้นไม่ได้ (รวมย้อนหลัง); ปิด templates ที่อ้างถึงหมวดนั้น; รายการที่สร้างไปแล้วคงอยู่ | ผู้ใช้; Spec FR-1, UX §10; T05, T08–T10, T16, T25–T27 |
 | D04 ACCEPTED | default salary เปลี่ยนเฉพาะเดือนที่ยังไม่ initialize; คัดงบจากเดือนก่อนปฏิทินโดยตรง ถ้าเดือนไม่มีเริ่มงบ 0 ไม่ข้ามไปเดือนล่าสุด; ไม่แก้งบหรือเงินเดือนของเดือนที่ initialize แล้ว | ผู้ใช้; Spec FR-2–FR-4, UX §6, §10; T07, T09, T15, T17 |
 | D05 ACCEPTED | เงิน input 0–99,999,999.99 บาท; expense/saving/extra/template >0; salary/budget/snapshot เป็น 0 ได้; ห้ามติดลบ; note ≤500 Unicode code points (ไม่นับ grapheme); วันที่ default ของเดือนปัจจุบันคือวันนี้ Bangkok เดือนอื่นวันที่ 1; balance ที่คำนวณติดลบได้ | ผู้ใช้; Spec §4, §7–§8, UX §5.3, §7.2; T04–T10, T13, T19, T28 |
-| D06 OPEN | เวลาสร้าง recurring ทั้งเดือน/ถึงวันจริง; ยังไม่ implement generation | ผู้ใช้; Spec FR-6/§9; รอ T25–T27, T31 |
-| D07 OPEN | generation ledger, deleted occurrence, effective month ต้องสรุปก่อน Phase 2; unique template/month ใน schema เป็นเพียงฐาน ไม่ได้แก้กรณีลบแล้วฟื้น | ผู้ใช้ + Integrator; T25–T27 |
-| D08 OPEN | สูตร Spec ปัจจุบัน C/(salary+extra); ยังไม่มี metrics implementation | ผู้ใช้; Spec §6/§9; T31–T32 |
+| D06 ACCEPTED | สร้างรายการประจำล่วงหน้าทั้งเดือน รวมในยอดจริง พร้อมป้ายอนาคตและยอดรวมอนาคต | ผู้ใช้ยืนยันในแชต Phase 2 วันที่ 1 ธันวาคม 2026; T25–T27, T31 |
+| D07 ACCEPTED | เพิ่ม/แก้/เปิดหรือปิด template มีผลตั้งแต่เดือนถัดไป Bangkok; actual เดิมคงอยู่; ledger จำ template/month ที่สร้างแล้วแม้ลบ actual เพื่อไม่สร้างกลับ | ผู้ใช้ยืนยันในแชต Phase 2 วันที่ 1 ธันวาคม 2026; T25–T27 |
+| D08 ACCEPTED | อัตราเงินเก็บ C/(salary+extra); รวมช่วงใช้ ΣC/ΣI | ผู้ใช้ยืนยันในแชต Phase 3 วันที่ 1 ธันวาคม 2026; Spec §6/§9; T31–T32 |
 | D09 OPEN | ไม่ provision R2; manual export อยู่ใน scope; automatic backup รอเลือก | ผู้ใช้; Spec §9; T35 เท่านั้น |
-| D10 state ACCEPTED / charts OPEN | React local state + URL สำหรับเดือน/filters; server เป็น source of truth; ไม่เพิ่ม global store ตอน scaffold; charts เลือก T30 | Integrator (การเลือก implementation ตาม T02); Spec §3; T02, T30 |
+| D10 state ACCEPTED / charts ACCEPTED | React local state + URL สำหรับเดือน/filters; server เป็น source of truth; ไม่เพิ่ม global store ตอน scaffold; charts ใช้ native SVG + ChartWithTable ตาม T30 | Integrator (การเลือก implementation ตาม T02); Spec §3; T02, T30 |
 
 ## Foundation implementation decisions
 
@@ -35,3 +35,25 @@
 - Boundary/read models อยู่ `src/lib/domain/models.ts`; สูตรรวม integer satang อยู่ `domain/totals.ts`; UI import จาก domain เท่านั้น. Dynamic queries ใช้ D1 prepared SQL เพื่อทำ batch/conditional read/write ชัดเจน; Drizzle schema/connection และ migrations เดิมคงเป็นฐาน
 - Desktop budget editor แทรกใน section เดิม; mobile ใช้ whole-month panel. Native dialog ใช้ focus trap/return ของ browser. MoneyInput ไม่จัด comma ระหว่างพิมพ์เพื่อคง caret และ composition; display read-only ใช้ formatMoney
 - Playwright เรียก compiled OpenNext Worker ผ่าน local workerd พร้อม assets จริงและ JWT สมมติที่ sign ใน test proxy เท่านั้น; ไม่มี env test bypass ใน application. ข้อจำกัด 200% CSS zoom/short viewport และ physical device ระบุใน verification
+
+## MVP deployment authorization (1 ธันวาคม 2026)
+
+- ผู้ใช้สั่ง run migration/deploy และเลือก workers.dev พร้อม Cloudflare Access. เปลี่ยนแผนจาก custom-domain-only เป็น workers.dev ที่ต้องมี Access ก่อนเปิดใช้งาน; ยังไม่เปิด hostname จนผ่าน gate. ไม่ใช่การตัด Access ออก
+- Provision D1 ชื่อ mymoney แยกจาก app-db เดิม, ผูก ID จริงใน wrangler config, migrate ทั้งสามไฟล์ และ deploy code/assets แล้ว. T34 ยัง IN_PROGRESS เพราะ Zero Trust activation ต้องให้เจ้าของดำเนินการ billing/Terms และ authenticated production verification ยังไม่ผ่าน ดู docs/deployment.md
+
+## Phase 2 implementation decisions (1 ธันวาคม 2026)
+
+- เวอร์ชัน template เก็บตาม effective month; แก้หลายครั้งก่อนมีผลใช้ค่าล่าสุดของเดือนนั้น เดือนที่ยังไม่เปิดใช้เวอร์ชันล่าสุดที่มีผลแล้ว ไม่แก้ actual ที่สร้างไว้ แม้เดือนอนาคตถูกเปิดก่อนแก้ template
+- D03 archive ปิดทั้ง template และเวอร์ชันที่เกี่ยวข้องทันที (เป็นข้อยกเว้นของ toggle เดือนถัดไป) และ actual เดิมคงอยู่ หมวดที่ถูกอ้างในเวอร์ชันเก่าถือว่ามีประวัติ
+- Ledger + actual สร้างใน D1 batch เดียว แต่ละ template/month มี unique ledger และ token เฉพาะ attempt ป้องกัน Cron/lazy ซ้ำ รวม retry หลัง failure; actual ถูกย้ายข้ามเดือนหรือเปลี่ยนเป็น income จะตัด recurring linkage โดย ledger เดือนเดิมยังอยู่ เพื่อคงการแก้ transaction ข้ามเดือนของ Phase 1
+- Cron `0 17 L * *` = 00:00 Bangkok วันที่ 1; ใช้ scheduledTime แทนเวลาที่ handler ทำงานจริง ใช้ shared prepare/generation service และไม่มี HTTP Cron route
+- Export อ่าน 10 ตารางใน D1 batch เดียว: ตารางธุรกิจ 6 ตาราง รวม months, mutation_receipts, recurring_versions และ recurring_occurrences; schema_version=1, exported_at UTC ISO, timezone Asia/Bangkok, money_unit satang ไม่ export environment/JWT/secrets CSV ข้อความที่ขึ้นต้นสูตรรวม whitespace จะ prefix apostrophe
+- Migration 0003 เพิ่มตารางและ triggers, backfill versions/ledger จาก recurring เดิม โดยไม่แก้ 8 ตารางเดิม Rollback application กลับ Phase 1 ได้โดยเก็บตารางใหม่ไว้ ห้ามลบ ledger เมื่อกลับมา Phase 2 เพราะจะสูญเสีย tombstone; ไม่ทำ destructive down migration
+- แหล่ง runtime: [D1 batch transaction](https://developers.cloudflare.com/d1/worker-api/d1-database/), [Cron UTC และ L](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
+
+## Phase 3 implementation decisions (1 ธันวาคม 2026)
+
+- D10 charts: เปรียบเทียบ Recharts (responsive/accessibility layer แต่เพิ่ม dependency/runtime) กับ native SVG (กราฟ bar/line คงที่เพียง 12 จุด). เลือก native SVG + reusable ChartWithTable ไม่เพิ่ม dependency; SSR ไม่ใช้ window/ResizeObserver, responsive ผ่าน viewBox. จุดข้อมูลมี keyboard focus/click และข้อความไทย live status; ตารางทุกค่าแสดงเสมอสำหรับ touch/assistive technology. เส้นประแยก adjusted growth, snapshot หายเป็น gap, bar ฐาน 0 (signed remaining รองรับค่าติดลบ). ไม่มี dual axis/donut.
+- แหล่งอ้างอิงที่ตรวจ: [Recharts sizes](https://recharts.github.io/en-US/guide/sizes/), [Recharts accessibility](https://github.com/recharts/recharts/wiki/Recharts-and-accessibility), [MDN SVG accessible names](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/title).
+- GET /api/trends อ่าน D1 ด้วย batch เดียว (markers, monthly aggregates, snapshots, budgets, category actuals), รวมเดือนก่อนช่วงเป็น baseline. ไม่เรียก prepare/generate/initialize. ไม่มีข้อมูลเป็น null; initialized zero เป็น 0; snapshot อย่างเดียวไม่สร้างรายได้/เงินเก็บ 0. category selector จำกัดผลเฉพาะงบ/actual ส่วน S/C/I/V คงฐานรวมชัดเจน.
+- ไม่เปลี่ยน schema หรือ data shape เดิม จึงไม่มี migration ใหม่ใน Phase 3. Remote migration apply ยังตรวจ idempotency และ pending ตามคำขอ release. Rollback code ไป Phase 2 ได้ทันที ไม่ต้อง rollback schema.

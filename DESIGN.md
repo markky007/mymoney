@@ -36,3 +36,9 @@ Spacing หลัก 4/8/12/16/24/32/48px. Radius controls 8px/panels 12px. Cont
 ## หลักฐานและข้อจำกัด
 
 ตรวจ 320–1440px, 200% CSS zoom, ข้อมูลไทยยาว/27 หมวด/โน้ต 500 code points/จำนวนเงินเพดาน และ keyboard focus ใน Chromium. ค่า contrast และข้อจำกัดอุปกรณ์จริงดู verification. ไม่ถือเป็นการตรวจทุกหน้าของ Phase 2/3 หรือ WCAG certification. Impeccable context launcher ไม่พร้อม (engine ไม่ได้ติดตั้ง); ใช้ PRODUCT, D01 และ UX-UI-DESIGN ที่มีอยู่โดยตรง ไม่สร้างทิศทางสุ่มใหม่
+
+## Phase 3 — Trends (1 ธันวาคม 2026)
+
+คง tokens และ D01 เดิมทั้งหมด. `/trends` มี 2 มุมมองใช้จ่าย/เงินเก็บและพอร์ต, ช่วง 12 เดือนหรือปี ค.ศ., category selector, สูตร disclosure และ SnapshotForm เดิม. ChartWithTable ใช้ native SVG bar/line ไม่มี library เพิ่ม; primary/positive/muted และเส้นประ+ขนาดจุดแยกซีรีส์. เงินหน่วยบาท, rate เป็น %, ตารางแสดงค่าจริงทุกเดือนรวม N/A. Bar มีฐาน 0 และ remaining แสดงค่าติดลบได้; snapshot gap ไม่ลากเส้นข้าม.
+
+SVG อยู่ใน region เลื่อนแนวนอนได้บนมือถือเพื่อรักษาขนาด label; ตารางอยู่ใน region แยกกัน ไม่มี page overflow. จุดข้อมูล focus/click แสดงข้อความไทย role=status; ตารางอ่าน/แตะได้โดยไม่ต้อง hover. Line hit area ขยายและรองรับ keyboard focus. กราฟไม่ animate จึงไม่รบกวน reduced motion. ไม่มี dual axis, donut หรือ theme ใหม่. ภาพและขอบเขตตรวจจริงดู docs/phase-3-verification.md.

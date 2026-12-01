@@ -1,5 +1,5 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { parseMonth } from "../domain/calendar";
+import { bangkokToday, parseMonth } from "../domain/calendar";
 import { assertSatang } from "../domain/money";
 import { commitMutation, requestHash } from "./mutations";
 import { conflict, notFound, objectInput } from "./http";
@@ -31,6 +31,8 @@ export async function monthlySummary(db: D1Database, month: string) {
     expenseRemainingSatang: expenseBudgetSatang - totals.expenseSatang,
     extraSatang: sumSafe(entries.filter(t => t.incomeKind === "extra").map(t => t.amountSatang)),
     unallocatedSatang: salarySatang === null ? null : salarySatang - budgetSatang,
+    futureRecurringCount: entries.filter(t => t.recurringTemplateId && t.occurredOn > bangkokToday()).length,
+    futureRecurringSatang: sumSafe(entries.filter(t => t.recurringTemplateId && t.occurredOn > bangkokToday()).map(t => t.amountSatang)),
     rows, recent: entries.filter(t => t.incomeKind !== "salary").slice(0, 5) };
 }
 export async function saveBudgets(db: D1Database, key: string, month: string, raw: unknown) {

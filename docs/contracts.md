@@ -1,6 +1,6 @@
 # Shared contracts — Phase 0 / Phase 1
 
-สถานะ: T07–T22 implemented ใน local Workers runtime; endpoints ด้านล่างใช้งานกับ D1 จริงและผ่าน Access. Recurring/export/snapshot/history ยังเป็นงาน Phase 2/3. หลักฐานใน `docs/verification.md`
+สถานะ: T07–T29 implemented ใน local Workers runtime; endpoints ใช้งานกับ D1 จริงและผ่าน Access. History/charts ยังเป็นงาน Phase 3. หลักฐานใน `docs/verification.md` และ `docs/phase-2-verification.md`
 
 ## Boundaries / ownership
 
@@ -8,7 +8,7 @@
 - `src/lib/domain/`: money, Bangkok calendar, discriminated shared types/validation ใช้ร่วม server/UI
 - `src/lib/server/`: Access, same-origin guard, D1 services และ mutation replay
 - `src/db/`: Drizzle schema/connection; `drizzle/`: generated SQL + custom triggers (ต้องคงทั้งสอง)
-- `workers/`: outer Access guard; scheduled handler เพิ่มใน T26 หลัง D06/D07 เท่านั้น
+- `workers/`: outer Access guard; scheduled handler ใช้ shared prepare/generation service ตาม D06/D07
 - `tests/domain/`, `tests/integration/`, `tests/browser/`: focused tests; `tests/fixtures/` สมมติแยกจาก app startup
 - `src/components/{ui,budget,transactions,trends}/`: path ที่จองไว้ตามแผน ยังไม่สร้าง components ก่อน T11
 
@@ -26,7 +26,7 @@ Loading/error/ready แยก union; initialized=false มี salarySatang=null 
 
 `POST /api/months/:month/prepare` เป็น operation ชัดเจนหลังผู้ใช้เปิดเดือน ก่อน GET summary. GET/query/prefetch/export/history ห้าม initialize. POST ตรวจ Access + Origin + JSON + month + mutation key
 
-สร้าง months marker, salary 1 รายการ (0 ได้ วันที่ 1), budgets จากเดือนก่อนปฏิทินเฉพาะ active categories หรือ 0 ถ้าไม่มีเดือนนั้น ใน D1 batch เดียว; marker สำเร็จหมายถึงชุดฐานสำเร็จทั้งหมด. ใช้ insert marker แบบไม่ IGNORE เพื่อให้ concurrent loser rollback ทั้ง batch แล้วอ่านเดือนที่ชนะ; ห้าม `INSERT OR REPLACE`/overwrite เดือนเดิม. retry ไม่คัดกลับ salary/budgets ที่ผู้ใช้แก้หรือลบ. recurring hook เพิ่มภายหลังด้วยกฎ D06/D07
+สร้าง months marker, salary 1 รายการ (0 ได้ วันที่ 1), budgets จากเดือนก่อนปฏิทินเฉพาะ active categories หรือ 0 ถ้าไม่มีเดือนนั้น ใน D1 batch เดียว; marker สำเร็จหมายถึงชุดฐานสำเร็จทั้งหมด. ใช้ insert marker แบบไม่ IGNORE เพื่อให้ concurrent loser rollback ทั้ง batch แล้วอ่านเดือนที่ชนะ; ห้าม `INSERT OR REPLACE`/overwrite เดือนเดิม. retry ไม่คัดกลับ salary/budgets ที่ผู้ใช้แก้หรือลบ. หลัง prepare สำเร็จเรียก recurring generation ทุกครั้ง รวม replay เพื่อซ่อมกรณีเตรียมฐานสำเร็จแต่ generation ล้มเหลว
 
 ## Persisted idempotency (implemented primitive)
 
@@ -69,3 +69,31 @@ Outer Worker guard ก่อน OpenNext image/assets routing; Next proxy คร
 ทุก mutation ใช้ Access + Origin/JSON + Idempotency-Key ตาม contract ข้างต้น รวม DELETE ที่ส่ง `{}`. Scope operation รวม resource ID; create ID derive จาก key ที่ validate แล้วจึง replay response ได้โดยไม่ต้องสร้าง ID ใหม่. Caller ถือ key ต่อ intent; success แล้ว refetch, error/timeout ใช้ key เดิมกับ payload เดิม
 
 Cross-month entry: UI ยืนยันก่อน แล้ว POST prepare ของ destination อย่างชัดเจนก่อน save. Entry API เองไม่ initialize เดือนที่ไม่มี marker และคืน CONFLICT ให้เปิดเดือนก่อน. หลังกดบันทึก refetch context ที่แสดง; ไม่มี cached summary ของ source/destination ที่ต้อง patch ยอดเอง. GET trend/history ต่อไปต้องไม่เรียก prepare
+
+## Phase 2 operations (T23–T29)
+
+ทุก Route ผ่าน Access; writes ใช้ same-origin JSON + Idempotency-Key เช่นเดิม
+
+| Method / path | Request / result |
+| --- | --- |
+| GET `/api/export?format=json` | attachment JSON: schema_version=1, exported_at, timezone, money_unit, tables ครบ 10 ตาราง |
+| GET `/api/export?format=transactions|budgets|portfolio_snapshots|categories` | attachment CSV ทีละตาราง, UTF-8 BOM, CRLF, quoted cells, formula-neutralized text |
+| GET `/api/recurring` | template ล่าสุดและ effective_month; snake_case ตรง schema |
+| POST `/api/recurring` | categoryId, amountSatang (>0), dayOfMonth (1–31), note, active → id/effectiveMonth |
+| PUT `/api/recurring/:id` | fields เหมือน POST; upsert version มีผลเดือนถัดไป Bangkok |
+| GET `/api/months/:month/snapshot` | `{month,valueSatang,note}` หรือ null เมื่อไม่มี |
+| PUT `/api/months/:month/snapshot` | valueSatang (0 ได้), note → saved value; ไม่ initialize งบหรือ salary |
+
+Export เป็น raw download (ไม่ห่อ ApiResult); error เป็น JSON พร้อม HTTP status; private,no-store และ nosniff. ชื่อ `mymoney-backup-YYYY-MM-DD.json` / `mymoney-TABLE-YYYY-MM-DD.csv` วันที่ Bangkok; settings และ recurring รวมใน JSON เท่านั้น ไม่มี automatic backup/import/restore
+
+`recurring_versions` เก็บค่าที่มีผลเริ่มเดือน โดย unique(template_id,effective_month). `recurring_occurrences` unique(template_id,month), transaction_id + generation_token ไม่มี FK ไป actual เพื่อคง tombstone หลังลบ. Legacy backfill ใช้ effective 1000-01 และ ledger ของ actual เดิม. Generation ใช้เวอร์ชันล่าสุด <= month, active และ category ไม่ archived; clamp วันด้วย calendar helper. Ledger + actual อยู่ใน batch เดียว; attempt ที่ insert ledger ไม่ได้ไม่สร้าง actual. Archive ปิด versions ตาม D03. แก้ template/toggle ไม่เปลี่ยน actual ที่มีแล้ว
+
+Month summary เพิ่ม futureRecurringCount/futureRecurringSatang (เทียบวันนี้ Bangkok) ซึ่งรวมใน S/C แล้ว; Entry เพิ่ม recurringTemplateId สำหรับ badge/notice. หากย้าย actual ข้ามเดือนหรือเปลี่ยนเป็น income จะตัด linkage แต่คง tombstone เดือนต้นทาง
+
+Scheduled handler ใช้ scheduledTime → Bangkok month, shared prepare + generate, Cron `0 17 L * *` ไม่มี public scheduled route และไม่ใช้ browser JWT. ต้อง apply migration 0003 ก่อนปล่อย application Phase 2; rollback โค้ดได้โดยเก็บตาราง history ไว้
+
+## Phase 3 history read contract
+
+`GET /api/trends?month=YYYY-MM[&year=YYYY][&categoryId=ID]` returns `{months,categoryId}` in the standard guarded, private/no-store envelope. Without year, 12 calendar months end at month; with year, January–December of that year. Invalid month/year/category returns VALIDATION. Reads never prepare months or generate recurring actuals.
+
+Each row has month, initialized, incomeSatang (I), expenseSatang (S), savingSatang (C), valueSatang (V), selected budgetSatang/actualSatang, remainingSatang, remainingRate, savingsRate, mom, growth, adjustedGrowth, futureRecurringSatang. Money is integer satang; rates are fractional numbers (0.2 = 20%). Missing history and missing snapshots are null; initialized months with no actuals are 0. Baselines use the immediate previous calendar month, including outside the requested range. Missing/zero denominator yields null. Snapshot-only months do not invent income or savings. Category selection affects only budget/actual/remaining; S/C/I/V keep their global definitions. All charts expose a semantic data table and formulas. Snapshot saves refresh history without clearing the form draft on failure.

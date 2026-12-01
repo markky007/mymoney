@@ -12,7 +12,7 @@ try {
   platform = await getPlatformProxy({ configPath: "wrangler.jsonc", persist: { path: directory } });
   let db = platform.env.DB;
   const run = (sql, ...values) => db.prepare(sql).bind(...values).run();
-  for (const file of (await readdir("drizzle")).filter((file) => file.endsWith(".sql")).sort()) {
+  for (const file of (await readdir("drizzle")).filter((file) => file.endsWith(".sql") && !file.startsWith("0003_")).sort()) {
     for (const statement of (await readFile(`drizzle/${file}`, "utf8")).split("--> statement-breakpoint")) {
       if (statement.trim()) await db.prepare(statement).run();
     }
@@ -67,6 +67,13 @@ try {
   assert.equal(await db.prepare("SELECT * FROM mutation_receipts WHERE key='synthetic-failed-001'").first(), null);
   assert.equal(await db.prepare("SELECT * FROM categories WHERE id='rolled-back'").first(), null); checks++;
 
+  const tables = ["categories","months","budgets","transactions","portfolio_snapshots","settings","recurring_templates","mutation_receipts"];
+  const snapshot = async () => Promise.all(tables.map(table => db.prepare(`SELECT * FROM ${table} ORDER BY 1`).all().then(r => r.results)));
+  const legacy = await snapshot();
+  for (const statement of (await readFile("drizzle/0003_recurring-history.sql", "utf8")).split("--> statement-breakpoint")) if(statement.trim()) await db.prepare(statement).run();
+  assert.deepEqual(await snapshot(), legacy); checks++;
+  assert.equal((await db.prepare("SELECT * FROM recurring_occurrences WHERE template_id='r'").first()).transaction_id, "recurring");
+  assert.equal((await db.prepare("SELECT * FROM recurring_versions WHERE template_id='r'").first()).amount_satang,100); checks++;
   await platform.dispose();
   platform = await getPlatformProxy({ configPath: "wrangler.jsonc", persist: { path: directory } });
   db = platform.env.DB;

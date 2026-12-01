@@ -5,7 +5,7 @@ import { conflict, notFound } from "./http";
 import type { Category } from "../domain/models";
 export const categoryQuery = `SELECT c.id,c.name,c.kind,c.sort_order AS sortOrder,c.archived_at AS archivedAt,
  (EXISTS(SELECT 1 FROM budgets WHERE category_id=c.id) OR EXISTS(SELECT 1 FROM transactions WHERE category_id=c.id)
- OR EXISTS(SELECT 1 FROM recurring_templates WHERE category_id=c.id)) AS referenced FROM categories c`;
+ OR EXISTS(SELECT 1 FROM recurring_templates WHERE category_id=c.id) OR EXISTS(SELECT 1 FROM recurring_versions WHERE category_id=c.id)) AS referenced FROM categories c`;
 export async function listCategories(db: D1Database) {
   return (await db.prepare(`${categoryQuery} ORDER BY sort_order,id`).all<Category>()).results;
 }
@@ -28,7 +28,7 @@ export async function changeCategory(db: D1Database, key: string, action: string
   const statements = [];
   if (action === "create") statements.push(db.prepare("INSERT INTO categories(id,name,kind,sort_order) SELECT ?,?,?,COALESCE(MAX(sort_order),-1)+1 FROM categories").bind(id, payload.name, payload.kind));
   if (action === "update") statements.push(db.prepare("UPDATE categories SET name=?,kind=? WHERE id=?").bind(payload.name, payload.kind, id));
-  if (action === "archive") statements.push(db.prepare("UPDATE categories SET archived_at=COALESCE(archived_at,?) WHERE id=?").bind(new Date().toISOString(), id), db.prepare("UPDATE recurring_templates SET active=0 WHERE category_id=?").bind(id));
+  if (action === "archive") statements.push(db.prepare("UPDATE categories SET archived_at=COALESCE(archived_at,?) WHERE id=?").bind(new Date().toISOString(), id), db.prepare("UPDATE recurring_templates SET active=0 WHERE category_id=?").bind(id), db.prepare("UPDATE recurring_versions SET active=0 WHERE template_id IN (SELECT id FROM recurring_templates WHERE category_id=?) OR category_id=?").bind(id,id));
   if (action === "delete") statements.push(db.prepare("DELETE FROM categories WHERE id=?").bind(id));
   if (!statements.length) throw new TypeError("การแก้หมวดไม่ถูกต้อง");
   return commitMutation(db, { key, operation, requestHash: hash, response: { id }, statements });

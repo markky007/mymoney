@@ -1,0 +1,906 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T03:36:46.873Z",
+  "timezone": "Asia/Bangkok",
+  "money_unit": "satang",
+  "tables": {
+    "transactions": [
+      {
+        "id": "entry-068e7595-0e83-4c82-a46a-24948de1ea46",
+        "type": "income",
+        "income_kind": "extra",
+        "category_id": null,
+        "amount_satang": 100000,
+        "occurred_on": "2026-12-01",
+        "month": "2026-12",
+        "note": "",
+        "recurring_template_id": null
+      },
+      {
+        "id": "entry-81fde4b7-871f-41f6-8a2e-e1cae319403d",
+        "type": "expense",
+        "income_kind": null,
+        "category_id": "category-7e9271c0-0d1a-419d-82d3-29029a29a2ac",
+        "amount_satang": 9999999999,
+        "occurred_on": "2028-01-01",
+        "month": "2028-01",
+        "note": "ภาษาไทย😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "recurring_template_id": null
+      },
+      {
+        "id": "entry-98a70f6c-71a7-4ee0-8e05-b06a7db84dcd",
+        "type": "expense",
+        "income_kind": null,
+        "category_id": "setup-0",
+        "amount_satang": 10025,
+        "occurred_on": "2026-12-01",
+        "month": "2026-12",
+        "note": "",
+        "recurring_template_id": null
+      },
+      {
+        "id": "entry-faf5f771-f9ab-41a9-af04-b52ae828bc94",
+        "type": "expense",
+        "income_kind": null,
+        "category_id": "setup-0",
+        "amount_satang": 275,
+        "occurred_on": "2026-12-01",
+        "month": "2026-12",
+        "note": "",
+        "recurring_template_id": null
+      },
+      {
+        "id": "entry-feceb59d-84c8-4004-a50f-f77ac542ce91",
+        "type": "expense",
+        "income_kind": null,
+        "category_id": "setup-0",
+        "amount_satang": 100,
+        "occurred_on": "2026-12-01",
+        "month": "2026-12",
+        "note": "",
+        "recurring_template_id": null
+      },
+      {
+        "id": "recurring:template:b53cf19d-bc6c-4e45-ac11-62f711d2ad8c:2027-01",
+        "type": "expense",
+        "income_kind": null,
+        "category_id": "category-892c6742-e471-43b0-814c-2fbdf41abf89",
+        "amount_satang": 12345,
+        "occurred_on": "2027-01-31",
+        "month": "2027-01",
+        "note": "",
+        "recurring_template_id": "template:b53cf19d-bc6c-4e45-ac11-62f711d2ad8c"
+      },
+      {
+        "id": "salary:2026-12",
+        "type": "income",
+        "income_kind": "salary",
+        "category_id": null,
+        "amount_satang": 1200000,
+        "occurred_on": "2026-12-01",
+        "month": "2026-12",
+        "note": "",
+        "recurring_template_id": null
+      },
+      {
+        "id": "salary:2027-01",
+        "type": "income",
+        "income_kind": "salary",
+        "category_id": null,
+        "amount_satang": 1200000,
+        "occurred_on": "2027-01-01",
+        "month": "2027-01",
+        "note": "",
+        "recurring_template_id": null
+      },
+      {
+        "id": "salary:2027-06",
+        "type": "income",
+        "income_kind": "salary",
+        "category_id": null,
+        "amount_satang": 1200000,
+        "occurred_on": "2027-06-01",
+        "month": "2027-06",
+        "note": "",
+        "recurring_template_id": null
+      },
+      {
+        "id": "salary:2028-01",
+        "type": "income",
+        "income_kind": "salary",
+        "category_id": null,
+        "amount_satang": 0,
+        "occurred_on": "2028-01-01",
+        "month": "2028-01",
+        "note": "",
+        "recurring_template_id": null
+      }
+    ],
+    "budgets": [
+      {
+        "id": "2026-12:setup-0",
+        "month": "2026-12",
+        "category_id": "setup-0",
+        "amount_satang": 800000
+      },
+      {
+        "id": "2026-12:setup-1",
+        "month": "2026-12",
+        "category_id": "setup-1",
+        "amount_satang": 500000
+      },
+      {
+        "id": "2027-01:setup-0",
+        "month": "2027-01",
+        "category_id": "setup-0",
+        "amount_satang": 800000
+      },
+      {
+        "id": "2027-01:setup-1",
+        "month": "2027-01",
+        "category_id": "setup-1",
+        "amount_satang": 500000
+      },
+      {
+        "id": "2027-06:setup-1",
+        "month": "2027-06",
+        "category_id": "setup-1",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-092284d2-877b-460b-893c-53156c4dbb82",
+        "month": "2028-01",
+        "category_id": "category-092284d2-877b-460b-893c-53156c4dbb82",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-0ada7c1f-7b04-46d4-bd30-bb4a689feebd",
+        "month": "2028-01",
+        "category_id": "category-0ada7c1f-7b04-46d4-bd30-bb4a689feebd",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-0dcd069b-a52e-49f7-bc28-d7fcd66effa0",
+        "month": "2028-01",
+        "category_id": "category-0dcd069b-a52e-49f7-bc28-d7fcd66effa0",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-1105103a-515f-4d4e-a68c-f178fe12c78c",
+        "month": "2028-01",
+        "category_id": "category-1105103a-515f-4d4e-a68c-f178fe12c78c",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-1523b4a2-6807-4524-bb2f-f6ed374a4d13",
+        "month": "2028-01",
+        "category_id": "category-1523b4a2-6807-4524-bb2f-f6ed374a4d13",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-1a12d6eb-e432-49ee-8568-249ba90a4386",
+        "month": "2028-01",
+        "category_id": "category-1a12d6eb-e432-49ee-8568-249ba90a4386",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-28579d8e-6f57-46d0-83e9-6151aa77ae7b",
+        "month": "2028-01",
+        "category_id": "category-28579d8e-6f57-46d0-83e9-6151aa77ae7b",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-29ab891e-3d3e-4e24-894c-07d01aa781b2",
+        "month": "2028-01",
+        "category_id": "category-29ab891e-3d3e-4e24-894c-07d01aa781b2",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-316fb602-0d93-4428-9aff-b4392dfcfae4",
+        "month": "2028-01",
+        "category_id": "category-316fb602-0d93-4428-9aff-b4392dfcfae4",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-420d875a-ffd4-42c8-8d2d-2534f2ba3d3c",
+        "month": "2028-01",
+        "category_id": "category-420d875a-ffd4-42c8-8d2d-2534f2ba3d3c",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-4b6cc76c-f1d9-4448-a2bc-da0db0385d8b",
+        "month": "2028-01",
+        "category_id": "category-4b6cc76c-f1d9-4448-a2bc-da0db0385d8b",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-523bdd2c-da93-4a85-8537-0bf2f686afff",
+        "month": "2028-01",
+        "category_id": "category-523bdd2c-da93-4a85-8537-0bf2f686afff",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-6b209e67-8151-4eee-b816-4c3ab3afc752",
+        "month": "2028-01",
+        "category_id": "category-6b209e67-8151-4eee-b816-4c3ab3afc752",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-735356a3-bf30-46ed-af82-475237a545eb",
+        "month": "2028-01",
+        "category_id": "category-735356a3-bf30-46ed-af82-475237a545eb",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-757142a0-3925-46dc-82de-7285f1ae0e9f",
+        "month": "2028-01",
+        "category_id": "category-757142a0-3925-46dc-82de-7285f1ae0e9f",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-7e9271c0-0d1a-419d-82d3-29029a29a2ac",
+        "month": "2028-01",
+        "category_id": "category-7e9271c0-0d1a-419d-82d3-29029a29a2ac",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-7ea678de-6d0c-49fa-a328-819fe263f73e",
+        "month": "2028-01",
+        "category_id": "category-7ea678de-6d0c-49fa-a328-819fe263f73e",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-8e428f43-5e4f-4fdb-a9ff-1aff4d37a9c5",
+        "month": "2028-01",
+        "category_id": "category-8e428f43-5e4f-4fdb-a9ff-1aff4d37a9c5",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-9a042586-4a8a-4be7-ad75-a99fd350116a",
+        "month": "2028-01",
+        "category_id": "category-9a042586-4a8a-4be7-ad75-a99fd350116a",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-a34dfc7c-fd3e-4e0c-bb9e-ca5e186c4a97",
+        "month": "2028-01",
+        "category_id": "category-a34dfc7c-fd3e-4e0c-bb9e-ca5e186c4a97",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-c7c5e6b9-1bc1-4376-8ce4-34a3c54054bd",
+        "month": "2028-01",
+        "category_id": "category-c7c5e6b9-1bc1-4376-8ce4-34a3c54054bd",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-d7742cfa-fa3a-4699-9090-95ba41e2aaa6",
+        "month": "2028-01",
+        "category_id": "category-d7742cfa-fa3a-4699-9090-95ba41e2aaa6",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-ddcc9c21-072d-42cb-bc0e-9234db7dbbec",
+        "month": "2028-01",
+        "category_id": "category-ddcc9c21-072d-42cb-bc0e-9234db7dbbec",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-e07519d2-050d-4882-ade5-19e38dcdeb1a",
+        "month": "2028-01",
+        "category_id": "category-e07519d2-050d-4882-ade5-19e38dcdeb1a",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:category-eae83863-2871-4264-8c51-1d5f55ee6d66",
+        "month": "2028-01",
+        "category_id": "category-eae83863-2871-4264-8c51-1d5f55ee6d66",
+        "amount_satang": 0
+      },
+      {
+        "id": "2028-01:setup-1",
+        "month": "2028-01",
+        "category_id": "setup-1",
+        "amount_satang": 0
+      }
+    ],
+    "portfolio_snapshots": [
+      {
+        "id": "snapshot:2027-01",
+        "month": "2027-01",
+        "value_satang": 0,
+        "note": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": "category-092284d2-877b-460b-893c-53156c4dbb82",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 8",
+        "kind": "expense",
+        "sort_order": 10,
+        "archived_at": null
+      },
+      {
+        "id": "category-0ada7c1f-7b04-46d4-bd30-bb4a689feebd",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 6",
+        "kind": "expense",
+        "sort_order": 8,
+        "archived_at": null
+      },
+      {
+        "id": "category-0dcd069b-a52e-49f7-bc28-d7fcd66effa0",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 9",
+        "kind": "expense",
+        "sort_order": 11,
+        "archived_at": null
+      },
+      {
+        "id": "category-1105103a-515f-4d4e-a68c-f178fe12c78c",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 1",
+        "kind": "expense",
+        "sort_order": 3,
+        "archived_at": null
+      },
+      {
+        "id": "category-1523b4a2-6807-4524-bb2f-f6ed374a4d13",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 24",
+        "kind": "expense",
+        "sort_order": 26,
+        "archived_at": null
+      },
+      {
+        "id": "category-1a12d6eb-e432-49ee-8568-249ba90a4386",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 20",
+        "kind": "expense",
+        "sort_order": 22,
+        "archived_at": null
+      },
+      {
+        "id": "category-28579d8e-6f57-46d0-83e9-6151aa77ae7b",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 23",
+        "kind": "expense",
+        "sort_order": 25,
+        "archived_at": null
+      },
+      {
+        "id": "category-29ab891e-3d3e-4e24-894c-07d01aa781b2",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 21",
+        "kind": "expense",
+        "sort_order": 23,
+        "archived_at": null
+      },
+      {
+        "id": "category-316fb602-0d93-4428-9aff-b4392dfcfae4",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 7",
+        "kind": "expense",
+        "sort_order": 9,
+        "archived_at": null
+      },
+      {
+        "id": "category-420d875a-ffd4-42c8-8d2d-2534f2ba3d3c",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 22",
+        "kind": "expense",
+        "sort_order": 24,
+        "archived_at": null
+      },
+      {
+        "id": "category-4b6cc76c-f1d9-4448-a2bc-da0db0385d8b",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 5",
+        "kind": "expense",
+        "sort_order": 7,
+        "archived_at": null
+      },
+      {
+        "id": "category-523bdd2c-da93-4a85-8537-0bf2f686afff",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 13",
+        "kind": "expense",
+        "sort_order": 15,
+        "archived_at": null
+      },
+      {
+        "id": "category-6b209e67-8151-4eee-b816-4c3ab3afc752",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 14",
+        "kind": "expense",
+        "sort_order": 16,
+        "archived_at": null
+      },
+      {
+        "id": "category-735356a3-bf30-46ed-af82-475237a545eb",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 3",
+        "kind": "expense",
+        "sort_order": 5,
+        "archived_at": null
+      },
+      {
+        "id": "category-757142a0-3925-46dc-82de-7285f1ae0e9f",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 11",
+        "kind": "expense",
+        "sort_order": 13,
+        "archived_at": null
+      },
+      {
+        "id": "category-7e9271c0-0d1a-419d-82d3-29029a29a2ac",
+        "name": "หมวดทดสอบชื่อภาษาไทยที่ยาวเพื่อยืนยันการตัดบรรทัดหมวดทดสอบชื่อภาษาไทยที่ยาวเพื่อยืนยันการตัดบรรทัดหม",
+        "kind": "expense",
+        "sort_order": 2,
+        "archived_at": null
+      },
+      {
+        "id": "category-7ea678de-6d0c-49fa-a328-819fe263f73e",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 16",
+        "kind": "expense",
+        "sort_order": 18,
+        "archived_at": null
+      },
+      {
+        "id": "category-892c6742-e471-43b0-814c-2fbdf41abf89",
+        "name": "สมมติ Phase 2",
+        "kind": "saving",
+        "sort_order": 27,
+        "archived_at": null
+      },
+      {
+        "id": "category-8e428f43-5e4f-4fdb-a9ff-1aff4d37a9c5",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 12",
+        "kind": "expense",
+        "sort_order": 14,
+        "archived_at": null
+      },
+      {
+        "id": "category-9a042586-4a8a-4be7-ad75-a99fd350116a",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 17",
+        "kind": "expense",
+        "sort_order": 19,
+        "archived_at": null
+      },
+      {
+        "id": "category-a34dfc7c-fd3e-4e0c-bb9e-ca5e186c4a97",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 2",
+        "kind": "expense",
+        "sort_order": 4,
+        "archived_at": null
+      },
+      {
+        "id": "category-c7c5e6b9-1bc1-4376-8ce4-34a3c54054bd",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 10",
+        "kind": "expense",
+        "sort_order": 12,
+        "archived_at": null
+      },
+      {
+        "id": "category-d7742cfa-fa3a-4699-9090-95ba41e2aaa6",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 4",
+        "kind": "expense",
+        "sort_order": 6,
+        "archived_at": null
+      },
+      {
+        "id": "category-ddcc9c21-072d-42cb-bc0e-9234db7dbbec",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 15",
+        "kind": "expense",
+        "sort_order": 17,
+        "archived_at": null
+      },
+      {
+        "id": "category-e07519d2-050d-4882-ade5-19e38dcdeb1a",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 18",
+        "kind": "expense",
+        "sort_order": 20,
+        "archived_at": null
+      },
+      {
+        "id": "category-eae83863-2871-4264-8c51-1d5f55ee6d66",
+        "name": "หมวดสมมติเพื่อตรวจจำนวนมาก 19",
+        "kind": "expense",
+        "sort_order": 21,
+        "archived_at": null
+      },
+      {
+        "id": "setup-0",
+        "name": "อาหารและเครื่องดื่ม",
+        "kind": "expense",
+        "sort_order": 0,
+        "archived_at": "2026-12-01T03:36:44.284Z"
+      },
+      {
+        "id": "setup-1",
+        "name": "เก็บ/ลงทุน",
+        "kind": "saving",
+        "sort_order": 1,
+        "archived_at": null
+      }
+    ],
+    "settings": [
+      {
+        "key": "default_salary_satang",
+        "value": "0"
+      }
+    ],
+    "recurring_templates": [
+      {
+        "id": "template:b53cf19d-bc6c-4e45-ac11-62f711d2ad8c",
+        "category_id": "category-892c6742-e471-43b0-814c-2fbdf41abf89",
+        "amount_satang": 12345,
+        "day_of_month": 31,
+        "note": "",
+        "active": 1
+      }
+    ],
+    "months": [
+      {
+        "month": "2026-12",
+        "initialized_at": "2026-12-01T03:36:42.489Z"
+      },
+      {
+        "month": "2027-01",
+        "initialized_at": "2026-12-01T03:36:43.803Z"
+      },
+      {
+        "month": "2027-06",
+        "initialized_at": "2026-12-01T03:36:44.842Z"
+      },
+      {
+        "month": "2028-01",
+        "initialized_at": "2026-12-01T03:36:45.334Z"
+      }
+    ],
+    "mutation_receipts": [
+      {
+        "key": "068e7595-0e83-4c82-a46a-24948de1ea46",
+        "operation": "transaction.create:entry-068e7595-0e83-4c82-a46a-24948de1ea46",
+        "request_hash": "afec07a84c7a675b4691eeee3fed597586427fa1fc4f735083cb366d4d5b009f",
+        "response_json": "{\"id\":\"entry-068e7595-0e83-4c82-a46a-24948de1ea46\",\"month\":\"2026-12\",\"previousMonth\":null}",
+        "created_at": "2026-12-01T03:36:43.215Z"
+      },
+      {
+        "key": "092284d2-877b-460b-893c-53156c4dbb82",
+        "operation": "category.create:category-092284d2-877b-460b-893c-53156c4dbb82",
+        "request_hash": "653ea7833af25e5373a9fd11fb093eacd4d4813fdd6f01a6d4bcd1b711f9b912",
+        "response_json": "{\"id\":\"category-092284d2-877b-460b-893c-53156c4dbb82\"}",
+        "created_at": "2026-12-01T03:36:45.141Z"
+      },
+      {
+        "key": "0ada7c1f-7b04-46d4-bd30-bb4a689feebd",
+        "operation": "category.create:category-0ada7c1f-7b04-46d4-bd30-bb4a689feebd",
+        "request_hash": "ff65ed55211104df200037089df26d765ccee430fc91f857291de4399b674e68",
+        "response_json": "{\"id\":\"category-0ada7c1f-7b04-46d4-bd30-bb4a689feebd\"}",
+        "created_at": "2026-12-01T03:36:45.131Z"
+      },
+      {
+        "key": "0dcd069b-a52e-49f7-bc28-d7fcd66effa0",
+        "operation": "category.create:category-0dcd069b-a52e-49f7-bc28-d7fcd66effa0",
+        "request_hash": "661d0f1f823aa5db2f95409fe11836f0eb230362f6a4ecadcf3c54a438addb7d",
+        "response_json": "{\"id\":\"category-0dcd069b-a52e-49f7-bc28-d7fcd66effa0\"}",
+        "created_at": "2026-12-01T03:36:45.145Z"
+      },
+      {
+        "key": "1105103a-515f-4d4e-a68c-f178fe12c78c",
+        "operation": "category.create:category-1105103a-515f-4d4e-a68c-f178fe12c78c",
+        "request_hash": "69d1dcd5c4a5c5249b5cdc53b66668182c875773940f9e70298e81ec928bba63",
+        "response_json": "{\"id\":\"category-1105103a-515f-4d4e-a68c-f178fe12c78c\"}",
+        "created_at": "2026-12-01T03:36:45.109Z"
+      },
+      {
+        "key": "1523b4a2-6807-4524-bb2f-f6ed374a4d13",
+        "operation": "category.create:category-1523b4a2-6807-4524-bb2f-f6ed374a4d13",
+        "request_hash": "266398da631e9949241029754873b89b2085c275008514febfdf03405909fcb5",
+        "response_json": "{\"id\":\"category-1523b4a2-6807-4524-bb2f-f6ed374a4d13\"}",
+        "created_at": "2026-12-01T03:36:45.232Z"
+      },
+      {
+        "key": "1a12d6eb-e432-49ee-8568-249ba90a4386",
+        "operation": "category.create:category-1a12d6eb-e432-49ee-8568-249ba90a4386",
+        "request_hash": "fe89ca041fdec732cf9b8fd69653c1f2ca60f49d7b13cce9ed90ec7b99d2a7bf",
+        "response_json": "{\"id\":\"category-1a12d6eb-e432-49ee-8568-249ba90a4386\"}",
+        "created_at": "2026-12-01T03:36:45.205Z"
+      },
+      {
+        "key": "28579d8e-6f57-46d0-83e9-6151aa77ae7b",
+        "operation": "category.create:category-28579d8e-6f57-46d0-83e9-6151aa77ae7b",
+        "request_hash": "78d698f97e613aaebd13791edfc101f34618f8a431d50b00320ff0d0269498d2",
+        "response_json": "{\"id\":\"category-28579d8e-6f57-46d0-83e9-6151aa77ae7b\"}",
+        "created_at": "2026-12-01T03:36:45.225Z"
+      },
+      {
+        "key": "29ab891e-3d3e-4e24-894c-07d01aa781b2",
+        "operation": "category.create:category-29ab891e-3d3e-4e24-894c-07d01aa781b2",
+        "request_hash": "12599b7023512908babeea892a5f798aba7411747363c8716ca4a6d85e842e4e",
+        "response_json": "{\"id\":\"category-29ab891e-3d3e-4e24-894c-07d01aa781b2\"}",
+        "created_at": "2026-12-01T03:36:45.209Z"
+      },
+      {
+        "key": "316fb602-0d93-4428-9aff-b4392dfcfae4",
+        "operation": "category.create:category-316fb602-0d93-4428-9aff-b4392dfcfae4",
+        "request_hash": "f3779e2648eb7929dca3db73cbfded9119ef00e460680d1372d01d57603baef9",
+        "response_json": "{\"id\":\"category-316fb602-0d93-4428-9aff-b4392dfcfae4\"}",
+        "created_at": "2026-12-01T03:36:45.136Z"
+      },
+      {
+        "key": "420d875a-ffd4-42c8-8d2d-2534f2ba3d3c",
+        "operation": "category.create:category-420d875a-ffd4-42c8-8d2d-2534f2ba3d3c",
+        "request_hash": "12432d6008c70e636ebb06e461a816fb3a8bb3138b9f8a46cae72acff7a502a4",
+        "response_json": "{\"id\":\"category-420d875a-ffd4-42c8-8d2d-2534f2ba3d3c\"}",
+        "created_at": "2026-12-01T03:36:45.215Z"
+      },
+      {
+        "key": "4395e270-18c6-4cfc-bd8c-0eb8edd480b2",
+        "operation": "snapshot.save:2027-01",
+        "request_hash": "0518b3d548cec16a6150e880270e2334f4d67bde0d9ab9cc3b7a4b0ac2c49439",
+        "response_json": "{\"month\":\"2027-01\",\"valueSatang\":0,\"note\":\"\"}",
+        "created_at": "2026-12-01T03:36:46.581Z"
+      },
+      {
+        "key": "4b6cc76c-f1d9-4448-a2bc-da0db0385d8b",
+        "operation": "category.create:category-4b6cc76c-f1d9-4448-a2bc-da0db0385d8b",
+        "request_hash": "906abd812af5b1367a3e8d3e12d759e8f1b5cbbb2a831cccd5dadac401f0dfb9",
+        "response_json": "{\"id\":\"category-4b6cc76c-f1d9-4448-a2bc-da0db0385d8b\"}",
+        "created_at": "2026-12-01T03:36:45.127Z"
+      },
+      {
+        "key": "523bdd2c-da93-4a85-8537-0bf2f686afff",
+        "operation": "category.create:category-523bdd2c-da93-4a85-8537-0bf2f686afff",
+        "request_hash": "a25ae53b02081280cc0e9bf1a90961df43486c932a2df3abee0ea6da56aba982",
+        "response_json": "{\"id\":\"category-523bdd2c-da93-4a85-8537-0bf2f686afff\"}",
+        "created_at": "2026-12-01T03:36:45.168Z"
+      },
+      {
+        "key": "53fa98f9-0c91-4c06-9077-d3d0aa8fcb20",
+        "operation": "setup",
+        "request_hash": "6c19d38e2a7119a29629be019da24f4cffb9f71976ee7e87c4a6281849ddb259",
+        "response_json": "{\"month\":\"2026-12\"}",
+        "created_at": "2026-12-01T03:36:42.489Z"
+      },
+      {
+        "key": "59beaa33-da03-45c2-92c8-25d6d2cad485",
+        "operation": "month.prepare:2027-01",
+        "request_hash": "e8173a86e782fa27a87de9635be587ced56610529c4ca40e60690e7380ed8e27",
+        "response_json": "{\"month\":\"2027-01\",\"initialized\":true}",
+        "created_at": "2026-12-01T03:36:46.342Z"
+      },
+      {
+        "key": "6b209e67-8151-4eee-b816-4c3ab3afc752",
+        "operation": "category.create:category-6b209e67-8151-4eee-b816-4c3ab3afc752",
+        "request_hash": "b948de33812272e990b9aecb9ac0822ed06954e8ac933cad8887feca0afeff84",
+        "response_json": "{\"id\":\"category-6b209e67-8151-4eee-b816-4c3ab3afc752\"}",
+        "created_at": "2026-12-01T03:36:45.173Z"
+      },
+      {
+        "key": "735356a3-bf30-46ed-af82-475237a545eb",
+        "operation": "category.create:category-735356a3-bf30-46ed-af82-475237a545eb",
+        "request_hash": "4953c1252b90c879d5e31ed63718e98536a2a93dac16987e291b749e1c00f062",
+        "response_json": "{\"id\":\"category-735356a3-bf30-46ed-af82-475237a545eb\"}",
+        "created_at": "2026-12-01T03:36:45.119Z"
+      },
+      {
+        "key": "757142a0-3925-46dc-82de-7285f1ae0e9f",
+        "operation": "category.create:category-757142a0-3925-46dc-82de-7285f1ae0e9f",
+        "request_hash": "cf615a23443c7fb50bd6687b68253a73c98493a2f5c3dc48fa3c7f917bae0b9c",
+        "response_json": "{\"id\":\"category-757142a0-3925-46dc-82de-7285f1ae0e9f\"}",
+        "created_at": "2026-12-01T03:36:45.158Z"
+      },
+      {
+        "key": "7e9271c0-0d1a-419d-82d3-29029a29a2ac",
+        "operation": "category.create:category-7e9271c0-0d1a-419d-82d3-29029a29a2ac",
+        "request_hash": "598aa8cc64f93fa7d070b688af9d3e61ed994bf7337efeb5110dc17112b11d10",
+        "response_json": "{\"id\":\"category-7e9271c0-0d1a-419d-82d3-29029a29a2ac\"}",
+        "created_at": "2026-12-01T03:36:45.103Z"
+      },
+      {
+        "key": "7ea678de-6d0c-49fa-a328-819fe263f73e",
+        "operation": "category.create:category-7ea678de-6d0c-49fa-a328-819fe263f73e",
+        "request_hash": "4de8ddd7417907de599af23d5a2bb86ecfe2f5ec996c463011e093314a98acd8",
+        "response_json": "{\"id\":\"category-7ea678de-6d0c-49fa-a328-819fe263f73e\"}",
+        "created_at": "2026-12-01T03:36:45.188Z"
+      },
+      {
+        "key": "81fde4b7-871f-41f6-8a2e-e1cae319403d",
+        "operation": "transaction.create:entry-81fde4b7-871f-41f6-8a2e-e1cae319403d",
+        "request_hash": "bf0c7f1b39fcbdff9302e67e79ba20e7f3c84774238db74a52156b45c68861bd",
+        "response_json": "{\"id\":\"entry-81fde4b7-871f-41f6-8a2e-e1cae319403d\",\"month\":\"2028-01\",\"previousMonth\":null}",
+        "created_at": "2026-12-01T03:36:45.621Z"
+      },
+      {
+        "key": "87a5dc76-82ea-4062-b56a-e64ce7914077",
+        "operation": "transaction.delete:entry-a79687e5-2614-4f2d-83e5-56c21f99f0a5",
+        "request_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "response_json": "{\"id\":\"entry-a79687e5-2614-4f2d-83e5-56c21f99f0a5\"}",
+        "created_at": "2026-12-01T03:36:44.002Z"
+      },
+      {
+        "key": "892c6742-e471-43b0-814c-2fbdf41abf89",
+        "operation": "category.create:category-892c6742-e471-43b0-814c-2fbdf41abf89",
+        "request_hash": "b56c704c72e09f82c7f8e37bd0b84962107cf33c1defb5345d683c0f48f2e235",
+        "response_json": "{\"id\":\"category-892c6742-e471-43b0-814c-2fbdf41abf89\"}",
+        "created_at": "2026-12-01T03:36:46.102Z"
+      },
+      {
+        "key": "8e428f43-5e4f-4fdb-a9ff-1aff4d37a9c5",
+        "operation": "category.create:category-8e428f43-5e4f-4fdb-a9ff-1aff4d37a9c5",
+        "request_hash": "a52a582611a0a4aba23c5d619c93e9b7eb8dcbc5324bebf2df80163fbe5a0c71",
+        "response_json": "{\"id\":\"category-8e428f43-5e4f-4fdb-a9ff-1aff4d37a9c5\"}",
+        "created_at": "2026-12-01T03:36:45.163Z"
+      },
+      {
+        "key": "9040304f-60fd-4074-b6b2-be4965e6620b",
+        "operation": "transaction.update:entry-a79687e5-2614-4f2d-83e5-56c21f99f0a5",
+        "request_hash": "d74bff5307a301a371194ac8f2844c0c3d3adf210d9523f4142563f340272f25",
+        "response_json": "{\"id\":\"entry-a79687e5-2614-4f2d-83e5-56c21f99f0a5\",\"month\":\"2027-01\",\"previousMonth\":\"2026-12\"}",
+        "created_at": "2026-12-01T03:36:43.816Z"
+      },
+      {
+        "key": "98a70f6c-71a7-4ee0-8e05-b06a7db84dcd",
+        "operation": "transaction.create:entry-98a70f6c-71a7-4ee0-8e05-b06a7db84dcd",
+        "request_hash": "db02e1876e1f1deebd6a3f078e6e6a1f679890c34511a07dfc54920dd470e274",
+        "response_json": "{\"id\":\"entry-98a70f6c-71a7-4ee0-8e05-b06a7db84dcd\",\"month\":\"2026-12\",\"previousMonth\":null}",
+        "created_at": "2026-12-01T03:36:42.899Z"
+      },
+      {
+        "key": "9a042586-4a8a-4be7-ad75-a99fd350116a",
+        "operation": "category.create:category-9a042586-4a8a-4be7-ad75-a99fd350116a",
+        "request_hash": "12fa96dcf21585e4205b6d909641f8da68ad77025908b8de35d7cad903b08372",
+        "response_json": "{\"id\":\"category-9a042586-4a8a-4be7-ad75-a99fd350116a\"}",
+        "created_at": "2026-12-01T03:36:45.194Z"
+      },
+      {
+        "key": "a34dfc7c-fd3e-4e0c-bb9e-ca5e186c4a97",
+        "operation": "category.create:category-a34dfc7c-fd3e-4e0c-bb9e-ca5e186c4a97",
+        "request_hash": "59dcecbbb5b283f829dbec642da4e378cde88c454be39efeec171833fda203f6",
+        "response_json": "{\"id\":\"category-a34dfc7c-fd3e-4e0c-bb9e-ca5e186c4a97\"}",
+        "created_at": "2026-12-01T03:36:45.114Z"
+      },
+      {
+        "key": "a37fb8eb-bfb4-40ae-99ac-cf7e7683835a",
+        "operation": "budget.save:2026-12",
+        "request_hash": "5ea7796f690fc3dabb99f9b414c4041f80f7e4849400852b9f6e58fe4c0c90d9",
+        "response_json": "{\"month\":\"2026-12\"}",
+        "created_at": "2026-12-01T03:36:42.719Z"
+      },
+      {
+        "key": "a79687e5-2614-4f2d-83e5-56c21f99f0a5",
+        "operation": "transaction.create:entry-a79687e5-2614-4f2d-83e5-56c21f99f0a5",
+        "request_hash": "d42c8dbf2324f2ff921c5d20fe0d6db33486fe554f3cedf278fee8b49619c44c",
+        "response_json": "{\"id\":\"entry-a79687e5-2614-4f2d-83e5-56c21f99f0a5\",\"month\":\"2026-12\",\"previousMonth\":null}",
+        "created_at": "2026-12-01T03:36:43.049Z"
+      },
+      {
+        "key": "b53cf19d-bc6c-4e45-ac11-62f711d2ad8c",
+        "operation": "template.save:new",
+        "request_hash": "7cbd20b69075899228d7e4e917c9378296b538f6808f079943b019d8e6575abd",
+        "response_json": "{\"id\":\"template:b53cf19d-bc6c-4e45-ac11-62f711d2ad8c\",\"effectiveMonth\":\"2027-01\"}",
+        "created_at": "2026-12-01T03:36:46.306Z"
+      },
+      {
+        "key": "c7c5e6b9-1bc1-4376-8ce4-34a3c54054bd",
+        "operation": "category.create:category-c7c5e6b9-1bc1-4376-8ce4-34a3c54054bd",
+        "request_hash": "05ca22922bcf1a17c82764a6a4588cf6a0a0a5570006f66380767c4b71ad35c6",
+        "response_json": "{\"id\":\"category-c7c5e6b9-1bc1-4376-8ce4-34a3c54054bd\"}",
+        "created_at": "2026-12-01T03:36:45.152Z"
+      },
+      {
+        "key": "d7742cfa-fa3a-4699-9090-95ba41e2aaa6",
+        "operation": "category.create:category-d7742cfa-fa3a-4699-9090-95ba41e2aaa6",
+        "request_hash": "0a5d303c5aaa743bda33d9e39a49b04b515589ce7ce06fc116360e2cf691e53e",
+        "response_json": "{\"id\":\"category-d7742cfa-fa3a-4699-9090-95ba41e2aaa6\"}",
+        "created_at": "2026-12-01T03:36:45.123Z"
+      },
+      {
+        "key": "ddcc9c21-072d-42cb-bc0e-9234db7dbbec",
+        "operation": "category.create:category-ddcc9c21-072d-42cb-bc0e-9234db7dbbec",
+        "request_hash": "a3d79165b9d36b6ff96b7d112879b09062cee733335dc7a9c39895afcc78d1bf",
+        "response_json": "{\"id\":\"category-ddcc9c21-072d-42cb-bc0e-9234db7dbbec\"}",
+        "created_at": "2026-12-01T03:36:45.178Z"
+      },
+      {
+        "key": "e07519d2-050d-4882-ade5-19e38dcdeb1a",
+        "operation": "category.create:category-e07519d2-050d-4882-ade5-19e38dcdeb1a",
+        "request_hash": "406907f36e6285d28b776b33ab6dbdf196314698bc15e08f0c6fcde0a60721ce",
+        "response_json": "{\"id\":\"category-e07519d2-050d-4882-ade5-19e38dcdeb1a\"}",
+        "created_at": "2026-12-01T03:36:45.198Z"
+      },
+      {
+        "key": "e897482e-0558-484d-9f06-160d1d96be2f",
+        "operation": "settings.update",
+        "request_hash": "ce9a670973561505323d12a1f4978083abaf220d2f20d5b734c5d88c412c9878",
+        "response_json": "{\"defaultSalarySatang\":0,\"currency\":\"THB\",\"timezone\":\"Asia/Bangkok\"}",
+        "created_at": "2026-12-01T03:36:45.098Z"
+      },
+      {
+        "key": "eae83863-2871-4264-8c51-1d5f55ee6d66",
+        "operation": "category.create:category-eae83863-2871-4264-8c51-1d5f55ee6d66",
+        "request_hash": "3ee2d53def932b376616eb4865d7186868fad04872e94f496b24cc96c60994da",
+        "response_json": "{\"id\":\"category-eae83863-2871-4264-8c51-1d5f55ee6d66\"}",
+        "created_at": "2026-12-01T03:36:45.202Z"
+      },
+      {
+        "key": "entry-month-2026-12-new",
+        "operation": "month.prepare:2026-12",
+        "request_hash": "1dba8276f27434c37f8f2b6eab4bd7f1fb606496e8128d70bafdde2a29257274",
+        "response_json": "{\"month\":\"2026-12\",\"initialized\":true}",
+        "created_at": "2026-12-01T03:36:42.890Z"
+      },
+      {
+        "key": "entry-month-2027-01-entry-a79687e5-2614-4f2d-83e5-56c21f99f0a5",
+        "operation": "month.prepare:2027-01",
+        "request_hash": "e8173a86e782fa27a87de9635be587ced56610529c4ca40e60690e7380ed8e27",
+        "response_json": "{\"month\":\"2027-01\",\"initialized\":true}",
+        "created_at": "2026-12-01T03:36:43.804Z"
+      },
+      {
+        "key": "entry-month-2028-01-new",
+        "operation": "month.prepare:2028-01",
+        "request_hash": "440a60cedf81d6ce15319e50ff45387ad18b3e25457ebeb45f6dd223c3384e5a",
+        "response_json": "{\"month\":\"2028-01\",\"initialized\":true}",
+        "created_at": "2026-12-01T03:36:45.606Z"
+      },
+      {
+        "key": "f65bd2d5-d2c1-48ef-abdc-89f42671243b",
+        "operation": "category.archive:setup-0",
+        "request_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "response_json": "{\"id\":\"setup-0\"}",
+        "created_at": "2026-12-01T03:36:44.284Z"
+      },
+      {
+        "key": "faf5f771-f9ab-41a9-af04-b52ae828bc94",
+        "operation": "transaction.create:entry-faf5f771-f9ab-41a9-af04-b52ae828bc94",
+        "request_hash": "745be5b618e089ce36491b881b4e8bbd54506365079407acec4c267f3e3fe052",
+        "response_json": "{\"id\":\"entry-faf5f771-f9ab-41a9-af04-b52ae828bc94\",\"month\":\"2026-12\",\"previousMonth\":null}",
+        "created_at": "2026-12-01T03:36:43.336Z"
+      },
+      {
+        "key": "feceb59d-84c8-4004-a50f-f77ac542ce91",
+        "operation": "transaction.create:entry-feceb59d-84c8-4004-a50f-f77ac542ce91",
+        "request_hash": "318510c575fb16597dba1a73f02bc13e501f9b56527dc8b7657ae525e5e56d88",
+        "response_json": "{\"id\":\"entry-feceb59d-84c8-4004-a50f-f77ac542ce91\",\"month\":\"2026-12\",\"previousMonth\":null}",
+        "created_at": "2026-12-01T03:36:43.582Z"
+      },
+      {
+        "key": "prepare-month-2026-12",
+        "operation": "month.prepare:2026-12",
+        "request_hash": "1dba8276f27434c37f8f2b6eab4bd7f1fb606496e8128d70bafdde2a29257274",
+        "response_json": "{\"month\":\"2026-12\",\"initialized\":true}",
+        "created_at": "2026-12-01T03:36:42.506Z"
+      },
+      {
+        "key": "prepare-month-2027-01",
+        "operation": "month.prepare:2027-01",
+        "request_hash": "e8173a86e782fa27a87de9635be587ced56610529c4ca40e60690e7380ed8e27",
+        "response_json": "{\"month\":\"2027-01\",\"initialized\":true}",
+        "created_at": "2026-12-01T03:36:43.874Z"
+      },
+      {
+        "key": "prepare-month-2027-06",
+        "operation": "month.prepare:2027-06",
+        "request_hash": "be4157b19c1ddc55ddece2bfa62d2b7e3242c0547d39088617d1accbeeddfd2e",
+        "response_json": "{\"month\":\"2027-06\",\"initialized\":true}",
+        "created_at": "2026-12-01T03:36:44.842Z"
+      },
+      {
+        "key": "prepare-month-2028-01",
+        "operation": "month.prepare:2028-01",
+        "request_hash": "440a60cedf81d6ce15319e50ff45387ad18b3e25457ebeb45f6dd223c3384e5a",
+        "response_json": "{\"month\":\"2028-01\",\"initialized\":true}",
+        "created_at": "2026-12-01T03:36:45.334Z"
+      }
+    ],
+    "recurring_versions": [
+      {
+        "id": "template:b53cf19d-bc6c-4e45-ac11-62f711d2ad8c:2027-01",
+        "template_id": "template:b53cf19d-bc6c-4e45-ac11-62f711d2ad8c",
+        "effective_month": "2027-01",
+        "category_id": "category-892c6742-e471-43b0-814c-2fbdf41abf89",
+        "amount_satang": 12345,
+        "day_of_month": 31,
+        "note": "",
+        "active": 1
+      }
+    ],
+    "recurring_occurrences": [
+      {
+        "template_id": "template:b53cf19d-bc6c-4e45-ac11-62f711d2ad8c",
+        "month": "2027-01",
+        "transaction_id": "recurring:template:b53cf19d-bc6c-4e45-ac11-62f711d2ad8c:2027-01",
+        "generation_token": "079f26cb-a176-405b-b57a-da06333c0468"
+      }
+    ]
+  }
+}

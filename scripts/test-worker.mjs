@@ -1,4 +1,6 @@
+import { testPhase3 } from "./test-phase3.mjs";
 import assert from "node:assert/strict";
+import { testPhase2 } from "./test-phase2.mjs";
 import { testPhase1 } from "./test-phase1.mjs";
 import { readFile, readdir } from "node:fs/promises";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
@@ -124,6 +126,8 @@ try {
   assert.equal((await expectSettings({ method: "GET" }, 200)).data.defaultSalarySatang, 0);
   console.log(`PASS: ${checks} compiled Worker checks (JWT/JWKS, page, D1, protected settings, validation, replay, rollback, unchanged monthly history)`);
   await testPhase1(runtime, valid);
+  await testPhase2(runtime, valid);
+  await testPhase3(runtime, valid);
 } finally {
   await runtime.dispose();
 }

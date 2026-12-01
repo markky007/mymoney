@@ -6,7 +6,7 @@ import { commitMutation, requestHash } from "./mutations";
 import { conflict, notFound } from "./http";
 
 import type { Entry } from "../domain/models";
-export const entryQuery = `SELECT t.id,t.type,t.income_kind AS incomeKind,t.category_id AS categoryId,c.name AS categoryName,
+export const entryQuery = `SELECT t.recurring_template_id AS recurringTemplateId,t.id,t.type,t.income_kind AS incomeKind,t.category_id AS categoryId,c.name AS categoryName,
  c.kind,c.archived_at AS archivedAt,t.occurred_on AS occurredOn,t.month,t.amount_satang AS amountSatang,t.note
  FROM transactions t LEFT JOIN categories c ON c.id=t.category_id`;
 import { entryTotals } from "../domain/totals";
@@ -43,7 +43,7 @@ export async function saveEntry(db: D1Database, key: string, id: string, raw: un
     if (category.archivedAt && old?.categoryId !== input.categoryId) throw conflict("เพิ่มหรือย้ายรายการเข้าหมวดที่เก็บถาวรไม่ได้");
   }
   const values = [input.type, input.incomeKind, input.categoryId, input.amountSatang, input.occurredOn, month, input.note];
-  const statement = editing ? db.prepare("UPDATE transactions SET type=?,income_kind=?,category_id=?,amount_satang=?,occurred_on=?,month=?,note=? WHERE id=?").bind(...values, id)
+  const statement = editing ? db.prepare("UPDATE transactions SET type=?,income_kind=?,category_id=?,amount_satang=?,occurred_on=?,month=?,note=?,recurring_template_id=CASE WHEN month!=? OR ?='income' THEN NULL ELSE recurring_template_id END WHERE id=?").bind(...values, month, input.type, id)
     : db.prepare("INSERT INTO transactions(type,income_kind,category_id,amount_satang,occurred_on,month,note,id) VALUES (?,?,?,?,?,?,?,?)").bind(...values, id);
   return commitMutation(db, { key, operation, requestHash: hash, response: { id, month, previousMonth: old?.month ?? null }, statements: [statement] });
 }
