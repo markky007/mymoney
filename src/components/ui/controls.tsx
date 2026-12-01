@@ -24,7 +24,7 @@ export class FieldError extends Error {
 export function FieldMessage({ name }: { name: string }) {
   const errors = useContext(FieldErrors);
   return errors[name] ? (
-    <small className="negative" id={`field-error-${name}`}>
+    <small className="field-message" id={`field-error-${name}`}>
       {errors[name]}
     </small>
   ) : null;
