@@ -356,7 +356,7 @@ strong, .amount { overflow-wrap: anywhere; }
 .category-info { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; overflow-wrap: anywhere; }
 .category-heading { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .category-drag-handle { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; color: var(--muted); cursor: grab; touch-action: none; user-select: none; }
-.category-drag-handle:active { cursor: grabbing; }
+.category-drag-handle:active:not(:disabled) { cursor: grabbing; }
 .category-drop-target { outline: 2px dashed var(--primary); outline-offset: -2px; }
 .category-row span { font-size: var(--text-sm); }
 .category-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: end; }
@@ -794,3 +794,11 @@ input[type="checkbox"] { flex-shrink: 0; margin: 0; }
 @media (max-width: 767px) {
   .analytics-loading .metrics { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Final states retain the established visual language and motion tokens. */
+form :is(input, select, textarea)[aria-invalid="true"]:is(:hover, :focus-visible) { border-color: var(--negative); }
+.notice a { display: inline-flex; align-items: center; min-height: var(--control-height); }
+label:has(> input[type="checkbox"]) { border-radius: var(--radius-control); }
+label:has(> input[type="checkbox"]:focus-visible) { outline: var(--focus-width) solid var(--primary); outline-offset: var(--focus-offset); }
+input[type="checkbox"]:focus-visible { outline: none; }
+button { transition-property: background, border-color, color, opacity; }
