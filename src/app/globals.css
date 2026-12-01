@@ -626,3 +626,14 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
   .month-overview .budget-plan { margin: 0; text-align: right; }
   .month-overview .progress { grid-column: 1 / -1; }
 }
+
+/* Existing category SVGs share one neutral, text-backed treatment. */
+.expense-category-icon {
+  width: var(--space-8);
+  height: var(--space-8);
+  flex: 0 0 var(--space-8);
+  padding: var(--space-1-5);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  color: var(--muted);
+}
