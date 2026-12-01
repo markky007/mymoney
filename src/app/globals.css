@@ -728,3 +728,14 @@ select {
   :is(.categories-panel, .recurring-panel) > .section-head > button { grid-column: 2; grid-row: 1; }
   .recurring-panel .entry-meta { grid-column: 1 / -1; }
 }
+
+/* Native dialogs keep their own scrolling while the document is locked. */
+html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+.dialog-head { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+dialog > form > .actions, dialog > .actions { position: sticky; bottom: 0; z-index: 1; background: var(--surface); border-top: var(--border-width) solid var(--border); padding-top: var(--space-4); padding-bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
+dialog > form > fieldset { min-width: 0; }
+dialog .actions > button { min-height: var(--control-height); }
+@media (max-width: 767px) {
+  dialog .actions { gap: var(--space-2); }
+  dialog .actions > button.primary, dialog .actions > button.danger { min-height: var(--control-height-mobile); }
+}
