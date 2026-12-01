@@ -637,3 +637,21 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
   background: var(--surface-muted);
   color: var(--muted);
 }
+
+/* Dashboard recent entries; the transactions route keeps its own layout. */
+.month-overview .recent-card .entry {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3) var(--space-4);
+  padding-block: var(--space-5);
+  min-height: calc(var(--control-height) * 2 + var(--space-6));
+}
+.month-overview .recent-card .entry-info { grid-column: 1; grid-row: 1; }
+.month-overview .recent-card .entry-info > strong { font-size: var(--text-body); font-weight: var(--weight-label); }
+.month-overview .recent-card .entry-info p { color: var(--muted); }
+.month-overview .recent-card .amount { grid-column: 2; grid-row: 1; align-self: start; font-size: var(--text-title); }
+.month-overview .recent-card .entry-meta { grid-column: 1; grid-row: 2; flex-direction: row; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-sm); }
+.month-overview .recent-card .entry-meta > span:nth-child(2) { order: -1; }
+.month-overview .recent-card .entry-actions { grid-column: 2; grid-row: 2; align-self: end; justify-content: end; }
+@media (max-width: 374px) {
+  .month-overview .recent-card .entry-actions { grid-column: 1 / -1; grid-row: 3; }
+}
