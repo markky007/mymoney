@@ -7,13 +7,21 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": false,
-  "assets": { "binding": "ASSETS", "directory": ".open-next/assets", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
-  "d1_databases": [{
-    "binding": "DB",
-    "database_name": "mymoney",
-    "database_id": "a31e0efc-52b9-4e25-b340-a0c9df254690",
-    "migrations_dir": "drizzle"
-  }],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mymoney",
+      "database_id": "a31e0efc-52b9-4e25-b340-a0c9df254690",
+      "migrations_dir": "drizzle",
+    },
+  ],
   "triggers": { "crons": ["0 17 L * *"] },
-  "observability": { "enabled": false }
+  "observability": { "enabled": false },
 }

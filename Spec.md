@@ -37,15 +37,15 @@
 
 เป้าหมาย: ทุกอย่างอยู่บน Cloudflare เจ้าเดียว ทั้ง compute, database, storage
 
-| ส่วน | เทคโนโลยี | หมายเหตุ |
-| --- | --- | --- |
-| Framework | Next.js (App Router) | deploy บน Cloudflare Workers ผ่าน OpenNext adapter (@opennextjs/cloudflare) |
-| Database | Cloudflare D1 (SQLite) | ข้อมูลน้อยมากสำหรับใช้คนเดียว อยู่ใน free tier สบาย |
-| ORM / Migration | Drizzle ORM + drizzle-kit | รองรับ D1 โดยตรง |
-| Auth | Cloudflare Access | login ผ่านอีเมล/Google ไม่เขียนระบบ auth เอง |
-| Storage | R2 | ใช้เก็บไฟล์ backup/export เท่านั้น (ไม่มีไฟล์แนบ) ดูข้อ 9 |
-| งานตามเวลา | Cron Triggers | สร้างรายการประจำของเดือนใหม่ และ backup (ถ้าเลือกทำ) |
-| UI state / charts | ตัดสินใจตอนคุยเรื่อง design |  |
+| ส่วน              | เทคโนโลยี                   | หมายเหตุ                                                                    |
+| ----------------- | --------------------------- | --------------------------------------------------------------------------- |
+| Framework         | Next.js (App Router)        | deploy บน Cloudflare Workers ผ่าน OpenNext adapter (@opennextjs/cloudflare) |
+| Database          | Cloudflare D1 (SQLite)      | ข้อมูลน้อยมากสำหรับใช้คนเดียว อยู่ใน free tier สบาย                         |
+| ORM / Migration   | Drizzle ORM + drizzle-kit   | รองรับ D1 โดยตรง                                                            |
+| Auth              | Cloudflare Access           | login ผ่านอีเมล/Google ไม่เขียนระบบ auth เอง                                |
+| Storage           | R2                          | ใช้เก็บไฟล์ backup/export เท่านั้น (ไม่มีไฟล์แนบ) ดูข้อ 9                   |
+| งานตามเวลา        | Cron Triggers               | สร้างรายการประจำของเดือนใหม่ และ backup (ถ้าเลือกทำ)                        |
+| UI state / charts | ตัดสินใจตอนคุยเรื่อง design |                                                                             |
 
 **ข้อควรระวังเรื่อง Access:** ฝั่งแอปต้องตรวจ JWT ในเฮดเดอร์ Cf-Access-Jwt-Assertion (ตรวจ signature, audience และ issuer) ใน middleware ทุก request ไม่ใช่พึ่งแค่ว่า Access ครอบอยู่หน้า ป้องกันกรณีเข้าถึง Worker โดยตรงผ่าน URL อื่น (เช่น workers.dev) และควรปิด workers.dev subdomain หรือให้ Access ครอบทุก route ที่เปิดอยู่
 
@@ -92,7 +92,7 @@
 ### FR-6 รายการประจำ (Recurring)
 
 - ตั้ง template: ชื่อ/โน้ต, หมวด, จำนวนเงิน, วันที่ของเดือน, active หรือไม่
-- ระบบสร้างรายการจริงจาก template เข้าแต่ละเดือนใหม่โดยอัตโนมัติ ผ่าน Cron Trigger วันที่ 1 ของเดือน และสร้างแบบ lazy ตอนเปิดเดือนนั้นเป็นตัวสำรอง (idempotent ด้วย unique key: template\_id + เดือน)
+- ระบบสร้างรายการจริงจาก template เข้าแต่ละเดือนใหม่โดยอัตโนมัติ ผ่าน Cron Trigger วันที่ 1 ของเดือน และสร้างแบบ lazy ตอนเปิดเดือนนั้นเป็นตัวสำรอง (idempotent ด้วย unique key: template_id + เดือน)
 - รายการที่ถูกสร้างแล้วแก้/ลบได้อิสระ และการแก้ template มีผลกับเดือนถัดไปเท่านั้น
 
 ### FR-7 Snapshot มูลค่าพอร์ต
@@ -134,16 +134,16 @@
 
 เก็บจำนวนเงินเป็นจำนวนเต็มหน่วยสตางค์ (satang) เพื่อเลี่ยงปัญหาทศนิยม
 
-| ตาราง | ฟิลด์หลัก |
-| --- | --- |
-| categories | id, name, kind (expense / saving), sort\_order, archived\_at |
-| budgets | id, month (YYYY-MM), category\_id, amount\_satang — unique (month, category\_id) |
-| transactions | id, type (income / expense), income\_kind (salary / extra, เฉพาะ income), category\_id (null ถ้าเป็นรายได้), amount\_satang, occurred\_on (date), month (YYYY-MM), note, recurring\_template\_id (null ได้) |
-| recurring\_templates | id, category\_id, amount\_satang, day\_of\_month, note, active |
-| portfolio\_snapshots | id, month (unique), value\_satang, note |
-| settings | key, value (เช่น default\_salary\_satang) |
+| ตาราง               | ฟิลด์หลัก                                                                                                                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| categories          | id, name, kind (expense / saving), sort_order, archived_at                                                                                                                                            |
+| budgets             | id, month (YYYY-MM), category_id, amount_satang — unique (month, category_id)                                                                                                                         |
+| transactions        | id, type (income / expense), income_kind (salary / extra, เฉพาะ income), category_id (null ถ้าเป็นรายได้), amount_satang, occurred_on (date), month (YYYY-MM), note, recurring_template_id (null ได้) |
+| recurring_templates | id, category_id, amount_satang, day_of_month, note, active                                                                                                                                            |
+| portfolio_snapshots | id, month (unique), value_satang, note                                                                                                                                                                |
+| settings            | key, value (เช่น default_salary_satang)                                                                                                                                                               |
 
-ข้อกำหนดเพิ่มเติม: unique (recurring\_template\_id, month) ในตาราง transactions เพื่อกันสร้างซ้ำ, index บน transactions(month, category\_id)
+ข้อกำหนดเพิ่มเติม: unique (recurring_template_id, month) ในตาราง transactions เพื่อกันสร้างซ้ำ, index บน transactions(month, category_id)
 
 ## 8. กฎทางธุรกิจ
 

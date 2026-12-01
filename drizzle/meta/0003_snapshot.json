@@ -39,10 +39,7 @@
       "indexes": {
         "budget_month_category": {
           "name": "budget_month_category",
-          "columns": [
-            "month",
-            "category_id"
-          ],
+          "columns": ["month", "category_id"],
           "isUnique": true
         }
       },
@@ -51,12 +48,8 @@
           "name": "budgets_month_months_month_fk",
           "tableFrom": "budgets",
           "tableTo": "months",
-          "columnsFrom": [
-            "month"
-          ],
-          "columnsTo": [
-            "month"
-          ],
+          "columnsFrom": ["month"],
+          "columnsTo": ["month"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -64,12 +57,8 @@
           "name": "budgets_category_id_categories_id_fk",
           "tableFrom": "budgets",
           "tableTo": "categories",
-          "columnsFrom": [
-            "category_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["category_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -253,9 +242,7 @@
       "indexes": {
         "portfolio_snapshots_month_unique": {
           "name": "portfolio_snapshots_month_unique",
-          "columns": [
-            "month"
-          ],
+          "columns": ["month"],
           "isUnique": true
         }
       },
@@ -312,10 +299,7 @@
       "indexes": {
         "occurrence_template_month": {
           "name": "occurrence_template_month",
-          "columns": [
-            "template_id",
-            "month"
-          ],
+          "columns": ["template_id", "month"],
           "isUnique": true
         }
       },
@@ -324,12 +308,8 @@
           "name": "recurring_occurrences_template_id_recurring_templates_id_fk",
           "tableFrom": "recurring_occurrences",
           "tableTo": "recurring_templates",
-          "columnsFrom": [
-            "template_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["template_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -337,12 +317,8 @@
           "name": "recurring_occurrences_month_months_month_fk",
           "tableFrom": "recurring_occurrences",
           "tableTo": "months",
-          "columnsFrom": [
-            "month"
-          ],
-          "columnsTo": [
-            "month"
-          ],
+          "columnsFrom": ["month"],
+          "columnsTo": ["month"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -405,12 +381,8 @@
           "name": "recurring_templates_category_id_categories_id_fk",
           "tableFrom": "recurring_templates",
           "tableTo": "categories",
-          "columnsFrom": [
-            "category_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["category_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -499,10 +471,7 @@
       "indexes": {
         "version_template_month": {
           "name": "version_template_month",
-          "columns": [
-            "template_id",
-            "effective_month"
-          ],
+          "columns": ["template_id", "effective_month"],
           "isUnique": true
         }
       },
@@ -511,12 +480,8 @@
           "name": "recurring_versions_template_id_recurring_templates_id_fk",
           "tableFrom": "recurring_versions",
           "tableTo": "recurring_templates",
-          "columnsFrom": [
-            "template_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["template_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -524,12 +489,8 @@
           "name": "recurring_versions_category_id_categories_id_fk",
           "tableFrom": "recurring_versions",
           "tableTo": "categories",
-          "columnsFrom": [
-            "category_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["category_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -659,26 +620,18 @@
       "indexes": {
         "salary_per_month": {
           "name": "salary_per_month",
-          "columns": [
-            "month"
-          ],
+          "columns": ["month"],
           "isUnique": true,
           "where": "\"transactions\".\"type\" = 'income' AND \"transactions\".\"income_kind\" = 'salary'"
         },
         "recurring_per_month": {
           "name": "recurring_per_month",
-          "columns": [
-            "recurring_template_id",
-            "month"
-          ],
+          "columns": ["recurring_template_id", "month"],
           "isUnique": true
         },
         "transaction_month_category": {
           "name": "transaction_month_category",
-          "columns": [
-            "month",
-            "category_id"
-          ],
+          "columns": ["month", "category_id"],
           "isUnique": false
         }
       },
@@ -687,12 +640,8 @@
           "name": "transactions_category_id_categories_id_fk",
           "tableFrom": "transactions",
           "tableTo": "categories",
-          "columnsFrom": [
-            "category_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["category_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -700,12 +649,8 @@
           "name": "transactions_month_months_month_fk",
           "tableFrom": "transactions",
           "tableTo": "months",
-          "columnsFrom": [
-            "month"
-          ],
-          "columnsTo": [
-            "month"
-          ],
+          "columnsFrom": ["month"],
+          "columnsTo": ["month"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -713,12 +658,8 @@
           "name": "transactions_recurring_template_id_recurring_templates_id_fk",
           "tableFrom": "transactions",
           "tableTo": "recurring_templates",
-          "columnsFrom": [
-            "recurring_template_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["recurring_template_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }

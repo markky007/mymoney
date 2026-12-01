@@ -6,15 +6,15 @@
 
 ## Tokens
 
-| บทบาท | ค่าที่ใช้ |
-| --- | --- |
+| บทบาท                            | ค่าที่ใช้                   |
+| -------------------------------- | --------------------------- |
 | canvas / surface / muted surface | #F6F8FB / #FFFFFF / #EEF2F7 |
-| text / muted text | #172B4D / #52627A |
-| border / control border | #D8E0EA / #7C8AA0 |
-| primary / hover / soft | #2458C6 / #1B45A0 / #EAF0FC |
-| positive / soft | #176349 / #EAF5EF |
-| warning / soft | #805200 / #FFF4D6 |
-| negative / soft | #B22D3C / #FBECEF |
+| text / muted text                | #172B4D / #52627A           |
+| border / control border          | #D8E0EA / #7C8AA0           |
+| primary / hover / soft           | #2458C6 / #1B45A0 / #EAF0FC |
+| positive / soft                  | #176349 / #EAF5EF           |
+| warning / soft                   | #805200 / #FFF4D6           |
+| negative / soft                  | #B22D3C / #FBECEF           |
 
 Noto Sans Thai variable font self-host ผ่าน next/font/local, weights 400–600 ที่ประกาศใช้; fallback Tahoma/system-ui/sans-serif. Font source จาก google/fonts พร้อม OFL ใน `src/app/fonts/`. Body 16px/1.6, labels 14px, secondary 13px, headings 24/18/16px. Metric 32px desktop และ 28px ที่พื้นที่แคบ; tabular numerals, จำนวนเงินสองตำแหน่งสม่ำเสมอ ไม่มีการตัดยอดเป็น M หรือ ellipsis
 

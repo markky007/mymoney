@@ -52,19 +52,19 @@ Outer Worker guard ก่อน OpenNext image/assets routing; Next proxy คร
 
 ## Phase 1 endpoint mapping (implemented)
 
-| Endpoint | Method / payload |
-| --- | --- |
-| `/api/settings` | GET → defaultSalarySatang/currency/timezone; PUT `{defaultSalarySatang}` ในหน่วย integer satang, 0 ได้; ไม่รับการเปลี่ยน currency/timezone; DB ว่างอ่าน default=0 โดยไม่สร้าง setting |
-| `/api/categories` | GET รวม archived + referenced flag; POST `{name,kind}` ชื่อ trim 1–100 code points |
-| `/api/categories/:id` | PUT `{name,kind}`; PATCH `{action:"archive"}`; DELETE `{}` เฉพาะไม่มี budget/transaction/template reference |
-| `/api/categories/reorder` | PUT `{ids:string[]}` ต้องเป็น permutation ของทุกหมวด; persisted replay อ่าน receipt ก่อนตรวจ collection ปัจจุบัน |
-| `/api/months/:month/prepare` | POST `{}` → `{month,initialized:true}`; marker/salary/budgets atomic ไม่มี recurring ใน Phase 1 |
-| `/api/months/:month` | GET → Summary ใน domain/models.ts; read อย่างเดียว ไม่ prepare |
-| `/api/months/:month/budgets` | PUT `{rows:[{categoryId,amountSatang}]}`; เขียนแถวที่ส่งพร้อมกันใน batch ไม่ลบแถวที่ไม่ได้ส่ง; ไม่รับหมวดซ้ำ; archived รับเฉพาะ budget ที่มีอยู่เดิม |
-| `/api/months/:month/salary` | PUT `{amountSatang}`; แก้ salary เดิมของเดือนที่ initialized, 0 ได้ |
-| `/api/transactions` | GET `month,type?,kind?,categoryId?`; POST TransactionInput ที่ไม่ใช่ salary; server lookup category kind |
-| `/api/transactions/:id` | PUT TransactionInput ที่ไม่ใช่ salary; DELETE `{}`; คืน month/previousMonth สำหรับ create/update |
-| `/api/setup` | GET → `{available}` (ยังไม่มีเดือน); POST `{month,defaultSalarySatang,categories:[{name,kind}]}` → `{month}`; setup ทั้งชุด atomic และ replay ได้ |
+| Endpoint                     | Method / payload                                                                                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/settings`              | GET → defaultSalarySatang/currency/timezone; PUT `{defaultSalarySatang}` ในหน่วย integer satang, 0 ได้; ไม่รับการเปลี่ยน currency/timezone; DB ว่างอ่าน default=0 โดยไม่สร้าง setting |
+| `/api/categories`            | GET รวม archived + referenced flag; POST `{name,kind}` ชื่อ trim 1–100 code points                                                                                                    |
+| `/api/categories/:id`        | PUT `{name,kind}`; PATCH `{action:"archive"}`; DELETE `{}` เฉพาะไม่มี budget/transaction/template reference                                                                           |
+| `/api/categories/reorder`    | PUT `{ids:string[]}` ต้องเป็น permutation ของทุกหมวด; persisted replay อ่าน receipt ก่อนตรวจ collection ปัจจุบัน                                                                      |
+| `/api/months/:month/prepare` | POST `{}` → `{month,initialized:true}`; marker/salary/budgets atomic ไม่มี recurring ใน Phase 1                                                                                       |
+| `/api/months/:month`         | GET → Summary ใน domain/models.ts; read อย่างเดียว ไม่ prepare                                                                                                                        |
+| `/api/months/:month/budgets` | PUT `{rows:[{categoryId,amountSatang}]}`; เขียนแถวที่ส่งพร้อมกันใน batch ไม่ลบแถวที่ไม่ได้ส่ง; ไม่รับหมวดซ้ำ; archived รับเฉพาะ budget ที่มีอยู่เดิม                                  |
+| `/api/months/:month/salary`  | PUT `{amountSatang}`; แก้ salary เดิมของเดือนที่ initialized, 0 ได้                                                                                                                   |
+| `/api/transactions`          | GET `month,type?,kind?,categoryId?`; POST TransactionInput ที่ไม่ใช่ salary; server lookup category kind                                                                              |
+| `/api/transactions/:id`      | PUT TransactionInput ที่ไม่ใช่ salary; DELETE `{}`; คืน month/previousMonth สำหรับ create/update                                                                                      |
+| `/api/setup`                 | GET → `{available}` (ยังไม่มีเดือน); POST `{month,defaultSalarySatang,categories:[{name,kind}]}` → `{month}`; setup ทั้งชุด atomic และ replay ได้                                     |
 
 ทุก mutation ใช้ Access + Origin/JSON + Idempotency-Key ตาม contract ข้างต้น รวม DELETE ที่ส่ง `{}`. Scope operation รวม resource ID; create ID derive จาก key ที่ validate แล้วจึง replay response ได้โดยไม่ต้องสร้าง ID ใหม่. Caller ถือ key ต่อ intent; success แล้ว refetch, error/timeout ใช้ key เดิมกับ payload เดิม
 
@@ -74,15 +74,15 @@ Cross-month entry: UI ยืนยันก่อน แล้ว POST prepare �
 
 ทุก Route ผ่าน Access; writes ใช้ same-origin JSON + Idempotency-Key เช่นเดิม
 
-| Method / path | Request / result |
-| --- | --- |
-| GET `/api/export?format=json` | attachment JSON: schema_version=1, exported_at, timezone, money_unit, tables ครบ 10 ตาราง |
-| GET `/api/export?format=transactions|budgets|portfolio_snapshots|categories` | attachment CSV ทีละตาราง, UTF-8 BOM, CRLF, quoted cells, formula-neutralized text |
-| GET `/api/recurring` | template ล่าสุดและ effective_month; snake_case ตรง schema |
-| POST `/api/recurring` | categoryId, amountSatang (>0), dayOfMonth (1–31), note, active → id/effectiveMonth |
-| PUT `/api/recurring/:id` | fields เหมือน POST; upsert version มีผลเดือนถัดไป Bangkok |
-| GET `/api/months/:month/snapshot` | `{month,valueSatang,note}` หรือ null เมื่อไม่มี |
-| PUT `/api/months/:month/snapshot` | valueSatang (0 ได้), note → saved value; ไม่ initialize งบหรือ salary |
+| Method / path                        | Request / result                                                                          |
+| ------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------- | ----------- | --------------------------------------------------------------------------------- |
+| GET `/api/export?format=json`        | attachment JSON: schema_version=1, exported_at, timezone, money_unit, tables ครบ 10 ตาราง |
+| GET `/api/export?format=transactions | budgets                                                                                   | portfolio_snapshots | categories` | attachment CSV ทีละตาราง, UTF-8 BOM, CRLF, quoted cells, formula-neutralized text |
+| GET `/api/recurring`                 | template ล่าสุดและ effective_month; snake_case ตรง schema                                 |
+| POST `/api/recurring`                | categoryId, amountSatang (>0), dayOfMonth (1–31), note, active → id/effectiveMonth        |
+| PUT `/api/recurring/:id`             | fields เหมือน POST; upsert version มีผลเดือนถัดไป Bangkok                                 |
+| GET `/api/months/:month/snapshot`    | `{month,valueSatang,note}` หรือ null เมื่อไม่มี                                           |
+| PUT `/api/months/:month/snapshot`    | valueSatang (0 ได้), note → saved value; ไม่ initialize งบหรือ salary                     |
 
 Export เป็น raw download (ไม่ห่อ ApiResult); error เป็น JSON พร้อม HTTP status; private,no-store และ nosniff. ชื่อ `mymoney-backup-YYYY-MM-DD.json` / `mymoney-TABLE-YYYY-MM-DD.csv` วันที่ Bangkok; settings และ recurring รวมใน JSON เท่านั้น ไม่มี automatic backup/import/restore
 

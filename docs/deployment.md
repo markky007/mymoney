@@ -15,7 +15,6 @@
 - Anonymous `/api/trends?month=2026-12` และ `/api/health` คืน 302 ผ่าน Cloudflare Access. ไม่เปลี่ยน authentication เพื่อให้ smoke ผ่าน.
 - Gates: typecheck/lint/build PASS, 42 tests, 33 D1 checks, 215 compiled Worker checks และ 5 browser tests ผ่าน. ไม่มี pending migration. T34 full release acceptance ส่วนที่เหลือและการทดสอบ physical mobile/assistive technology ยังต้องแยกตรวจ; ไม่รวม R2/T35.
 
-
 ## Phase 2 production release — สำเร็จ
 
 ผู้ใช้สั่ง “migration และ deploy” หลัง Phase 2 verification ผ่านครบ. วันที่ 1 ธันวาคม 2026 deploy ผ่าน OpenNext ไป Worker `mymoney` และ D1 เดิมโดยคง Access/secrets เดิม

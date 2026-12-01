@@ -10,18 +10,27 @@ export const dynamic = "force-dynamic";
 const noStore = { "Cache-Control": "private, no-store" };
 
 function failure(code: ApiErrorCode, message: string, status: number) {
-  return Response.json({ ok: false, error: { code, message } }, { status, headers: noStore });
+  return Response.json(
+    { ok: false, error: { code, message } },
+    { status, headers: noStore },
+  );
 }
 
 export async function GET(request: Request) {
   const { env } = getCloudflareContext();
   try {
-    await verifyAccess(request.headers.get("Cf-Access-Jwt-Assertion"), accessConfig(env));
+    await verifyAccess(
+      request.headers.get("Cf-Access-Jwt-Assertion"),
+      accessConfig(env),
+    );
   } catch {
     return failure("UNAUTHORIZED", "กรุณาเข้าสู่ระบบ", 401);
   }
   try {
-    return Response.json({ ok: true, data: await readSettings(env.DB) }, { headers: noStore });
+    return Response.json(
+      { ok: true, data: await readSettings(env.DB) },
+      { headers: noStore },
+    );
   } catch {
     return failure("INTERNAL", "โหลดการตั้งค่าไม่สำเร็จ", 500);
   }
@@ -30,7 +39,10 @@ export async function GET(request: Request) {
 export async function PUT(request: Request) {
   const { env } = getCloudflareContext();
   try {
-    await verifyAccess(request.headers.get("Cf-Access-Jwt-Assertion"), accessConfig(env));
+    await verifyAccess(
+      request.headers.get("Cf-Access-Jwt-Assertion"),
+      accessConfig(env),
+    );
   } catch {
     return failure("UNAUTHORIZED", "กรุณาเข้าสู่ระบบ", 401);
   }
@@ -42,22 +54,42 @@ export async function PUT(request: Request) {
   let defaultSalarySatang: number;
   const key = request.headers.get("Idempotency-Key") ?? "";
   try {
-    if (!/^[A-Za-z0-9_-]{16,128}$/.test(key)) throw new TypeError("กรุณาระบุ mutation key ที่ถูกต้อง");
+    if (!/^[A-Za-z0-9_-]{16,128}$/.test(key))
+      throw new TypeError("กรุณาระบุ mutation key ที่ถูกต้อง");
     const input: unknown = await request.json();
-    if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("ข้อมูลการตั้งค่าไม่ถูกต้อง");
+    if (!input || typeof input !== "object" || Array.isArray(input))
+      throw new TypeError("ข้อมูลการตั้งค่าไม่ถูกต้อง");
     const fields = input as Record<string, unknown>;
-    if (Object.keys(fields).length !== 1 || typeof fields.defaultSalarySatang !== "number") {
+    if (
+      Object.keys(fields).length !== 1 ||
+      typeof fields.defaultSalarySatang !== "number"
+    ) {
       throw new TypeError("แก้ไขได้เฉพาะ defaultSalarySatang ในหน่วยสตางค์");
     }
     defaultSalarySatang = assertSatang(fields.defaultSalarySatang);
   } catch (error) {
-    return failure("VALIDATION", error instanceof SyntaxError ? "JSON ไม่ถูกต้อง" : (error as Error).message, 400);
+    return failure(
+      "VALIDATION",
+      error instanceof SyntaxError
+        ? "JSON ไม่ถูกต้อง"
+        : (error as Error).message,
+      400,
+    );
   }
   try {
     const data = await updateDefaultSalary(env.DB, key, defaultSalarySatang);
     return Response.json({ ok: true, data }, { headers: noStore });
   } catch (error) {
-    if (error instanceof MutationConflict) return failure("CONFLICT", "คำขอนี้เคยใช้บันทึกข้อมูลอื่นแล้ว กรุณาใช้ key ใหม่", 409);
-    return failure("INTERNAL", "บันทึกการตั้งค่าไม่สำเร็จ กรุณาลองอีกครั้งด้วย key เดิม", 500);
+    if (error instanceof MutationConflict)
+      return failure(
+        "CONFLICT",
+        "คำขอนี้เคยใช้บันทึกข้อมูลอื่นแล้ว กรุณาใช้ key ใหม่",
+        409,
+      );
+    return failure(
+      "INTERNAL",
+      "บันทึกการตั้งค่าไม่สำเร็จ กรุณาลองอีกครั้งด้วย key เดิม",
+      500,
+    );
   }
 }

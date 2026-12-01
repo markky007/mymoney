@@ -9,11 +9,11 @@
 
 สำรวจไฟล์ทั้งหมดใน project ณ วันที่จัดทำ พบเอกสารต้นทาง 3 ไฟล์ ยังไม่มี source code, package manifest, database migration, test หรือ deployment configuration ดังนั้น path โค้ดในแผนนี้เป็น **ข้อเสนอสำหรับสร้างใหม่** ไม่ใช่ไฟล์ที่มีอยู่แล้ว
 
-| เอกสาร | ใช้เป็นฐาน | จุดอ้างอิงหลัก |
-| --- | --- | --- |
-| [Spec.md](Spec.md) | ความต้องการ ระบบข้อมูล สูตร และขอบเขต | FR-1–FR-10; ข้อ 3, 6–10 |
-| [PRODUCT.md](PRODUCT.md) | บริบทผู้ใช้ ข้อจำกัด และสถานะหลักฐาน | Users, Capabilities and Constraints, Open Decisions |
-| [UX-UI-DESIGN.md](UX-UI-DESIGN.md) | โครงหน้าจอ interaction tokens และเกณฑ์ UX | ข้อ 2–11 |
+| เอกสาร                             | ใช้เป็นฐาน                                | จุดอ้างอิงหลัก                                      |
+| ---------------------------------- | ----------------------------------------- | --------------------------------------------------- |
+| [Spec.md](Spec.md)                 | ความต้องการ ระบบข้อมูล สูตร และขอบเขต     | FR-1–FR-10; ข้อ 3, 6–10                             |
+| [PRODUCT.md](PRODUCT.md)           | บริบทผู้ใช้ ข้อจำกัด และสถานะหลักฐาน      | Users, Capabilities and Constraints, Open Decisions |
+| [UX-UI-DESIGN.md](UX-UI-DESIGN.md) | โครงหน้าจอ interaction tokens และเกณฑ์ UX | ข้อ 2–11                                            |
 
 ให้ Spec เป็นฐานพฤติกรรม; PRODUCT ให้บริบท; รายละเอียด UX ที่ระบุว่าเป็นข้อเสนอไม่ถือว่าได้รับอนุมัติแล้ว หากเอกสารกำกวมหรือขัดกัน ให้บันทึก decision ก่อน implement ส่วนที่ได้รับผลกระทบ ไม่ให้ agent ตัดสินเงียบ ๆ
 
@@ -35,12 +35,12 @@
 
 บทบาทเป็นข้อเสนอการแบ่งความรับผิดชอบ ไม่ใช่คำสั่งให้เริ่ม agents ตอนนี้:
 
-| บทบาท | พื้นที่รับผิดชอบ |
-| --- | --- |
-| Integrator | decisions, scaffold, shared contracts, migration integration และ release |
-| Domain/Data agent | schema, month initialization, CRUD, metrics, recurring และ export |
-| UI agent | tokens, components, pages และ responsive interactions |
-| Validation agent | ทดสอบกับ acceptance criteria, accessibility, runtime และรายงานหลักฐาน |
+| บทบาท             | พื้นที่รับผิดชอบ                                                         |
+| ----------------- | ------------------------------------------------------------------------ |
+| Integrator        | decisions, scaffold, shared contracts, migration integration และ release |
+| Domain/Data agent | schema, month initialization, CRUD, metrics, recurring และ export        |
+| UI agent          | tokens, components, pages และ responsive interactions                    |
+| Validation agent  | ทดสอบกับ acceptance criteria, accessibility, runtime และรายงานหลักฐาน    |
 
 รูปแบบ work packet เมื่อมอบหมาย:
 
@@ -59,18 +59,18 @@ Handoff: changed files, known limits, next tasks
 
 ตารางนี้เก็บประเด็นต้นทาง; สถานะล่าสุด: **D01–D05 ACCEPTED โดยผู้ใช้**, **D10 state ACCEPTED โดย Integrator**, D06–D07 ACCEPTED โดยผู้ใช้ใน Phase 2; D08 ACCEPTED โดยผู้ใช้ใน Phase 3, D10 charts ACCEPTED โดย Integrator; D09 ยัง OPEN ดูข้อสรุปและเจ้าของการตัดสินใจที่ [docs/decisions.md](docs/decisions.md)
 
-| ID | ประเด็นที่ต้องบันทึกข้อสรุป | ฐาน/ข้อเสนอปัจจุบัน | งานที่ต้องรอข้อสรุป |
-| --- | --- | --- | --- |
-| D01 | ทิศทางภาพ A/B/C, ภาษา UI และ tokens | UX แนะนำ A, ภาษาไทย, light theme; ยังเป็นข้อเสนอ | T11–T13, T15–T20 |
-| D02 | เปลี่ยนชนิดหมวดหลังมีประวัติได้หรือไม่ | UX เสนอล็อก expense/saving เมื่อมีรายการ | T08, T16 |
-| D03 | Archive: เพิ่มรายการย้อนหลัง/แก้หมวดเดิมได้แค่ไหน และจัดการ template ที่อ้างหมวดนั้นอย่างไร | เก็บข้อมูลเก่าและซ่อนหมวดจากเดือนใหม่แน่นอน; validation/template ยังต้องนิยาม | T08–T10, T16, T25–T27 |
-| D04 | เปลี่ยน default salary มีผลเมื่อไร; เดือนเว้นช่วงคัดลอกอย่างไร | UX เสนอ default มีผลเฉพาะเดือนยังไม่สร้าง และเดือนก่อนว่างเริ่มงบ 0; ไม่ข้ามไปเดือนล่าสุด | T07, T09, T15, T17 |
-| D05 | ขอบเขตจำนวนเงิน/โน้ต และ default date ของเดือนอื่น | งบ/เงินเดือน/snapshot 0 ได้; transaction > 0 และโน้ต 500 ตัวอักษรเป็นข้อเสนอ ต้องตกลงเพดาน/ค่าติดลบ/วันที่เริ่มต้นที่แน่นอน | T04–T10, T13, T19, T28 |
-| D06 | รายการประจำสร้างล่วงหน้าทั้งเดือนหรือถึงวันจริง | Spec FR-6 ใช้ต้นเดือน แต่ข้อ 9 ยังถามไว้; หากล่วงหน้าต้องรวมยอดและติดป้าย future actual | T25–T27, T31 |
-| D07 | การจำว่าเคยสร้าง/ลบ recurring และ template ที่เพิ่มกลางเดือนมีผลเมื่อไร | ต้องกันสร้างรายการที่ลบกลับมา; เสนอ generation ledger และนิยาม effective month | T25–T27 |
-| D08 | ฐาน savings rate | ใช้ C / (salary + extra) ตามสูตรปัจจุบัน; ไม่เพิ่มสวิตช์จนกว่าจะตกลง | T29–T32 ส่วน savings rate |
-| D09 | Backup อัตโนมัติ R2 | manual CSV/JSON อยู่ใน scope แน่นอน; R2/retention/Cron backup ยังไม่ยืนยัน | T35 เท่านั้น ไม่บล็อก T23–T24 |
-| D10 | ไลบรารีกราฟและ state management | ยังไม่เลือก; ใช้ state เท่าที่จำเป็น และพิสูจน์ charts บน runtime เป้าหมาย | T02 ส่วน state, T30 ส่วน charts |
+| ID  | ประเด็นที่ต้องบันทึกข้อสรุป                                                                 | ฐาน/ข้อเสนอปัจจุบัน                                                                                                         | งานที่ต้องรอข้อสรุป             |
+| --- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| D01 | ทิศทางภาพ A/B/C, ภาษา UI และ tokens                                                         | UX แนะนำ A, ภาษาไทย, light theme; ยังเป็นข้อเสนอ                                                                            | T11–T13, T15–T20                |
+| D02 | เปลี่ยนชนิดหมวดหลังมีประวัติได้หรือไม่                                                      | UX เสนอล็อก expense/saving เมื่อมีรายการ                                                                                    | T08, T16                        |
+| D03 | Archive: เพิ่มรายการย้อนหลัง/แก้หมวดเดิมได้แค่ไหน และจัดการ template ที่อ้างหมวดนั้นอย่างไร | เก็บข้อมูลเก่าและซ่อนหมวดจากเดือนใหม่แน่นอน; validation/template ยังต้องนิยาม                                               | T08–T10, T16, T25–T27           |
+| D04 | เปลี่ยน default salary มีผลเมื่อไร; เดือนเว้นช่วงคัดลอกอย่างไร                              | UX เสนอ default มีผลเฉพาะเดือนยังไม่สร้าง และเดือนก่อนว่างเริ่มงบ 0; ไม่ข้ามไปเดือนล่าสุด                                   | T07, T09, T15, T17              |
+| D05 | ขอบเขตจำนวนเงิน/โน้ต และ default date ของเดือนอื่น                                          | งบ/เงินเดือน/snapshot 0 ได้; transaction > 0 และโน้ต 500 ตัวอักษรเป็นข้อเสนอ ต้องตกลงเพดาน/ค่าติดลบ/วันที่เริ่มต้นที่แน่นอน | T04–T10, T13, T19, T28          |
+| D06 | รายการประจำสร้างล่วงหน้าทั้งเดือนหรือถึงวันจริง                                             | Spec FR-6 ใช้ต้นเดือน แต่ข้อ 9 ยังถามไว้; หากล่วงหน้าต้องรวมยอดและติดป้าย future actual                                     | T25–T27, T31                    |
+| D07 | การจำว่าเคยสร้าง/ลบ recurring และ template ที่เพิ่มกลางเดือนมีผลเมื่อไร                     | ต้องกันสร้างรายการที่ลบกลับมา; เสนอ generation ledger และนิยาม effective month                                              | T25–T27                         |
+| D08 | ฐาน savings rate                                                                            | ใช้ C / (salary + extra) ตามสูตรปัจจุบัน; ไม่เพิ่มสวิตช์จนกว่าจะตกลง                                                        | T29–T32 ส่วน savings rate       |
+| D09 | Backup อัตโนมัติ R2                                                                         | manual CSV/JSON อยู่ใน scope แน่นอน; R2/retention/Cron backup ยังไม่ยืนยัน                                                  | T35 เท่านั้น ไม่บล็อก T23–T24   |
+| D10 | ไลบรารีกราฟและ state management                                                             | ยังไม่เลือก; ใช้ state เท่าที่จำเป็น และพิสูจน์ charts บน runtime เป้าหมาย                                                  | T02 ส่วน state, T30 ส่วน charts |
 
 ไม่เพิ่ม requirement ว่าต้องใช้ dependency เวอร์ชันใดในเอกสารนี้ ให้ T02/T30 ตรวจ official documentation ปัจจุบันและ pin เวอร์ชันที่เข้ากัน ณ วันที่ implement
 
@@ -437,57 +437,57 @@ docs/                            # decisions, contracts, setup และ release
 
 นี่เป็นแนวทางจัด queue หลัง dependencies พร้อม ไม่ใช่ให้เริ่มทุก task พร้อมกัน
 
-| ช่วง | สาย Integrator/Domain | สาย UI | งานตรวจ/จุดรวม |
-| --- | --- | --- | --- |
-| เริ่ม | T01 และ T02 ทำแยกไฟล์ได้ → T03 | อ่าน UX และเตรียมรายการ states | ยืนยัน contracts/path ownership |
-| Foundation | T04 → T05; T06 ทำขนาน T04–T05 | T11 → T12 → T13 หลัง gates ที่เกี่ยวข้อง | build/preview และ auth proof |
-| MVP services | T07/T08 → T09 → T10 → T14 | T15 หลัง T09; T16 → T17 | T21 หลัง services พร้อม |
-| MVP pages | แก้เฉพาะ integration issues | T18 → T19 → T20 | T22 เป็น MVP gate |
-| Phase 2 | T23; T25 → T26; T28 ตามไฟล์ที่แยกได้ | T24 หลัง T23; T27 หลัง T26; UI ส่วน T28 | T29 รวมทุก feature |
-| Phase 3 | T31 หลังข้อมูล Phase 2 พร้อม | T30 ทำระหว่าง Phase 2 ได้หลัง T22 → T32 | T33 |
-| Release | T34 | แก้เฉพาะข้อพบจาก gate | T35 เฉพาะเลือกทำ |
+| ช่วง         | สาย Integrator/Domain                | สาย UI                                   | งานตรวจ/จุดรวม                  |
+| ------------ | ------------------------------------ | ---------------------------------------- | ------------------------------- |
+| เริ่ม        | T01 และ T02 ทำแยกไฟล์ได้ → T03       | อ่าน UX และเตรียมรายการ states           | ยืนยัน contracts/path ownership |
+| Foundation   | T04 → T05; T06 ทำขนาน T04–T05        | T11 → T12 → T13 หลัง gates ที่เกี่ยวข้อง | build/preview และ auth proof    |
+| MVP services | T07/T08 → T09 → T10 → T14            | T15 หลัง T09; T16 → T17                  | T21 หลัง services พร้อม         |
+| MVP pages    | แก้เฉพาะ integration issues          | T18 → T19 → T20                          | T22 เป็น MVP gate               |
+| Phase 2      | T23; T25 → T26; T28 ตามไฟล์ที่แยกได้ | T24 หลัง T23; T27 หลัง T26; UI ส่วน T28  | T29 รวมทุก feature              |
+| Phase 3      | T31 หลังข้อมูล Phase 2 พร้อม         | T30 ทำระหว่าง Phase 2 ได้หลัง T22 → T32  | T33                             |
+| Release      | T34                                  | แก้เฉพาะข้อพบจาก gate                    | T35 เฉพาะเลือกทำ                |
 
 ไฟล์ที่ห้าม agents แก้พร้อมกันโดยไม่มี owner: `package.json`, lockfile, Wrangler/OpenNext config, schema และ migrations, shared contracts, global styles, `task.md` และ decision log ให้ integrator รวมการเปลี่ยนแปลงเหล่านี้
 
 ## 11. Requirement coverage
 
-| ความต้องการ | Tasks หลัก | หลักฐานตรวจรับ |
-| --- | --- | --- |
-| FR-1 หมวด | T05, T08, T16 | T21–T22; T29 สำหรับ recurring/archive |
-| FR-2 เดือน/คัดลอก | T04, T09, T15, T18 | T21–T22 |
-| FR-3 รายได้ | T07, T09–T10, T16–T19 | T21–T22 |
-| FR-4 งบ | T10, T14, T18 | T21–T22 |
-| FR-5 รายการ | T10, T13, T19–T20 | T21–T22 |
-| FR-6 รายการประจำ | T25–T27 | T29, T33–T34 |
-| FR-7 Snapshot | T28 | T29, T31, T33 |
-| FR-8(1) แนวโน้มรายจ่าย/MoM | T30–T32 | T31 formula tests, T33 |
-| FR-8(2) แนวโน้มรายหมวด | T30–T32 | T33 |
-| FR-8(3) จริงเทียบงบ บาท/% รายหมวดและรวม | T14, T18, T31–T32 | T21–T22, T33 |
-| FR-8(4) Portfolio growth | T28, T31–T32 | T31 formula tests, T33 |
-| FR-8(5) Savings rate | T31–T32 | D08, T33 |
-| FR-8(6) 12 เดือน/รายปี | T31–T32 | T33 |
-| FR-9 Export/backup ด้วยมือ | T23–T24 | T29, T33 |
-| FR-10 Settings | T07–T08, T16, T25, T27 | T22, T29, T33 |
-| Access JWT/Workers/D1 | T02, T05–T06, T26, T34 | runtime/auth/migration evidence |
-| Responsive/accessibility | T11–T13, T15–T20, T24, T27–T28, T30, T32 | T22, T33 |
-| Automatic R2 backup (optional) | T35 | D09 และ backup evidence ถ้าเลือกทำ |
+| ความต้องการ                             | Tasks หลัก                               | หลักฐานตรวจรับ                        |
+| --------------------------------------- | ---------------------------------------- | ------------------------------------- |
+| FR-1 หมวด                               | T05, T08, T16                            | T21–T22; T29 สำหรับ recurring/archive |
+| FR-2 เดือน/คัดลอก                       | T04, T09, T15, T18                       | T21–T22                               |
+| FR-3 รายได้                             | T07, T09–T10, T16–T19                    | T21–T22                               |
+| FR-4 งบ                                 | T10, T14, T18                            | T21–T22                               |
+| FR-5 รายการ                             | T10, T13, T19–T20                        | T21–T22                               |
+| FR-6 รายการประจำ                        | T25–T27                                  | T29, T33–T34                          |
+| FR-7 Snapshot                           | T28                                      | T29, T31, T33                         |
+| FR-8(1) แนวโน้มรายจ่าย/MoM              | T30–T32                                  | T31 formula tests, T33                |
+| FR-8(2) แนวโน้มรายหมวด                  | T30–T32                                  | T33                                   |
+| FR-8(3) จริงเทียบงบ บาท/% รายหมวดและรวม | T14, T18, T31–T32                        | T21–T22, T33                          |
+| FR-8(4) Portfolio growth                | T28, T31–T32                             | T31 formula tests, T33                |
+| FR-8(5) Savings rate                    | T31–T32                                  | D08, T33                              |
+| FR-8(6) 12 เดือน/รายปี                  | T31–T32                                  | T33                                   |
+| FR-9 Export/backup ด้วยมือ              | T23–T24                                  | T29, T33                              |
+| FR-10 Settings                          | T07–T08, T16, T25, T27                   | T22, T29, T33                         |
+| Access JWT/Workers/D1                   | T02, T05–T06, T26, T34                   | runtime/auth/migration evidence       |
+| Responsive/accessibility                | T11–T13, T15–T20, T24, T27–T28, T30, T32 | T22, T33                              |
+| Automatic R2 backup (optional)          | T35                                      | D09 และ backup evidence ถ้าเลือกทำ    |
 
 ## 12. Fixture กลางสำหรับตรวจยอด
 
 ใช้ข้อมูลสมมติจาก UX ข้อ 4 ใน tests เท่านั้น ไม่ seed ลง production โดยอัตโนมัติ:
 
-| ค่า | ผลที่ต้องได้ |
-| --- | ---: |
-| Salary / extra / I | 50,000 / 5,000 / 55,000 บาท |
-| Expense budget / saving budget / total budget | 33,000 / 15,000 / 48,000 บาท |
-| S / C / recorded total | 27,500 / 15,000 / 42,500 บาท |
-| Expense remaining / total budget remaining | 5,500 / 5,500 บาท |
-| Unallocated เทียบ salary | 2,000 บาท |
-| Savings rate | 27.2727…% → 27.3% ที่ UI |
-| Sprev=30,000 → S=27,500 | MoM −8.3333…% → −8.3% |
-| Vprev=300,000 → V=318,000 | Growth 6.0% |
-| Vprev=300,000, V=318,000, C=15,000 | Adjusted growth ≈1.0% |
-| อาหาร budget=8,000, actual=8,450 | เกิน 450 บาท หรือ 5.625% → 5.6% |
+| ค่า                                           |                    ผลที่ต้องได้ |
+| --------------------------------------------- | ------------------------------: |
+| Salary / extra / I                            |     50,000 / 5,000 / 55,000 บาท |
+| Expense budget / saving budget / total budget |    33,000 / 15,000 / 48,000 บาท |
+| S / C / recorded total                        |    27,500 / 15,000 / 42,500 บาท |
+| Expense remaining / total budget remaining    |               5,500 / 5,500 บาท |
+| Unallocated เทียบ salary                      |                       2,000 บาท |
+| Savings rate                                  |        27.2727…% → 27.3% ที่ UI |
+| Sprev=30,000 → S=27,500                       |           MoM −8.3333…% → −8.3% |
+| Vprev=300,000 → V=318,000                     |                     Growth 6.0% |
+| Vprev=300,000, V=318,000, C=15,000            |           Adjusted growth ≈1.0% |
+| อาหาร budget=8,000, actual=8,450              | เกิน 450 บาท หรือ 5.625% → 5.6% |
 
 เพิ่ม fixture ที่ saving actual ต่างจาก budget เพื่อพิสูจน์ว่า expense remaining กับ total remaining ไม่ถูกใช้สลับกัน รวมถึง zero denominators, missing prior month/snapshot, วันที่ข้ามปี/ก.พ., archived categories, month gaps และ deleted recurring records
 
@@ -502,7 +502,6 @@ Task เป็น DONE เมื่อ deliverable เชื่อมกับ�
 - หยุดเมื่อครบ phase ที่มอบหมาย ไม่เพิ่ม feature นอก scope หรือสร้าง abstraction/dependency ที่ไม่มี task รองรับ
 
 สถานะ ณ การจัดทำแผน: สร้างเฉพาะ `task.md`; ยังไม่มี implementation, dependency installation, database, deployment หรือผลทดสอบแอป
-
 
 ## 14. Implementation update — 1 ธันวาคม 2026
 

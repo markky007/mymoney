@@ -20,16 +20,16 @@ Fixture หลัก Worker: Sprev=2000, S=3000 → MoM 50%; salary=10000, extra
 
 ## T33 — Regression และ UX/accessibility
 
-| คำสั่ง | ผลจริง |
-| --- | --- |
-| npm run typecheck | PASS (และ TypeScript ใน final build ผ่าน) |
-| npm run lint | PASS |
-| npm test | PASS 42 tests / 7 files |
-| npm run test:integration | PASS 33 D1 checks |
-| npm run build:worker | PASS Next 16.4.6 + OpenNext 1.20.19 |
-| npm run test:worker | PASS 215 checks = foundation 51 + Phase 1 91 + Phase 2 53 + Phase 3 20 |
-| npm run test:browser | PASS 5 tests ทั้งแอปบน final deploy build |
-| git diff --check | PASS |
+| คำสั่ง                   | ผลจริง                                                                 |
+| ------------------------ | ---------------------------------------------------------------------- |
+| npm run typecheck        | PASS (และ TypeScript ใน final build ผ่าน)                              |
+| npm run lint             | PASS                                                                   |
+| npm test                 | PASS 42 tests / 7 files                                                |
+| npm run test:integration | PASS 33 D1 checks                                                      |
+| npm run build:worker     | PASS Next 16.4.6 + OpenNext 1.20.19                                    |
+| npm run test:worker      | PASS 215 checks = foundation 51 + Phase 1 91 + Phase 2 53 + Phase 3 20 |
+| npm run test:browser     | PASS 5 tests ทั้งแอปบน final deploy build                              |
+| git diff --check         | PASS                                                                   |
 
 Browser regression ครอบ month/transactions/settings/trends, setup, budget, create/edit/delete/replay, recurring, export, snapshots, zero salary, Thai long labels/notes, IME composition events, จำนวนเงินเพดาน/สตางค์, 27+ categories, keyboard dialog/focus, 200% CSS zoom, short viewport, failure/session guard. Trends เพิ่ม empty year/no initialization, snapshot refresh, focus/click status, network error hides tables/retry และ 390/1440px ไม่มี page overflow. ตารางทุกกราฟและ reduced motion ใช้ semantics/CSS เดิม. Tokens/contrast ไม่เปลี่ยน ดู DESIGN.md และ Phase 1 verification.
 

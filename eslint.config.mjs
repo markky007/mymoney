@@ -3,6 +3,16 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
 export default defineConfig([
-  ...nextVitals, ...nextTs,
-  globalIgnores([".next/**", ".open-next/**", ".wrangler/**", "cloudflare-env.d.ts", "next-env.d.ts", "drizzle/meta/**", "test-results/**", "playwright-report/**"]),
+  ...nextVitals,
+  ...nextTs,
+  globalIgnores([
+    ".next/**",
+    ".open-next/**",
+    ".wrangler/**",
+    "cloudflare-env.d.ts",
+    "next-env.d.ts",
+    "drizzle/meta/**",
+    "test-results/**",
+    "playwright-report/**",
+  ]),
 ]);

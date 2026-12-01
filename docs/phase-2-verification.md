@@ -4,15 +4,15 @@
 
 ## งานที่ส่งมอบ
 
-| Task | ผล / ไฟล์หลัก |
-| --- | --- |
-| T23 | `src/lib/server/exports.ts`, `/api/export`: JSON 10 ตารางทุกเดือน และ CSV transactions/budgets/portfolio_snapshots/categories แยกไฟล์; consistent read ด้วย D1 batch; UTF-8 BOM/CRLF/quote และป้องกันสูตรข้อความ; no-store/Access |
-| T24 | `src/components/export-panel.tsx`: Settings ดาวน์โหลดไฟล์จริง, pending guard กันกดซ้ำ, error/retry และวันที่ชื่อไฟล์ Bangkok; ระบุไม่มี automatic backup |
-| T25 | `0003_recurring-history.sql`, Drizzle schema/meta, `recurring.ts`, `/api/recurring`: versions มีผลเดือนถัดไป, validation/receipts และ ledger tombstones; D06/D07 ยืนยันโดยผู้ใช้ในแชต |
-| T26 | `generateRecurring`, prepare route และ `workers/index.ts`: shared Cron/lazy, atomic ledger+actual, วัน 31 clamp, Cron 00:00 Bangkok ใช้ scheduledTime |
-| T27 | `recurring-panel.tsx`, entry list/panel, month summary: template form/active checkbox/date preview, badge/instance notice และยอดอนาคตที่รวมใน actual |
-| T28 | `snapshots.ts`, snapshot route, `snapshot-form.tsx`: GET null/zero ชัดเจน, concurrent upsert ต่อเดือน, shortcut จาก month ไป trends; ไม่ initialize เดือนและไม่เปลี่ยน C |
-| T29 | domain/D1/compiled Worker/browser gates, fixture export และภาพมือถือ/เดสก์ท็อป |
+| Task | ผล / ไฟล์หลัก                                                                                                                                                                                                                     |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T23  | `src/lib/server/exports.ts`, `/api/export`: JSON 10 ตารางทุกเดือน และ CSV transactions/budgets/portfolio_snapshots/categories แยกไฟล์; consistent read ด้วย D1 batch; UTF-8 BOM/CRLF/quote และป้องกันสูตรข้อความ; no-store/Access |
+| T24  | `src/components/export-panel.tsx`: Settings ดาวน์โหลดไฟล์จริง, pending guard กันกดซ้ำ, error/retry และวันที่ชื่อไฟล์ Bangkok; ระบุไม่มี automatic backup                                                                          |
+| T25  | `0003_recurring-history.sql`, Drizzle schema/meta, `recurring.ts`, `/api/recurring`: versions มีผลเดือนถัดไป, validation/receipts และ ledger tombstones; D06/D07 ยืนยันโดยผู้ใช้ในแชต                                             |
+| T26  | `generateRecurring`, prepare route และ `workers/index.ts`: shared Cron/lazy, atomic ledger+actual, วัน 31 clamp, Cron 00:00 Bangkok ใช้ scheduledTime                                                                             |
+| T27  | `recurring-panel.tsx`, entry list/panel, month summary: template form/active checkbox/date preview, badge/instance notice และยอดอนาคตที่รวมใน actual                                                                              |
+| T28  | `snapshots.ts`, snapshot route, `snapshot-form.tsx`: GET null/zero ชัดเจน, concurrent upsert ต่อเดือน, shortcut จาก month ไป trends; ไม่ initialize เดือนและไม่เปลี่ยน C                                                          |
+| T29  | domain/D1/compiled Worker/browser gates, fixture export และภาพมือถือ/เดสก์ท็อป                                                                                                                                                    |
 
 ## คำสั่งและผลจริง
 
