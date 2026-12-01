@@ -16,7 +16,16 @@
   --negative: #b22d3c;
   --negative-soft: #fbecef;
   --space-section: var(--space-6);
-  --shadow-overlay: 0 16px 64px #172b4d30;
+  --on-primary: #fff;
+  --on-primary-muted: #edf2ff;
+  --danger-fill: #b22d3c;
+  --danger-hover: #982333;
+  --on-danger: #fff;
+  --selection: #c8d9fc;
+  --backdrop: #172b4d66;
+  --shadow-color: #172b4d30;
+  --chart-remaining: #a6b7cf;
+  --shadow-overlay: 0 16px 64px var(--shadow-color);
   --space-half: 2px;
   --space-1: 4px;
   --space-1-5: 6px;
@@ -70,7 +79,34 @@
   --motion-standard: 180ms;
   --ease-out: ease-out;
   --bottom-nav-height: 64px;
-  color-scheme: light;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0e1726;
+    --surface: #152238;
+    --surface-muted: #203149;
+    --text: #edf2fa;
+    --muted: #b0bfd3;
+    --border: #34465f;
+    --control: #8193ad;
+    --primary: #91b5ff;
+    --primary-hover: #b2caff;
+    --primary-soft: #203658;
+    --positive: #77d6ad;
+    --positive-soft: #183b32;
+    --warning: #f3ca78;
+    --warning-soft: #41331b;
+    --negative: #ff9ca7;
+    --negative-soft: #432532;
+    --on-primary: #102449;
+    --on-primary-muted: #102449;
+    --selection: #304f7b;
+    --backdrop: #060b14b3;
+    --shadow-color: #00000066;
+    --chart-remaining: #8193ad;
+    color-scheme: dark;
+  }
 }
 * { box-sizing: border-box; }
 html {
@@ -83,7 +119,7 @@ html {
 }
 body { margin: 0; font-size: 1rem; line-height: var(--leading-body); }
 body, input, select, textarea, button { font-family: inherit; }
-::selection { color: var(--text); background: #c8d9fc; }
+::selection { color: var(--text); background: var(--selection); }
 input, textarea { caret-color: var(--primary); }
 button, input, select, textarea { font-size: 1rem; line-height: var(--leading-label); }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
@@ -105,9 +141,9 @@ button {
 button:hover { background: var(--surface-muted); border-color: var(--control); }
 button:active { background: var(--primary-soft); }
 button:disabled { cursor: wait; opacity: 0.6; }
-button.primary { color: white; background: var(--primary); border-color: var(--primary); }
+button.primary { color: var(--on-primary); background: var(--primary); border-color: var(--primary); }
 button.primary:hover { background: var(--primary-hover); }
-button.danger { color: white; background: var(--negative); border-color: var(--negative); }
+button.danger { color: var(--on-danger); background: var(--danger-fill); border-color: var(--danger-fill); }
 button.text-danger { color: var(--negative); }
 a { color: var(--primary); text-underline-offset: 4px; }
 :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -204,8 +240,8 @@ strong, .amount { overflow-wrap: anywhere; }
 .metric-card > span { color: var(--muted); font-size: var(--text-sm); }
 .metric-card > strong { font-size: var(--text-metric); line-height: var(--leading-metric); letter-spacing: var(--tracking-metric); }
 .metric-card small { font-size: var(--text-sm); margin-top: auto; }
-.metric-featured { background: var(--primary); border-color: var(--primary); color: white; }
-.metric-featured > span, .metric-featured small { color: #edf2ff; }
+.metric-featured { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.metric-featured > span, .metric-featured small { color: var(--on-primary-muted); }
 .metric-positive > strong { color: var(--positive); }
 .metric-over { background: var(--negative-soft); border-color: var(--negative); color: var(--negative); }
 .metric-over > span, .metric-over small { color: var(--negative); }
@@ -298,7 +334,7 @@ strong, .amount { overflow-wrap: anywhere; }
 .segmented button { flex: 1; padding: 9px var(--space-3); font-size: var(--text-sm); border-color: transparent; background: transparent; }
 .segmented .selected { color: var(--primary); background: var(--surface); border-color: var(--border); }
 dialog { border: 0; border-radius: var(--radius-surface); background: var(--surface); color: var(--text); padding: var(--space-6); width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; box-shadow: var(--shadow-overlay); }
-dialog::backdrop { background: #172b4d66; }
+dialog::backdrop { background: var(--backdrop); }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border); }
 .dialog-head h2 { min-width: 0; }
 .dialog-head button { flex-shrink: 0; font-size: var(--text-sm); }
@@ -372,13 +408,8 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
   .month-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   button { -webkit-appearance: none; appearance: none; }
   select {
-    -webkit-appearance: none;
-    appearance: none;
-    min-height: 48px;
-    padding-right: var(--space-9);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2352627a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
+    min-height: var(--control-height-mobile);
+    padding-right: var(--space-3);
   }
   .month-bar input { min-height: 46px; }
   .month-bar > button { min-height: 46px; }
@@ -502,7 +533,7 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
 .hero-flow > span { min-width: 0; }
 .hero-fill-expense { background: var(--primary); }
 .hero-fill-saving { background: var(--positive); }
-.hero-fill-remaining { background: #a6b7cf; }
+.hero-fill-remaining { background: var(--chart-remaining); }
 .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-5) 0; }
 .hero-stats dt { font-size: var(--text-nav); color: var(--muted); }
 .hero-stats dt i { display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-dot); margin-right: var(--space-1-5); }

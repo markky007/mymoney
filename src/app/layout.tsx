@@ -18,7 +18,6 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f6f8fb",
 };
 export const dynamic = "force-dynamic";
 export default async function RootLayout({

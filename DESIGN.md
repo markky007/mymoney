@@ -237,7 +237,7 @@ Scope: existing React shared components and global CSS only. No page markup, fin
 
 ### Semantic colors (CSS variables)
 
-Dark mode follows `prefers-color-scheme` only. Declare `color-scheme: light dark`, then `dark` in the dark media query; no manual toggle or persisted preference. Canvas, surface, and muted surface form the depth hierarchy. All authored CSS colors reference variables, including selection, overlay, inverse text and mobile select chevrons.
+Dark mode follows `prefers-color-scheme` only. Declare `color-scheme: light dark`, then `dark` in the dark media query; no manual toggle or persisted preference. Canvas, surface, and muted surface form the depth hierarchy. All authored CSS colors reference variables, including selection, overlay and inverse text. Mobile selects use the native theme-aware chevron.
 
 | Variable | Light | Dark |
 |---|---|---|
