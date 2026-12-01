@@ -73,10 +73,10 @@ export function EmptyState({
     </div>
   );
 }
-export function Loading({ layout = "summary" }: { layout?: "summary" | "month" | "transactions" | "shell" | "form" }) {
+export function Loading({ layout = "summary", label = "กำลังโหลดข้อมูล" }: { layout?: "summary" | "month" | "transactions" | "shell" | "form"; label?: string }) {
   if (layout === "month") return (
-    <div className="loading month-loading month-overview" data-layout="month" role="status" aria-label="กำลังโหลดข้อมูล">
-      <span className="sr-only">กำลังโหลดข้อมูล…</span>
+    <div className="loading month-loading month-overview" data-layout="month" role="status" aria-label={label}>
+      <span className="sr-only">{label}</span>
       <div className="metrics" aria-hidden="true">
         {[0, 1, 2].map(index => <div className="metric-card" key={index}><i /><i className="skeleton-money" /><i /></div>)}
       </div>
@@ -116,8 +116,8 @@ export function Loading({ layout = "summary" }: { layout?: "summary" | "month" |
     </div>
   );
   if (layout === "transactions") return (
-    <div className="loading transactions-loading" data-layout="transactions" role="status" aria-label="กำลังโหลดข้อมูล">
-      <span className="sr-only">กำลังโหลดข้อมูล…</span>
+    <div className="loading transactions-loading" data-layout="transactions" role="status" aria-label={label}>
+      <span className="sr-only">{label}</span>
       <section className="filters" aria-hidden="true">
         {[0, 1].map(index => <div className="skeleton-filter-field" key={index}><i /><i className="skeleton-filter-control" /></div>)}
         <i className="skeleton-filter-control" />
@@ -138,8 +138,8 @@ export function Loading({ layout = "summary" }: { layout?: "summary" | "month" |
     </div>
   );
   return (
-    <div className="loading" data-layout={layout} role="status" aria-label="กำลังโหลดข้อมูล">
-      <span className="sr-only">กำลังโหลดข้อมูล…</span>
+    <div className="loading" data-layout={layout} role="status" aria-label={label}>
+      <span className="sr-only">{label}</span>
       <div className="skeleton-controls" aria-hidden="true"><i /><i /><i /></div>
       <div className="skeleton-overview" aria-hidden="true"><i /><i /><i /></div>
       <div className="skeleton-content" aria-hidden="true"><i /><i /><i /><i /></div>

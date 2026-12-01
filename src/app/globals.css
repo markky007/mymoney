@@ -747,3 +747,20 @@ dialog .actions > button { min-height: var(--control-height); }
 .table-scroll th:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
 .chart-section .history-chart g[tabindex]:focus-visible { outline: var(--focus-width) solid var(--text); outline-offset: var(--focus-offset); }
 .snapshot-form > [role="status"] { font-size: var(--text-body); font-variant-numeric: tabular-nums; }
+
+/* Form hierarchy reuses shared controls, helper text and actions. */
+html { font-variant-numeric: tabular-nums; }
+.recurring-editor { max-width: 560px; margin-top: var(--space-6); }
+form p.muted, form label > small { font-size: var(--text-sm); line-height: var(--leading-label); font-weight: var(--weight-body); }
+.field-message { display: block; font-weight: var(--weight-label); }
+form > .notice.error { margin: 0; }
+label:has(> input[type="checkbox"]) { flex-direction: row; align-items: center; gap: var(--space-3); min-height: var(--control-height); }
+input[type="checkbox"] { flex-shrink: 0; margin: 0; }
+.export-panel .export-actions { justify-content: start; }
+.export-panel .loading { margin-top: var(--space-4); padding: 0; }
+.export-panel .loading .skeleton-overview { min-height: 0; }
+.export-panel .loading .skeleton-overview i { display: none; }
+.export-panel .loading .skeleton-overview i:first-child { display: block; height: var(--space-2); }
+@media (max-width: 767px) {
+  .recurring-editor > .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+}

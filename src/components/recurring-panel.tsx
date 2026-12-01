@@ -78,7 +78,7 @@ export function RecurringPanel({
         </Notice>
       )}
       {!templates && !error && <Loading />}
-      {templates?.length === 0 && <EmptyState title="ยังไม่มีรายการประจำ" />}
+      {templates?.length === 0 && !editing && <EmptyState title="ยังไม่มีรายการประจำ" />}
       {!editing &&
         templates?.map((template) => (
           <article className="entry" key={template.id}>
@@ -95,7 +95,7 @@ export function RecurringPanel({
           </article>
         ))}
       {editing && (
-        <Form
+        <Form className="recurring-editor"
           submit={() =>
             mutation.run(
               editing === "new" ? "/recurring" : `/recurring/${editing.id}`,
