@@ -21,10 +21,10 @@ export class FieldError extends Error {
     super(message);
   }
 }
-export function FieldMessage({ name }: { name: string }) {
+export function FieldMessage({ name, id }: { name: string; id?: string }) {
   const errors = useContext(FieldErrors);
   return errors[name] ? (
-    <small className="field-message" id={`field-error-${name}`}>
+    <small className="field-message" id={id ?? `field-error-${name}`}>
       {errors[name]}
     </small>
   ) : null;
@@ -199,12 +199,12 @@ export function MoneyInput({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         autoComplete="off"
-        aria-describedby={`${id}-help${errors[name] ? ` field-error-${name}` : ""}`}
+        aria-describedby={`${id}-help${errors[name] ? ` ${id}-error` : ""}`}
       />
       <small id={`${id}-help`}>
         ทศนิยมไม่เกิน 2 ตำแหน่ง · สูงสุด 99,999,999.99 บาท
       </small>
-      <FieldMessage name={name} />
+      <FieldMessage name={name} id={`${id}-error`} />
     </label>
   );
 }
