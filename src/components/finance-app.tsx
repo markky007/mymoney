@@ -425,6 +425,7 @@ export function FinanceApp() {
                     <SectionHead title="รายการของเดือนนี้" description="แสดงรายการตามตัวกรองที่เลือก" />
                     {data.list.entries.length ? (
                       <TransactionList
+                        groupByDate
                         entries={data.list.entries}
                         edit={editEntry}
                         refresh={refresh}

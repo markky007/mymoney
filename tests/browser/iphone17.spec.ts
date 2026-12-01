@@ -37,6 +37,18 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} ${orientation}`).toBe(true);
       await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /viewport-fit=cover/);
+      if (name !== "settings" && name !== "categories") {
+        const monthInput = await page.locator(".month-bar input").boundingBox();
+        const currentMonth = await page.getByRole("button", { name: "เดือนปัจจุบัน", exact: true }).boundingBox();
+        expect(monthInput!.height, "month picker touch target").toBe(48);
+        expect(currentMonth!.height, "current month touch target").toBe(48);
+        expect(currentMonth!.y, "month controls share the same top edge").toBe(monthInput!.y);
+        if (name === "month" || name === "transactions") {
+          const add = await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).boundingBox();
+          const title = await page.locator(".page-title").boundingBox();
+          expect(add!.y, "add entry aligns with the page title").toBe(title!.y);
+        }
+      }
       for (const select of await page.getByRole("combobox").all()) {
         expect((await select.boundingBox())!.height, `select touch target ${name}`).toBeGreaterThanOrEqual(44);
       }

@@ -20,38 +20,38 @@ colors:
   negative-soft: "#fbecef"
 typography:
   headline:
-    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontFamily: "Manrope, IBM Plex Sans Thai, Tahoma, system-ui, sans-serif"
     fontSize: "28px"
     fontWeight: 600
     lineHeight: 1.4
   headline-mobile:
-    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontFamily: "Manrope, IBM Plex Sans Thai, Tahoma, system-ui, sans-serif"
     fontSize: "24px"
     fontWeight: 600
     lineHeight: 1.4
   title:
-    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontFamily: "Manrope, IBM Plex Sans Thai, Tahoma, system-ui, sans-serif"
     fontSize: "20px"
     fontWeight: 600
     lineHeight: 1.5
   body:
-    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontFamily: "Manrope, IBM Plex Sans Thai, Tahoma, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontFamily: "Manrope, IBM Plex Sans Thai, Tahoma, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 500
     lineHeight: 1.5
   metric:
-    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontFamily: "Manrope, IBM Plex Sans Thai, Tahoma, system-ui, sans-serif"
     fontSize: "36px"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.025em"
   metric-compact:
-    fontFamily: "Noto Sans Thai, Tahoma, system-ui, sans-serif"
+    fontFamily: "Manrope, IBM Plex Sans Thai, Tahoma, system-ui, sans-serif"
     fontSize: "30px"
     fontWeight: 600
     lineHeight: 1.3
@@ -123,7 +123,7 @@ components:
 
 ## Overview
 
-MyMoney เป็นเครื่องมือจัดสรรเงินรายเดือนภาษาไทยในโหมด Operate: เห็นสถานะการเงิน อ่านยอด และลงมือทำต่อได้ในพื้นที่เดียว ใช้ palette เดิมและ Noto Sans Thai ที่ self-host ไม่สร้างชื่อแบรนด์หรืออุปมาใหม่
+MyMoney เป็นเครื่องมือจัดสรรเงินรายเดือนภาษาไทยในโหมด Operate: เห็นสถานะการเงิน อ่านยอด และลงมือทำต่อได้ในพื้นที่เดียว ใช้ palette เดิมและ Manrope คู่กับ IBM Plex Sans Thai ที่ self-host ไม่สร้างชื่อแบรนด์หรืออุปมาใหม่
 
 หน้าจอใช้ความต่างของตัวเลข น้ำหนักหัวข้อ เส้นขอบ และแนวจัดวางร่วมกัน เพื่อแยกเงินใช้จ่าย เงินเก็บ/ลงทุน และมูลค่าพอร์ตอย่างชัดเจน สีช่วยอธิบายสถานะพร้อมข้อความเสมอ
 
@@ -155,7 +155,7 @@ MyMoney เป็นเครื่องมือจัดสรรเงิน
 
 ## Typography
 
-**Display Font / Body Font:** Noto Sans Thai variable self-host ผ่าน `next/font/local` (400–600), fallback Tahoma/system-ui/sans-serif; font และ OFL อยู่ใน `src/app/fonts/`
+**Display Font / Body Font:** Manrope variable สำหรับตัวเลขและอังกฤษ คู่กับ IBM Plex Sans Thai สำหรับภาษาไทย (400/500/600) โหลดแบบ self-host ผ่าน `next/font/local` และ CSS variables; fallback Tahoma/system-ui/sans-serif; ฟอนต์และใบอนุญาต OFL อยู่ใน `src/app/fonts/` ตัวเลขใช้ tabular numerals เพื่อให้ยอดเงินและตารางตรงแนวกัน
 
 ### Hierarchy
 - **Headline:** ชื่อหน้า 28px desktop / 24px mobile
