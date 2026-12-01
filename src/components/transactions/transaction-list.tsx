@@ -33,13 +33,12 @@ export function TransactionList({
                     : ""}
                 </small>
               )}
-              {entry.note && <p>{entry.note}</p>}
             </div>
             <div className="entry-meta">
+              <time className="muted" dateTime={entry.occurredOn}>{entry.occurredOn}</time>
               <span className={`entry-kind ${entry.kind === "saving" || entry.type === "income" ? "positive" : "muted"}`}>
                 {entry.kind === "saving" ? "เก็บ/ลงทุน" : entry.type === "income" ? "รายได้" : "ใช้จ่าย"}
               </span>
-              <span className="muted">{entry.occurredOn}</span>
               {entry.archivedAt && <small>หมวดเก็บถาวร</small>}
             </div>
             <strong
@@ -47,6 +46,7 @@ export function TransactionList({
             >
               {formatMoney(entry.amountSatang)}
             </strong>
+            {entry.note && <p className="entry-note">{entry.note}</p>}
             {entry.incomeKind !== "salary" && (
               <div className="entry-actions">
                 <button
