@@ -276,15 +276,13 @@ Normal text, placeholders and status text target ≥4.5:1 against their actual s
 | `--text-xs`, `--text-nav`, `--text-sm`, `--text-body` | 12, 13, 14, 16px; metadata, mobile navigation, labels, body |
 | `--text-subtitle`, `--text-title`, `--text-headline-mobile`, `--text-headline` | 18, 20, 24, 28px |
 | `--text-metric-compact`, `--text-metric` | 30, 36px |
-| `--text-hero-stat`, `--text-hero-title`, `--text-hero-mobile-max`, `--text-hero-max` | Existing 22 / 26 / 40 / 48px hero exceptions; tokenization only, review in Batch 1 |
 | `--weight-body`, `--weight-label`, `--weight-strong` | 400, 500, 600 |
 | `--leading-body`, `--leading-label`, `--leading-heading`, `--leading-metric` | 1.6, 1.5, 1.4, 1.3 |
-| `--tracking-heading`, `--tracking-metric`, `--tracking-hero` | -0.02em, -0.025em, -0.04em |
+| `--tracking-heading`, `--tracking-metric` | -0.02em, -0.025em |
 | `--space-1` through `--space-10` | 4, 8, 12, 16, 20, 24, 28, 32, 36, 40px |
 | `--space-half`, `--space-1-5` | Existing 2px and 6px detail spacing |
 | `--space-section` | `--space-6` (24px) |
 | `--radius-dot`, `--radius-detail`, `--radius-tag`, `--radius-control`, `--radius-segmented`, `--radius-surface` | 2, 4, 6, 8, 10, 16px |
-| `--radius-hero` | Existing 24px exception; no page redesign in this phase |
 | `--border-width`, `--focus-width`, `--focus-offset` | 1px, 3px, 3px |
 | `--shadow-overlay` | 0 16px 64px `--shadow-color`; dialog only; surfaces have no shadow |
 | `--control-height`, `--control-height-mobile` | 44px / 48px |
@@ -302,3 +300,8 @@ All financial numerals use tabular figures, including shared inputs, metrics and
 - Native dialog behavior, focus management, visualViewport handling, dirty confirmation and mutation behavior remain unchanged. Shared dialog header/actions receive consistent spacing and semantic surfaces.
 
 Browser theme-color metadata is omitted: CSS variables cannot be resolved in the HTML meta color value, and a fixed light value conflicts with automatic dark mode.
+
+
+## Batch 1 dashboard pilot — proposed for review
+
+The hero now conforms to the existing system: remaining expense budget/overspend first, spending second, savings/investment third, followed by salary/extra income and a separate income-remaining explanation. Existing financial fields/calculations are preserved. The 24px hero radius, gradient, oversized income type and visible promotional heading are removed; no visual exceptions or new tokens are retained. Existing SectionHead and MetricCard supply the hierarchy. The accessible region name “ทุกบาท มีภาพรวม” is preserved by explicit user decision, without displaying that promotional heading. Future recurring amounts included in totals remain visible with count and amount. Budget rows, icons and recent transactions await pilot approval.
