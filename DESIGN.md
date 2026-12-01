@@ -224,4 +224,8 @@ Surface และ dialog โค้ง 16px; controls 8px; tag 6px และ segm
 
 อ้างอิงกฎ responsive ปัจจุบันใน CSS และ `docs/iphone17-verification.md`: viewport-fit=cover พร้อม safe-area สี่ด้านและเปิด zoom ตามปกติ. Mobile surface padding 16px, SectionHead 18px, secondary metric 24px, featured/trends metric 30px. Summary stack เมื่อยอดยาวอย่างน้อย 11 ตัว; จอ ≤374px ใช้เกณฑ์ 10 ตัว; tablet กฎ 12 ตัวคงเดิม. กฎนี้แทนรายละเอียด mobile ก่อนหน้า
 
-ปุ่มแก้เงินเดือนอยู่หัวข้อรายได้. Mobile budget แยกชื่อ/สถานะกับยอด/progress เป็นสองแถว; metadata/actions ของ transaction อยู่แถวร่วมกัน ยกเว้นจอแคบ. Select สูง 48px ใช้ SVG chevron และ native picker. ตารางกราฟเปิด/ซ่อนด้วยปุ่ม aria-expanded/controls บนมือถือ และแสดงตามเดิมบน desktop. Export เป็นสองคอลัมน์บนมือถือ. Dialog ติดตาม visualViewport resize/scroll; landscape จอเตี้ยใช้ navigation แนวนอนเป้าสัมผัส 44px
+ปุ่มแก้เงินเดือนอยู่หัวข้อรายได้. Mobile budget แยกชื่อ/สถานะกับยอด/progress เป็นสองแถว; metadata/actions ของ transaction อยู่แถวร่วมกัน ยกเว้นจอแคบ. Select สูง 48px ใช้ SVG chevron และ native picker. ตารางกราฟเปิด/ซ่อนด้วยปุ่ม aria-expanded/controls ทั้งบนมือถือและ desktop. Export เป็นสองคอลัมน์บนมือถือ. Dialog ติดตาม visualViewport resize/scroll; landscape จอเตี้ยใช้ navigation แนวนอนเป้าสัมผัส 44px
+
+## แนวโน้ม — ธันวาคม 2026
+
+หน้าแนวโน้มเริ่มช่วงข้อมูลที่ธันวาคม 2026 สรุปยอดก่อนกราฟ ตารางรายละเอียดเปิด–ปิดได้ทุกขนาดหน้าจอ ตัวกรองเรียงคอลัมน์เดียวบนมือถือ กราฟหลักกว้างกว่ากราฟเปรียบเทียบบน desktop โดยใช้ palette และ typography เดิม

@@ -12,9 +12,10 @@ import {
   Notice,
   useMutation,
 } from "../ui/controls";
-import { MetricCard, SectionHead } from "../ui/presentation";
+import { SectionHead } from "../ui/presentation";
 import { TransactionList } from "../transactions/transaction-list";
 import { ExpenseCategoryIcon } from "./expense-category-icon";
+import { MonthHero } from "./month-hero";
 const desktopQuery = "(min-width: 1024px)";
 function subscribeDesktop(change: () => void) {
   const query = window.matchMedia(desktopQuery);
@@ -129,52 +130,13 @@ export function MonthView({
   );
   return (
     <div className="month-overview">
-      {!!data.futureRecurringCount && (
-        <Notice>
-          ยอดจริงรวมรายการประจำในอนาคต {data.futureRecurringCount} รายการ ·{" "}
-          {formatMoney(data.futureRecurringSatang ?? 0)} บาท
-        </Notice>
-      )}
-      <section className="metrics" aria-label="สรุปเดือน">
-        <MetricCard label={data.expenseRemainingSatang < 0 ? "รายจ่ายเกินงบ" : "งบรายจ่ายเหลือ"}
-          value={formatMoney(Math.abs(data.expenseRemainingSatang))}
-          detail="เงินเดือนหักใช้จ่ายและเก็บ / ลงทุนที่บันทึกแล้ว"
-          tone={data.expenseRemainingSatang < 0 ? "over" : "featured"} />
-        <MetricCard label="ใช้จ่ายแล้ว" value={formatMoney(data.expenseSatang)} detail="ยอดรายจ่ายที่บันทึกในเดือนนี้" />
-        <MetricCard label="เก็บ / ลงทุนแล้ว" value={formatMoney(data.savingSatang)} detail="ยอดที่บันทึกเข้าหมวดเก็บและลงทุน" tone="positive" />
-      </section>
-      <section className="surface income-card" aria-label="รายได้และการจัดสรร">
-        <SectionHead title="รายได้และการจัดสรร" description="งบแต่ละหมวดจัดสรรจากเงินเดือน · รายได้เสริมแสดงแยกจากงบ" action={<button
-              onClick={() => {
-                setSalary(decimal(data.salarySatang ?? 0));
-                setSalaryOpen(true);
-                mutation.setError("");
-              }}
-            >
-              แก้เงินเดือน
-            </button>} />
-          <div className="income-strip">
-          <div>
-            <span className="muted">เงินเดือน</span>
-            <strong>{formatMoney(data.salarySatang ?? 0)}</strong>
-
-          </div>
-          <div>
-            <span className="muted">รายได้เสริม</span>
-            <strong>{formatMoney(data.extraSatang)}</strong>
-          </div>
-          <div>
-            <span className="muted">ยังไม่จัดสรรจากเงินเดือน</span>
-            <strong
-              className={(data.unallocatedSatang ?? 0) < 0 ? "warning" : ""}
-            >
-              {formatMoney(data.unallocatedSatang ?? 0)}
-            </strong>
-          </div>
-          </div>
-      </section>
+      <MonthHero data={data} navigate={navigate} editSalary={() => {
+        setSalary(decimal(data.salarySatang ?? 0));
+        setSalaryOpen(true);
+        mutation.setError("");
+      }} />
       <section className="budget-overview" aria-label="งบของเดือนนี้">
-        <SectionHead title="งบของเดือนนี้" description="แยกเงินใช้จ่ายและเงินเก็บ ติดตามได้ในที่เดียว" action={
+        <SectionHead title="งบของเดือนนี้" description={`จัดสรรจากเงินเดือน · ${(data.unallocatedSatang ?? 0) < 0 ? "จัดสรรเกิน" : "ยังไม่จัดสรร"} ${formatMoney(Math.abs(data.unallocatedSatang ?? 0))} · รายได้เสริมแยกจากงบ`} action={
           <button onClick={() => {
             setDraft(Object.fromEntries(data.rows.map((row) => [row.categoryId, decimal(row.budgetSatang)])));
             setEditor(true); mutation.setError("");

@@ -59,7 +59,8 @@ export function FinanceApp() {
   }, []);
   const url = new URL(acceptedUrl, "https://app.invalid"),
     view = url.pathname === "/" ? "/month" : url.pathname;
-  const month = url.searchParams.get("month") ?? monthOf(bangkokToday());
+  const selectedMonth = url.searchParams.get("month") ?? monthOf(bangkokToday());
+  const month = view === "/trends" && selectedMonth < "2026-12" ? "2026-12" : selectedMonth;
   const query = url.searchParams.toString();
   const currentMonth = monthOf(bangkokToday());
   useEffect(() => {
@@ -266,7 +267,7 @@ export function FinanceApp() {
               <span className="month-label">เลือกเดือน (ค.ศ.)</span>
               <input
                 type="month"
-                min="1000-01"
+                min={view === "/trends" ? "2026-12" : "1000-01"}
                 max="9999-12"
                 value={month}
                 onChange={(event) => {

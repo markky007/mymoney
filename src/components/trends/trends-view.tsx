@@ -4,6 +4,7 @@ import { api } from "@/lib/client/api";
 import { bangkokToday, formatMonth, monthOf } from "@/lib/domain/calendar";
 import {
   totalKnown,
+  HISTORY_START,
   type History,
   type HistoryMonth,
 } from "@/lib/domain/history";
@@ -32,7 +33,7 @@ export function TrendsView({
   onDirty: (dirty: boolean) => void;
 }) {
   const params = new URLSearchParams(query),
-    year = params.get("year"),
+    year = params.get("year") ? String(Math.max(2026, Number(params.get("year")))) : null,
     categoryId = params.get("categoryId") ?? "",
     portfolio = params.get("tab") === "portfolio";
   const endpoint = `/trends?${new URLSearchParams({ month, ...(year ? { year } : {}), ...(categoryId ? { categoryId } : {}) })}`;
@@ -69,7 +70,7 @@ export function TrendsView({
     navigate(`/trends?${next}`);
   }
   const data = state?.url === endpoint ? state.data : null,
-    rows = data?.months ?? [],
+    rows = (data?.months ?? []).filter((row) => row.month >= HISTORY_START),
     labels = rows.map((r) => r.month);
   const series = (name: string, key: keyof HistoryMonth, pattern = false) => ({
     name,
@@ -78,16 +79,19 @@ export function TrendsView({
   });
   const income = totalKnown(rows.map((r) => r.incomeSatang)),
     saving = totalKnown(rows.map((r) => r.savingSatang));
-  const title = year
-    ? `มกราคม–ธันวาคม ${year}`
-    : rows.length
-      ? `${formatMonth(rows[0].month)} – ${formatMonth(rows[11].month)}`
-      : "12 เดือน";
+  const expense = totalKnown(rows.map((r) => r.expenseSatang));
+  const budget = totalKnown(rows.map((r) => r.budgetSatang));
+  const actual = totalKnown(rows.map((r) => r.actualSatang));
+  const remaining = budget === null || actual === null ? null : budget - actual;
+  const title = rows.length === 1
+    ? formatMonth(rows[0].month)
+    : rows.length ? `${formatMonth(rows[0].month)} – ${formatMonth(rows[rows.length - 1].month)}` : "เริ่มธันวาคม 2026";
   return (
     <div className="trends-view">
+      <div className="trends-controls">
       <div className="section-tabs" aria-label="มุมมองแนวโน้ม">
         <button aria-pressed={!portfolio} onClick={() => select("tab", "")}>
-          ใช้จ่าย
+          ภาพรวมค่าใช้จ่าย
         </button>
         <button
           aria-pressed={portfolio}
@@ -105,8 +109,8 @@ export function TrendsView({
               select("year", e.target.value === "year" ? month.slice(0, 4) : "")
             }
           >
-            <option value="rolling">12 เดือนถึงเดือนที่เลือก</option>
-            <option value="year">รายปี ม.ค.–ธ.ค.</option>
+            <option value="rolling">ย้อนหลังสูงสุด 12 เดือน</option>
+            <option value="year">เลือกตามปี</option>
           </select>
         </label>
         {year && (
@@ -114,12 +118,12 @@ export function TrendsView({
             ปี (ค.ศ.)
             <input
               type="number"
-              min="1000"
+              min="2026"
               max="9999"
               key={year}
               defaultValue={year}
               onBlur={(e) => {
-                if (/^[1-9]\d{3}$/.test(e.target.value))
+                if (/^[1-9]\d{3}$/.test(e.target.value) && Number(e.target.value) >= 2026)
                   select("year", e.target.value);
               }}
             />
@@ -141,6 +145,8 @@ export function TrendsView({
           </select>
         </label>
       </Toolbar>
+      <p className="trends-start-note">เริ่มติดตามตั้งแต่ธันวาคม 2026 · ไม่แสดงเดือนก่อนหน้า</p>
+      </div>
       {error?.url === endpoint ? (
         <Notice error>
           {error.message}
@@ -150,7 +156,7 @@ export function TrendsView({
         <Loading />
       ) : (
         <>
-          <SectionHead title={title} description="ข้อมูลที่บันทึกจริง · THB · Asia/Bangkok" />
+          <SectionHead title={title} description={`${rows.length} เดือนในช่วงที่เลือก · จำนวนเงินเป็นบาท`} />
           {rows.some((r) => r.month >= monthOf(bangkokToday())) && (
             <Notice>
               เดือนปัจจุบันยังไม่สิ้นสุดและเดือนอนาคตยังไม่เริ่ม
@@ -169,9 +175,9 @@ export function TrendsView({
           {portfolio ? (
             <>
               <div className="metrics">
-                <MetricCard label="เก็บ/ลงทุนรวม C" value={money(saving)} tone="positive" />
-                <MetricCard label="รายได้รวม I" value={money(income)} />
-                <MetricCard label="อัตราเงินเก็บ ΣC / ΣI" value={percent(saving === null || !income ? null : saving / income)} />
+                <MetricCard label="เก็บ/ลงทุนรวม" value={money(saving)} tone="positive" />
+                <MetricCard label="รายได้รวม" value={money(income)} />
+                <MetricCard label="สัดส่วนเงินเก็บต่อรายได้" value={percent(saving === null || !income ? null : saving / income)} />
               </div>
               <div className="chart-grid">
               <ChartWithTable
@@ -192,7 +198,7 @@ export function TrendsView({
                 line
               />
               <ChartWithTable
-                title="มูลค่าพอร์ตสิ้นเดือน V"
+                title="มูลค่าพอร์ตสิ้นเดือน"
                 labels={labels}
                 series={[series("มูลค่าพอร์ต", "valueSatang")]}
                 format={money}
@@ -212,15 +218,21 @@ export function TrendsView({
               </div>
             </>
           ) : (
+            <>
+            <div className="metrics trends-summary">
+              <MetricCard label="ใช้จ่ายรวม" value={money(expense)} detail="ไม่รวมเงินเก็บและเงินลงทุน" tone="featured" />
+              <MetricCard label="งบรวมที่เลือก" value={money(budget)} detail={categories.find((c) => c.id === categoryId)?.name ?? "ทุกหมวด รวมเก็บ/ลงทุน"} />
+              <MetricCard label={remaining !== null && remaining < 0 ? "เกินงบรวม" : "งบรวมคงเหลือ"} value={money(remaining === null ? null : Math.abs(remaining))} tone={remaining !== null && remaining < 0 ? "over" : "positive"} detail="งบที่เลือก หักยอดบันทึกจริง" />
+            </div>
             <div className="chart-grid">
               <ChartWithTable
-                title="ค่าใช้จ่ายรายเดือน S"
+                title="ค่าใช้จ่ายรายเดือน"
                 labels={labels}
                 series={[series("ใช้จ่าย (ไม่รวมเงินเก็บ)", "expenseSatang")]}
                 format={money}
               />
               <ChartWithTable
-                title="การเปลี่ยนแปลงค่าใช้จ่าย MoM"
+                title="ค่าใช้จ่ายเปลี่ยนไปเท่าไร"
                 labels={labels}
                 series={[series("เทียบเดือนก่อน", "mom")]}
                 format={percent}
@@ -246,6 +258,7 @@ export function TrendsView({
                 line
               />
             </div>
+            </>
           )}
           <details className="surface">
             <summary>สูตรและข้อจำกัดของตัวเลข</summary>

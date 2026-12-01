@@ -2,6 +2,7 @@ import type { D1Database } from "@cloudflare/workers-types";
 import { bangkokToday, previousMonth } from "../domain/calendar";
 import {
   historyMonths,
+  HISTORY_START,
   historyMetrics,
   type HistoryMonth,
 } from "../domain/history";
@@ -27,7 +28,7 @@ export async function historicalMetrics(
   >([
     db
       .prepare("SELECT month FROM months WHERE month BETWEEN ? AND ?")
-      .bind(baseline, months[11]),
+      .bind(baseline, months[months.length - 1]),
     db
       .prepare(
         `SELECT t.month,SUM(CASE WHEN t.type='income' THEN t.amount_satang ELSE 0 END) AS income,
@@ -36,22 +37,22 @@ export async function historicalMetrics(
       SUM(CASE WHEN t.recurring_template_id IS NOT NULL AND t.occurred_on>? THEN t.amount_satang ELSE 0 END) AS future
       FROM transactions t LEFT JOIN categories c ON c.id=t.category_id WHERE t.month BETWEEN ? AND ? GROUP BY t.month`,
       )
-      .bind(bangkokToday(), baseline, months[11]),
+      .bind(bangkokToday(), baseline, months[months.length - 1]),
     db
       .prepare(
         "SELECT month,value_satang AS value FROM portfolio_snapshots WHERE month BETWEEN ? AND ?",
       )
-      .bind(baseline, months[11]),
+      .bind(baseline, months[months.length - 1]),
     db
       .prepare(
         "SELECT month,SUM(amount_satang) AS value FROM budgets WHERE month BETWEEN ? AND ? AND (? IS NULL OR category_id=?) GROUP BY month",
       )
-      .bind(baseline, months[11], categoryId ?? null, categoryId ?? null),
+      .bind(baseline, months[months.length - 1], categoryId ?? null, categoryId ?? null),
     db
       .prepare(
         "SELECT month,SUM(amount_satang) AS value FROM transactions WHERE type='expense' AND month BETWEEN ? AND ? AND (? IS NULL OR category_id=?) GROUP BY month",
       )
-      .bind(baseline, months[11], categoryId ?? null, categoryId ?? null),
+      .bind(baseline, months[months.length - 1], categoryId ?? null, categoryId ?? null),
   ]);
   for (const result of [totals, snapshots, budgets, actuals])
     for (const row of result.results)
@@ -59,9 +60,9 @@ export async function historicalMetrics(
         if (typeof value === "number" && !Number.isSafeInteger(value))
           throw new RangeError("ยอดรวมเกินขอบเขตที่แสดงได้");
   const rows: HistoryMonth[] = [baseline, ...months].map((month) => {
-    const initialized = markers.results.some((r) => r.month === month),
-      t = totals.results.find((r) => r.month === month),
-      s = snapshots.results.find((r) => r.month === month);
+    const initialized = month >= HISTORY_START && markers.results.some((r) => r.month === month),
+      t = month >= HISTORY_START ? totals.results.find((r) => r.month === month) : undefined,
+      s = month >= HISTORY_START ? snapshots.results.find((r) => r.month === month) : undefined;
     const amount = (key: string) =>
       initialized || t ? Number(t?.[key] ?? 0) : null;
     return {

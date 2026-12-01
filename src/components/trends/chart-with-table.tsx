@@ -1,4 +1,3 @@
-import { useCompactLayout } from "../ui/use-compact-layout";
 import { SectionHead } from "../ui/presentation";
 import { useId, useState } from "react";
 export type Series = {
@@ -22,7 +21,6 @@ export function ChartWithTable({
   unit?: string;
 }) {
   const [selected, setSelected] = useState("แตะหรือโฟกัสจุดข้อมูลเพื่อดูค่า");
-  const compact = useCompactLayout();
   const [tableOpen, setTableOpen] = useState(false);
   const id = useId(),
     values = series
@@ -31,7 +29,8 @@ export function ChartWithTable({
   const low = Math.min(0, ...values),
     high = Math.max(unit === "บาท" ? 100 : 1, ...values),
     span = high - low;
-  const x = (i: number) => 60 + ((i + 0.5) * 840) / labels.length,
+  const chartWidth = Math.max(360, labels.length * 70);
+  const x = (i: number) => 60 + ((i + 0.5) * (chartWidth - 90)) / labels.length,
     y = (v: number) => 220 - ((v - low) / span) * 180;
   const colors = ["var(--primary)", "var(--positive)", "var(--muted)"];
   return (
@@ -57,8 +56,9 @@ export function ChartWithTable({
         tabIndex={0}
       >
         <svg
+          style={{ minWidth: chartWidth }}
           className="history-chart"
-          viewBox="0 0 940 265"
+          viewBox={`0 0 ${chartWidth} 265`}
           role="img"
           aria-labelledby={`${id} ${id}-desc`}
         >
@@ -70,7 +70,7 @@ export function ChartWithTable({
             <g key={i}>
               <line
                 x1="60"
-                x2="900"
+                x2={chartWidth - 30}
                 y1={y(v)}
                 y2={y(v)}
                 stroke="var(--border)"
@@ -119,7 +119,7 @@ export function ChartWithTable({
                         <circle
                           cx={x(i)}
                           cy={y(v)}
-                          r="18"
+                          r="22"
                           fill="transparent"
                           stroke="none"
                         />
@@ -128,6 +128,7 @@ export function ChartWithTable({
                       <rect
                         x={x(i) - 24 + (j * 48) / series.length}
                         y={Math.min(y(0), y(v))}
+                        rx="3"
                         width={40 / series.length}
                         height={Math.max(1, Math.abs(y(0) - y(v)))}
                       />
@@ -144,11 +145,11 @@ export function ChartWithTable({
           ))}
         </svg>
       </div>
-      <p role="status">{selected}</p>
+      <p role="status">{values.length ? selected : "N/A · ยังไม่มีข้อมูลหรือเดือนก่อนหน้าสำหรับเปรียบเทียบ"}</p>
       <button
         type="button"
         className="chart-data-toggle"
-        aria-expanded={tableOpen || !compact}
+        aria-expanded={tableOpen}
         aria-controls={`${id}-table`}
         onClick={() => setTableOpen(!tableOpen)}
       >
@@ -156,7 +157,7 @@ export function ChartWithTable({
       </button>
       <div
         id={`${id}-table`}
-        hidden={compact && !tableOpen}
+        hidden={!tableOpen}
         className="table-scroll"
         role="region"
         aria-label={`ตาราง ${title}`}

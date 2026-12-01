@@ -21,18 +21,22 @@ export interface History {
   months: HistoryMonth[];
   categoryId: string | null;
 }
+export const HISTORY_START = "2026-12";
+
 export function historyMonths(end: string, year?: string): string[] {
   parseMonth(end);
+  end = end < HISTORY_START ? HISTORY_START : end;
   if (year !== undefined) {
     if (!/^[1-9]\d{3}$/.test(year)) throw new TypeError("ปีไม่ถูกต้อง");
+    year = year < "2026" ? "2026" : year;
     return Array.from(
       { length: 12 },
       (_, i) => `${year}-${String(i + 1).padStart(2, "0")}`,
-    );
+    ).filter((month) => month >= HISTORY_START);
   }
   const months = [end];
   for (let i = 1; i < 12; i++) months.unshift(previousMonth(months[0]));
-  return months;
+  return months.filter((month) => month >= HISTORY_START);
 }
 export function change(
   current: number | null,

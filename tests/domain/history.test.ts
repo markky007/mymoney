@@ -29,13 +29,11 @@ const row = (
 });
 describe("historical metrics", () => {
   it("uses calendar windows including year boundary", () => {
-    expect(historyMonths("2026-02")[0]).toBe("2025-03");
-    expect(historyMonths("2026-02", "2024")).toEqual(
-      Array.from(
-        { length: 12 },
-        (_, i) => `2024-${String(i + 1).padStart(2, "0")}`,
-      ),
-    );
+    expect(historyMonths("2026-12")).toEqual(["2026-12"]);
+    expect(historyMonths("2026-02")).toEqual(["2026-12"]);
+    expect(historyMonths("2026-12", "2024")).toEqual(["2026-12"]);
+    expect(historyMonths("2027-02")).toEqual(["2026-12", "2027-01", "2027-02"]);
+    expect(historyMonths("2027-12", "2027")).toHaveLength(12);
     expect(() => historyMonths("2026-02", "202")).toThrow();
   });
   it("calculates from immediate previous month and income including extras", () => {

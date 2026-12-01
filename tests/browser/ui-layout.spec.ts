@@ -36,7 +36,7 @@ test("shared UI: balanced layout, responsive pages, full amounts and empty state
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} at ${width}`).toBe(true);
       if (name === "month") {
-        for (const amount of await page.locator(".metrics .metric-card > strong").all()) {
+        for (const amount of await page.locator(".hero-stats dd:first-of-type").all()) {
           expect((await amount.boundingBox())!.height, `summary amount at ${width}`).toBeLessThan(50);
         }
         const panels = await page.locator(".budget-panel").evaluateAll(nodes => nodes.map(n => { const b = n.getBoundingClientRect(); return {x:b.x,y:b.y,w:b.width}; }));
@@ -60,16 +60,16 @@ test("shared UI: balanced layout, responsive pages, full amounts and empty state
     rows: Array.from({length:27}, (_, i) => ({...summary.rows[i % 6], categoryId:`long-${i}`, name:"หมวดสมมติชื่อยาวสำหรับตรวจการจัดวางและการตัดบรรทัดอย่างถูกต้อง", actualSatang:9999999999, remainingSatang:-9999999999})),
     recent: [{...entries[0], note:"ข้อมูลสมมติข้อความยาว ".repeat(24)}]};
   await page.reload();
-  await expect(page.getByText("รายจ่ายเกินงบ", {exact:true})).toBeVisible();
+  await expect(page.locator(".hero-deficit")).toBeVisible();
   for (const width of [320, 375, 552, 768, 1024, 1440]) {
     await page.setViewportSize({width,height:960});
-    for (const amount of await page.locator(".metrics .metric-card > strong").all()) {
+    for (const amount of await page.locator(".hero-stats dd:first-of-type").all()) {
       expect((await amount.boundingBox())!.height, `long amount at ${width}`).toBeLessThan(50);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   await page.setViewportSize({width:375,height:960});
-  const amounts = page.locator(".metrics .metric-card > strong");
+  const amounts = page.locator(".hero-stat-expense dd:first-of-type");
   expect(await amounts.first().textContent()).toBe("฿99,999,999.99");
   const amountBox = await amounts.first().boundingBox();
   expect(amountBox!.height).toBeLessThan(50);
