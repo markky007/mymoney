@@ -1,0 +1,1924 @@
+[
+  {
+    "theme": "light",
+    "width": 390,
+    "route": "month",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "route": "/",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "route": "month",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "route": "/",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 1280,
+    "route": "month",
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 1280,
+    "route": "/",
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "state": "empty",
+    "overflow": false,
+    "badNumbers": false
+  },
+  {
+    "theme": "light",
+    "state": "mixed",
+    "overflow": false,
+    "badNumbers": false
+  },
+  {
+    "theme": "light",
+    "state": "long",
+    "overflow": false,
+    "badNumbers": false
+  },
+  {
+    "theme": "light",
+    "state": "loading",
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "focus": ".budget-expense .category-link",
+    "style": "solid",
+    "width": "3px",
+    "offset": "3px"
+  },
+  {
+    "theme": "light",
+    "focus": ".recent-card .entry-actions button",
+    "style": "solid",
+    "width": "3px",
+    "offset": "3px"
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "route": "month",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "route": "/",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "route": "month",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "route": "/",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 1280,
+    "route": "month",
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 1280,
+    "route": "/",
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "money": [
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "จากงบรายจ่าย ฿33,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿55,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿50,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿27,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿15,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿6,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿13,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿2,500.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿5,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿10,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿0.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,250.50",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿12,000.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      },
+      {
+        "text": "฿1,800.00",
+        "tabular": "tabular-nums",
+        "clipped": false
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "state": "empty",
+    "overflow": false,
+    "badNumbers": false
+  },
+  {
+    "theme": "dark",
+    "state": "mixed",
+    "overflow": false,
+    "badNumbers": false
+  },
+  {
+    "theme": "dark",
+    "state": "long",
+    "overflow": false,
+    "badNumbers": false
+  },
+  {
+    "theme": "dark",
+    "state": "loading",
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "focus": ".budget-expense .category-link",
+    "style": "solid",
+    "width": "3px",
+    "offset": "3px"
+  },
+  {
+    "theme": "dark",
+    "focus": ".recent-card .entry-actions button",
+    "style": "solid",
+    "width": "3px",
+    "offset": "3px"
+  }
+]
