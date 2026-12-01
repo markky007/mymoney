@@ -321,3 +321,7 @@ The existing TransactionList owns one category/amount track and one date/type/ac
 ## Remaining premium rollout: dialog presentation rule
 
 While a native dialog is open, CSS locks document scrolling; the dialog retains its own scroll region. All dialog headers and primary-action rows remain reachable with sticky positioning using existing surface/border/spacing/focus tokens and safe-area insets. Native showModal, focus trap/return, Esc handling, backdrop non-dismissal, visualViewport handling, dirty checks and mutations are preserved. No new tokens are required. This rule makes the user's existing scroll-lock and action-reachability requirements explicit.
+
+## Form measure token
+
+`--width-form: 560px` names the existing settings/form width already used in the app. Form editors and form skeletons share this measure; it introduces no new visual size, palette, radius or behavior. This token replaces repeated width literals in form presentation only.
