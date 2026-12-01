@@ -1,0 +1,14 @@
+import {webkit,devices} from 'playwright';
+import {execFileSync} from 'node:child_process';
+import {writeFile,readFile} from 'node:fs/promises';
+import ts from 'typescript';
+const js=ts.transpileModule(await readFile('tests/fixtures/ui-preview.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText;
+const {summary,categories,entries}=await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+const baseline=execFileSync('git',['show','ba6d24a:src/app/globals.css'],{encoding:'utf8'});
+const browser=await webkit.launch();const page=await browser.newPage({...devices['iPhone 17']});
+await page.route('**/api/**',async route=>{const path=new URL(route.request().url()).pathname;await route.fulfill({json:{ok:true,data:path==='/api/categories'?categories:path==='/api/settings'?{defaultSalarySatang:5000000}:path==='/api/setup'?{available:false}:path==='/api/transactions'?{entries,totals:summary,hasMonthlyEntries:true}:summary}});});
+await page.goto('http://127.0.0.1:3100/transactions?month=2026-11');await page.locator('.entry-list').waitFor();
+const read=()=>page.locator('.filters select').evaluateAll(nodes=>nodes.map(el=>({height:el.getBoundingClientRect().height,minHeight:getComputedStyle(el).minHeight,appearance:getComputedStyle(el).appearance})));
+const current=await read();await page.addStyleTag({content:baseline});const phase1=await read();
+const result={current,phase1,method:'Same unchanged /transactions DOM and WebKit device; Phase 1 CSS appended last to restore baseline declarations. No source or test expectations modified.'};
+await writeFile('output/playwright/dashboard-pilot/select-baseline.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));await browser.close();

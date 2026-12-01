@@ -2,6 +2,8 @@ import type { Summary } from "@/lib/domain/models";
 import { formatMoney } from "@/lib/domain/money";
 import { formatMonth } from "@/lib/domain/calendar";
 import { sumSafe } from "@/lib/domain/totals";
+import { MetricCard, SectionHead } from "../ui/presentation";
+import { EmptyState, Notice } from "../ui/controls";
 import { ExpenseCategoryIcon } from "./expense-category-icon";
 
 const percent = (amount: number, total: number) => total > 0
@@ -25,19 +27,27 @@ export function MonthHero({ data, navigate, editSalary }: {
   const otherAmount = sumSafe(categories.slice(5).map(row => row.actualSatang));
   const transactionsPath = `/transactions?month=${data.month}&kind=expense`;
   return (
-    <section className="month-hero" aria-labelledby="month-hero-title">
-      <div className="hero-overview">
-        <div className="hero-heading">
-          <div><p className="hero-eyebrow">เงินเข้าไปไหน · {formatMonth(data.month)}</p>
-            <h2 id="month-hero-title">ทุกบาท มีภาพรวม</h2></div>
-          <button onClick={editSalary}>แก้เงินเดือน</button>
+    <section className="month-hero" aria-label="ทุกบาท มีภาพรวม">
+      <div className="metrics hero-summary" aria-label="สถานะงบเดือนนี้">
+        <MetricCard
+          label={(data.expenseRemainingSatang ?? 0) < 0 ? "รายจ่ายเกินงบ" : "งบรายจ่ายเหลือ"}
+          value={formatMoney(Math.abs(data.expenseRemainingSatang ?? 0))}
+          detail={`จากงบรายจ่าย ${formatMoney(data.expenseBudgetSatang ?? 0)}`}
+          tone={(data.expenseRemainingSatang ?? 0) < 0 ? "over" : "default"}
+        />
+        <MetricCard label="ใช้จ่ายแล้ว" value={formatMoney(data.expenseSatang)} detail="ยอดรายจ่ายที่บันทึก" />
+        <MetricCard label="เก็บ / ลงทุนแล้ว" value={formatMoney(data.savingSatang)} detail="แยกจากรายจ่าย" tone="positive" />
+      </div>
+      <div className="hero-detail-grid">
+      <div className="surface hero-overview">
+        <SectionHead title="รายได้และการใช้เงิน" description={formatMonth(data.month)}
+          action={<button onClick={editSalary}>แก้เงินเดือน</button>} />
+        <div className="income-strip" aria-label="ที่มาของรายได้เดือนนี้">
+          <div className="hero-income"><span>รายได้รวมเดือนนี้</span><strong>{formatMoney(data.incomeSatang)}</strong></div>
+          <div><span>เงินเดือน</span><strong>{formatMoney(data.salarySatang ?? 0)}</strong></div>
+          <div><span>รายได้เสริม</span><strong>{formatMoney(data.extraSatang)}</strong></div>
         </div>
-        <div className="hero-income">
-          <span>รายได้รวมเดือนนี้</span>
-          <strong>{formatMoney(data.incomeSatang)}</strong>
-          <p>เงินเดือน {formatMoney(data.salarySatang ?? 0)} <span aria-hidden="true">·</span> รายได้เสริม {formatMoney(data.extraSatang)}</p>
-        </div>
-        <div className="hero-flow-heading"><h3>สัดส่วนจากรายได้รวม</h3><span className="muted">หน่วย: บาท</span></div>
+        <div className="hero-flow-heading"><p>สัดส่วนจากรายได้รวม</p><span className="muted">หน่วย: บาท</span></div>
         {data.incomeSatang > 0 && remaining >= 0 ? (
           <div className="hero-flow" aria-hidden="true">
             {segments.map(segment => <span key={segment.tone} className={`hero-fill-${segment.tone}`}
@@ -53,10 +63,10 @@ export function MonthHero({ data, navigate, editSalary }: {
         </dl>
         {remaining < 0 && <p className="hero-deficit" role="status">เงินขาด {formatMoney(Math.abs(remaining))} · ใช้จ่ายและเก็บ / ลงทุนเกินรายได้เดือนนี้</p>}
         <p className="hero-footnote">ยอดตามรายการที่บันทึก · คงเหลือเฉพาะรายได้เดือนนี้ ไม่ใช่ยอดบัญชีธนาคาร</p>
-        {!!data.futureRecurringCount && <p className="hero-footnote">รวมรายการประจำในอนาคต {data.futureRecurringCount} รายการ · {formatMoney(data.futureRecurringSatang ?? 0)}</p>}
+        {!!data.futureRecurringCount && <Notice>ยอดจริงรวมรายการประจำในอนาคต {data.futureRecurringCount} รายการ · {formatMoney(data.futureRecurringSatang ?? 0)}</Notice>}
       </div>
-      <div className="hero-categories">
-        <div><p className="hero-eyebrow">ใช้ไปกับอะไร</p><h3>สัดส่วนค่าใช้จ่าย</h3><p className="muted">เทียบกับยอดใช้จ่ายทั้งหมด</p></div>
+      <div className="surface hero-categories">
+        <SectionHead title="สัดส่วนค่าใช้จ่าย" description="เทียบกับยอดใช้จ่ายทั้งหมด" />
         {topCategories.length ? <ul className="hero-category-list">
           {topCategories.map(row => <li key={row.categoryId}>
             <a href={`${transactionsPath}&categoryId=${encodeURIComponent(row.categoryId)}`}
@@ -67,8 +77,9 @@ export function MonthHero({ data, navigate, editSalary }: {
             </a>
           </li>)}
           {otherAmount > 0 && <li className="hero-other"><span>อื่น ๆ ({categories.length - 5} หมวด)</span><span>{formatMoney(otherAmount)} <small>· {percent(otherAmount, data.expenseSatang)}</small></span></li>}
-        </ul> : <div className="hero-empty"><ExpenseCategoryIcon name="ค่าใช้จ่าย" /><p>ยังไม่มีค่าใช้จ่ายในเดือนนี้</p><small>เมื่อเพิ่มรายการ จะแสดงสัดส่วนแต่ละหมวดที่นี่</small></div>}
+        </ul> : <EmptyState title="ยังไม่มีค่าใช้จ่ายในเดือนนี้">เมื่อเพิ่มรายการ จะแสดงสัดส่วนแต่ละหมวดที่นี่</EmptyState>}
         <a className="hero-all" href={transactionsPath} onClick={event => { event.preventDefault(); navigate(transactionsPath); }}>ดูรายการใช้จ่ายทั้งหมด <span aria-hidden="true">↗</span></a>
+      </div>
       </div>
     </section>
   );

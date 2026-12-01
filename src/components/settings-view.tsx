@@ -136,15 +136,8 @@ export function SettingsView({
           </dl>
         </section>
       ) : (
-        <section className="surface">
-          <div className="section-head">
-            <div>
-              <h2>หมวดงบของคุณ</h2>
-              <p className="muted">
-                การเปลี่ยนชื่อสะท้อนในประวัติ
-                หมวดที่มีประวัติให้เก็บถาวรแทนการลบ
-              </p>
-            </div>
+        <section className="surface categories-panel">
+          <SectionHead title="หมวดงบของคุณ" description="การเปลี่ยนชื่อสะท้อนในประวัติ หมวดที่มีประวัติให้เก็บถาวรแทนการลบ" action={
             <button
               className="primary"
               disabled={mutation.pending}
@@ -157,7 +150,7 @@ export function SettingsView({
             >
               เพิ่มหมวด
             </button>
-          </div>
+          } />
           {!categories.length && (
             <EmptyState title="ยังไม่มีหมวดงบ">
               เพิ่มหมวดใช้จ่ายหรือเก็บ/ลงทุนที่คุณต้องการ

@@ -1,0 +1,7 @@
+
+> mymoney@0.1.0 test:integration
+> node scripts/test-d1.mjs
+
+Using secrets defined in .dev.vars
+Using secrets defined in .dev.vars
+PASS: 33 D1 checks, including concurrent replay, rollback, and replay after runtime restart

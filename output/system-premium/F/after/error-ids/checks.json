@@ -1,0 +1,26 @@
+[
+  {
+    "theme": "light",
+    "ids": [
+      "_r_0_-error",
+      "_r_1_-error"
+    ],
+    "unique": true,
+    "associations": [
+      true,
+      true
+    ]
+  },
+  {
+    "theme": "dark",
+    "ids": [
+      "_r_0_-error",
+      "_r_1_-error"
+    ],
+    "unique": true,
+    "associations": [
+      true,
+      true
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+
+> mymoney@0.1.0 test:browser
+> playwright test
+
+[WebServer] (node:84052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:84052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:84114) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/access.spec.ts:3:1 › unauthenticated page and data requests fail closed (36ms)
+  ✓  2 tests/browser/month-hero.spec.ts:4:1 › monthly hero reflects income, deficit, zero income and category navigation (1.3s)
+  ✓  3 tests/browser/month-hero.spec.ts:52:1 › monthly hero groups categories after the five largest (143ms)
+  ✓  4 tests/browser/mvp.spec.ts:4:1 › MVP through compiled Worker: setup, budget, entries, history, failures, and responsive layouts (3.5s)
+  ✓  5 tests/browser/mvp.spec.ts:296:1 › zero salary, long Thai labels, Unicode notes, 200% zoom, keyboard and short viewport (1.0s)
+  ✓  6 tests/browser/phase2.spec.ts:4:1 › Phase 2 settings, protected download, recurring actual and snapshot on mobile/desktop (1.4s)
+  ✘  7 tests/browser/phase3.spec.ts:3:1 › Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and responsive tables (5.1s)
+(node:85301) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  8 tests/browser/ui-layout.spec.ts:6:1 › shared UI: balanced layout, responsive pages, full amounts and empty states (4.3s)
+(node:85562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  9 tests/browser/iphone17.spec.ts:7:1 › iPhone 17 Safari: portrait, landscape, touch, tables and short form viewport (812ms)
+
+
+  1) tests/browser/iphone17.spec.ts:7:1 › iPhone 17 Safari: portrait, landscape, touch, tables and short form viewport 
+
+    Error: select touch target transactions
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    29
+
+      39 |       await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /viewport-fit=cover/);
+      40 |       for (const select of await page.getByRole("combobox").all()) {
+    > 41 |         expect((await select.boundingBox())!.height, `select touch target ${name}`).toBeGreaterThanOrEqual(44);
+         |                                                                                     ^
+      42 |       }
+      43 |       const links = page.getByRole("navigation", { name: "เมนูหลัก" }).getByRole("link");
+      44 |       for (const link of await links.all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        at /Users/mexz/Documents/Freelance/MyMoney/tests/browser/iphone17.spec.ts:41:85
+
+    Error Context: test-results/iphone17-iPhone-17-Safari--a5626-les-and-short-form-viewport/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/iphone17-iPhone-17-Safari--a5626-les-and-short-form-viewport/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/iphone17-iPhone-17-Safari--a5626-les-and-short-form-viewport/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/phase3.spec.ts:3:1 › Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and responsive tables 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'มกราคม–ธันวาคม 2040' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'มกราคม–ธันวาคม 2040' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'มกราคม–ธันวาคม 2040' })
+
+
+       8 |   await expect(
+       9 |     page.getByRole("heading", { name: "มกราคม–ธันวาคม 2040" }),
+    > 10 |   ).toBeVisible();
+         |     ^
+      11 |   await expect(
+      12 |     page.getByRole("heading", { name: "ยังไม่มีข้อมูลในช่วงนี้" }),
+      13 |   ).toBeVisible();
+        at /Users/mexz/Documents/Freelance/MyMoney/tests/browser/phase3.spec.ts:10:5
+
+    Error Context: test-results/phase3-Phase-3-trends-touc-57e0d-fresh-and-responsive-tables/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/phase3-Phase-3-trends-touc-57e0d-fresh-and-responsive-tables/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/phase3-Phase-3-trends-touc-57e0d-fresh-and-responsive-tables/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/browser/iphone17.spec.ts:7:1 › iPhone 17 Safari: portrait, landscape, touch, tables and short form viewport 
+    tests/browser/phase3.spec.ts:3:1 › Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and responsive tables 
+  7 passed (20.0s)

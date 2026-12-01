@@ -1,0 +1,40 @@
+
+> mymoney@0.1.0 test:worker
+> wrangler deploy --dry-run --outdir .wrangler/bundle && node scripts/test-worker.mjs
+
+
+ ⛅️ wrangler 4.169.1
+────────────────────
+✨ Read 79 files from the assets directory /Users/mexz/Documents/Freelance/MyMoney/.open-next/assets
+Total Upload: 6076.19 KiB / gzip: 1243.81 KiB
+Your Worker has access to the following bindings:
+Binding                   Resource         
+env.DB (mymoney)          D1 Database      
+env.ASSETS                Assets           
+
+--dry-run: exiting now.
+PASS: 51 compiled Worker checks (JWT/JWKS, page, D1, protected settings, validation, replay, rollback, unchanged monthly history)
+PASS: 91 Phase 1 Worker/D1 checks (CRUD, concurrent initialization, atomic rollback/retry, archive/history, totals, cross-month edit)
+PASS: 53 Phase 2 Worker checks (Cron/lazy race, clamp, tombstones, edits, rollback retry, snapshots, protected complete exports)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '2026-12'
+- '1000-01'
+
+    at testPhase3 (file:///Users/mexz/Documents/Freelance/MyMoney/scripts/test-phase3.mjs:101:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/mexz/Documents/Freelance/MyMoney/scripts/test-worker.mjs:276:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '2026-12',
+  expected: '1000-01',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

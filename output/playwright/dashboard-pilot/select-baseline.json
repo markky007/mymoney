@@ -1,0 +1,27 @@
+{
+  "current": [
+    {
+      "height": 29,
+      "minHeight": "18px",
+      "appearance": "auto"
+    },
+    {
+      "height": 29,
+      "minHeight": "18px",
+      "appearance": "auto"
+    }
+  ],
+  "phase1": [
+    {
+      "height": 29,
+      "minHeight": "18px",
+      "appearance": "auto"
+    },
+    {
+      "height": 29,
+      "minHeight": "18px",
+      "appearance": "auto"
+    }
+  ],
+  "method": "Same unchanged /transactions DOM and WebKit device; Phase 1 CSS appended last to restore baseline declarations. No source or test expectations modified."
+}

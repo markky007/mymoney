@@ -1,7 +1,7 @@
 "use client";
 import { SectionHead } from "./ui/presentation";
 import { useRef, useState } from "react";
-import { Notice } from "./ui/controls";
+import { Loading, Notice } from "./ui/controls";
 export function ExportPanel() {
   const busy = useRef(false);
   const [pending, setPending] = useState(false),
@@ -37,7 +37,7 @@ export function ExportPanel() {
     }
   }
   return (
-    <section className="surface">
+    <section className="surface export-panel" aria-busy={pending}>
       <SectionHead title="ส่งออกข้อมูล" description="ข้อมูลทุกเดือน · จำนวนเงินเป็นสตางค์ · ยังไม่มีการสำรองอัตโนมัติ" />
       <div className="actions export-actions">
         {[
@@ -49,6 +49,7 @@ export function ExportPanel() {
         ].map(([format, label]) => (
           <button
             key={format}
+            className={format === "json" ? "primary" : undefined}
             disabled={pending}
             onClick={() => void download(format)}
           >
@@ -56,7 +57,7 @@ export function ExportPanel() {
           </button>
         ))}
       </div>
-      {pending && <p role="status">กำลังเตรียมไฟล์…</p>}
+      {pending && <Loading layout="form" label="กำลังเตรียมไฟล์…" />}
       {error && <Notice error>{error}</Notice>}
     </section>
   );

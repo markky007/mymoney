@@ -21,10 +21,10 @@ export class FieldError extends Error {
     super(message);
   }
 }
-export function FieldMessage({ name }: { name: string }) {
+export function FieldMessage({ name, id }: { name: string; id?: string }) {
   const errors = useContext(FieldErrors);
   return errors[name] ? (
-    <small className="negative" id={`field-error-${name}`}>
+    <small className="field-message" id={id ?? `field-error-${name}`}>
       {errors[name]}
     </small>
   ) : null;
@@ -65,18 +65,108 @@ export function EmptyState({
 }) {
   return (
     <div className="empty">
+      <svg className="empty-icon" aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 4h16v16H4zM4 14h5l2 2h2l2-2h5" />
+      </svg>
       <h2>{title}</h2>
       {children && <div className="empty-content">{children}</div>}
     </div>
   );
 }
-export function Loading() {
+export function Loading({ layout = "summary", label = "กำลังโหลดข้อมูล" }: { layout?: "summary" | "month" | "transactions" | "shell" | "form" | "analytics" | "charts" | "settings" | "categories" | "recurring"; label?: string }) {
+  if (layout === "month") return (
+    <div className="loading month-loading month-overview" data-layout="month" role="status" aria-label={label}>
+      <span className="sr-only">{label}</span>
+      <div className="metrics" aria-hidden="true">
+        {[0, 1, 2].map(index => <div className="metric-card" key={index}><i /><i className="skeleton-money" /><i /></div>)}
+      </div>
+      <div className="hero-detail-grid" aria-hidden="true">
+        <div className="surface">
+          <div className="section-head"><i /></div>
+          <div className="income-strip">{[0, 1, 2].map(index => <div key={index}><i /><i className="skeleton-money" /></div>)}</div>
+          <i className="skeleton-flow" />
+          <div className="hero-stats">{[0, 1, 2].map(index => <div key={index}><i /><i className="skeleton-money" /><i /></div>)}</div>
+          <i />
+        </div>
+        <div className="surface">
+          <div className="section-head"><i /></div>
+          {[0, 1, 2, 3, 4].map(index => <div className="skeleton-category-row" key={index}><i className="skeleton-icon" /><i /><i /></div>)}
+        </div>
+      </div>
+      <div className="skeleton-budget-heading" aria-hidden="true"><i /><i /></div>
+      <div className="budget-grid" aria-hidden="true">
+        {[4, 2].map((count, index) => <div className="surface budget-panel" key={index}>
+          <div className="section-head"><i /></div>
+          {Array.from({ length: count }, (_, row) => <div className="budget-row skeleton-budget-row" key={row}>
+            <div className="skeleton-category"><i className="skeleton-icon" /><i /></div>
+            <div className="budget-amount"><i className="skeleton-money" /><i /><i className="progress" /></div>
+            <span><i /><i /></span>
+          </div>)}
+        </div>)}
+      </div>
+      <div className="surface recent-card" aria-hidden="true">
+        <div className="section-head"><i /></div>
+        {[0, 1, 2, 3, 4].map(index => <div className="entry" key={index}>
+          <div className="entry-info"><i /><i /></div>
+          <div className="entry-meta"><i /></div>
+          <i className="amount skeleton-money" />
+          <div className="entry-actions"><i /></div>
+        </div>)}
+      </div>
+    </div>
+  );
+  if (layout === "transactions") return (
+    <div className="loading transactions-loading" data-layout="transactions" role="status" aria-label={label}>
+      <span className="sr-only">{label}</span>
+      <section className="filters" aria-hidden="true">
+        {[0, 1].map(index => <div className="skeleton-filter-field" key={index}><i /><i className="skeleton-filter-control" /></div>)}
+        <i className="skeleton-filter-control" />
+      </section>
+      <section className="list-totals" aria-hidden="true">
+        {[0, 1, 2].map(index => <span key={index}><i /><i className="skeleton-money" /></span>)}
+      </section>
+      <div className="surface transactions-panel" aria-hidden="true">
+        <div className="section-head"><i /></div>
+        {[0, 1, 2, 3, 4].map(index => <div className="entry" key={index}>
+          <div className="entry-info"><i /></div>
+          <div className="entry-meta"><i /></div>
+          <i className="amount skeleton-money" />
+          <div className="entry-actions"><i /></div>
+          {index === 0 && <i className="entry-note" />}
+        </div>)}
+      </div>
+    </div>
+  );
+  if (layout === "analytics" || layout === "charts") return (
+    <div className="loading analytics-loading" data-layout={layout} role="status" aria-label={label}>
+      <span className="sr-only">{label}</span>
+      {layout === "analytics" && <div className="skeleton-controls" aria-hidden="true"><i /><i /><i /></div>}
+      <div className="metrics" aria-hidden="true">{[0, 1, 2].map(index => <div className="metric-card" key={index}><i /><i className="skeleton-money" /><i /></div>)}</div>
+      <div className="chart-grid" aria-hidden="true">{[0, 1, 2, 3].map(index => <section className="surface chart-section" key={index}><div className="section-head"><i /></div><i /><div className="skeleton-chart" /><i className="skeleton-filter-control" /></section>)}</div>
+    </div>
+  );
+  if (layout === "recurring") return (
+    <div className="loading recurring-loading" data-layout={layout} role="status" aria-label={label}>
+      <span className="sr-only">{label}</span>
+      {[0, 1, 2].map(index => <div className="entry" aria-hidden="true" key={index}><div className="entry-info"><i /></div><i className="amount skeleton-money" /><div className="entry-meta"><i /></div><div className="entry-actions"><i /></div></div>)}
+    </div>
+  );
+  if (layout === "settings" || layout === "categories") return (
+    <div className="loading settings-loading" data-layout={layout} role="status" aria-label={label}>
+      <span className="sr-only">{label}</span>
+      <div className="section-tabs" aria-hidden="true"><i /><i /></div>
+      <section className="surface" aria-hidden="true"><div className="section-head"><i /></div>
+        {layout === "categories" ? [0, 1, 2, 3, 4, 5].map(index => <div className="category-row" key={index}><div className="category-heading"><i className="skeleton-filter-control" /><div className="category-info"><i /><i /></div></div><div className="category-actions"><i className="skeleton-filter-control" /><i className="skeleton-filter-control" /></div></div>) : <div className="skeleton-overview"><i /><i className="skeleton-filter-control" /><i /></div>}
+      </section>
+      <section className="surface" aria-hidden="true"><div className="section-head"><i /></div>{[0, 1].map(index => <div className="entry" key={index}><div className="entry-info"><i /></div><i className="amount skeleton-money" /><div className="entry-meta"><i /></div><div className="entry-actions"><i /></div></div>)}</section>
+    </div>
+  );
   return (
-    <div className="loading" role="status" aria-label="กำลังโหลดข้อมูล">
-      <div />
-      <div />
-      <div />
-      <span>กำลังโหลดข้อมูล…</span>
+    <div className="loading" data-layout={layout} role="status" aria-label={label}>
+      <span className="sr-only">{label}</span>
+      <div className="skeleton-controls" aria-hidden="true"><i /><i /><i /></div>
+      <div className="skeleton-overview" aria-hidden="true"><i /><i /><i /></div>
+      <div className="skeleton-content" aria-hidden="true"><i /><i /><i /><i /></div>
     </div>
   );
 }
@@ -109,12 +199,12 @@ export function MoneyInput({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         autoComplete="off"
-        aria-describedby={`${id}-help${errors[name] ? ` field-error-${name}` : ""}`}
+        aria-describedby={`${id}-help${errors[name] ? ` ${id}-error` : ""}`}
       />
       <small id={`${id}-help`}>
         ทศนิยมไม่เกิน 2 ตำแหน่ง · สูงสุด 99,999,999.99 บาท
       </small>
-      <FieldMessage name={name} />
+      <FieldMessage name={name} id={`${id}-error`} />
     </label>
   );
 }

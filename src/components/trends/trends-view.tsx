@@ -153,7 +153,7 @@ export function TrendsView({
           <button onClick={reload}>ลองอีกครั้ง</button>
         </Notice>
       ) : !data ? (
-        <Loading />
+        <Loading layout="charts" />
       ) : (
         <>
           <SectionHead title={title} description={`${rows.length} เดือนในช่วงที่เลือก · จำนวนเงินเป็นบาท`} />

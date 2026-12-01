@@ -1,0 +1,4394 @@
+[
+  {
+    "name": "month",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้เงินเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ตั้งงบเดือนนี้",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "อาหารและเครื่องดื่ม",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ที่พักและสาธารณูปโภค",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดินทาง",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ช้อปปิ้งและพักผ่อน",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ตสิ้นเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ดูรายการทั้งหมด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "transactions",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 48
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "height": 48
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวดอาหารและเครื่องดื่มที่พักและ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ล้างตัวกรอง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "categories",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มหมวด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ อาหารและเครื่องดื่ม",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ที่พักและสาธารณูปโภค",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เดินทาง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ช้อปปิ้งและพักผ่อน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ หมวดสมมติที่ยังไม่มีประวัติ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "expense",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 48
+      }
+    ]
+  },
+  {
+    "name": "portfolio",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 48
+      }
+    ]
+  },
+  {
+    "name": "month",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้เงินเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ตั้งงบเดือนนี้",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "อาหารและเครื่องดื่ม",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ที่พักและสาธารณูปโภค",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดินทาง",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ช้อปปิ้งและพักผ่อน",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ตสิ้นเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ดูรายการทั้งหมด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "transactions",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวดอาหารและเครื่องดื่มที่พักและ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ล้างตัวกรอง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "categories",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มหมวด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ อาหารและเครื่องดื่ม",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ที่พักและสาธารณูปโภค",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เดินทาง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ช้อปปิ้งและพักผ่อน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ หมวดสมมติที่ยังไม่มีประวัติ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "expense",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "portfolio",
+    "theme": "light",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "month",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้เงินเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ตั้งงบเดือนนี้",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "อาหารและเครื่องดื่ม",
+        "height": 64
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ที่พักและสาธารณูปโภค",
+        "height": 64
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดินทาง",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ช้อปปิ้งและพักผ่อน",
+        "height": 64
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ตสิ้นเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ดูรายการทั้งหมด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "transactions",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวดอาหารและเครื่องดื่มที่พักและ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ล้างตัวกรอง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "categories",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มหมวด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ อาหารและเครื่องดื่ม",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ที่พักและสาธารณูปโภค",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เดินทาง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ช้อปปิ้งและพักผ่อน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ หมวดสมมติที่ยังไม่มีประวัติ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "expense",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "portfolio",
+    "theme": "light",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "month",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้เงินเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ตั้งงบเดือนนี้",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "อาหารและเครื่องดื่ม",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ที่พักและสาธารณูปโภค",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดินทาง",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ช้อปปิ้งและพักผ่อน",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ตสิ้นเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ดูรายการทั้งหมด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "transactions",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 48
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "height": 48
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวดอาหารและเครื่องดื่มที่พักและ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ล้างตัวกรอง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "categories",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มหมวด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ อาหารและเครื่องดื่ม",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ที่พักและสาธารณูปโภค",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เดินทาง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ช้อปปิ้งและพักผ่อน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ หมวดสมมติที่ยังไม่มีประวัติ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "expense",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 48
+      }
+    ]
+  },
+  {
+    "name": "portfolio",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 48
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 48
+      }
+    ]
+  },
+  {
+    "name": "month",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้เงินเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ตั้งงบเดือนนี้",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "อาหารและเครื่องดื่ม",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ที่พักและสาธารณูปโภค",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดินทาง",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ช้อปปิ้งและพักผ่อน",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ตสิ้นเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ดูรายการทั้งหมด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "transactions",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวดอาหารและเครื่องดื่มที่พักและ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ล้างตัวกรอง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "categories",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มหมวด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ อาหารและเครื่องดื่ม",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ที่พักและสาธารณูปโภค",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เดินทาง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ช้อปปิ้งและพักผ่อน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ หมวดสมมติที่ยังไม่มีประวัติ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "expense",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "portfolio",
+    "theme": "dark",
+    "width": 768,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "month",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้เงินเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ตั้งงบเดือนนี้",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "อาหารและเครื่องดื่ม",
+        "height": 64
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ที่พักและสาธารณูปโภค",
+        "height": 64
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดินทาง",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ช้อปปิ้งและพักผ่อน",
+        "height": 64
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ตสิ้นเดือน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ดูรายการทั้งหมด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "transactions",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการ",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกประเภทใช้จ่ายเก็บ/ลงทุนรายได้",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวดอาหารและเครื่องดื่มที่พักและ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ล้างตัวกรอง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ อาหารและเครื่องดื่ม 2026-11-20",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ที่พักและสาธารณูปโภค 2026-11-19",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เดินทาง 2026-11-18",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ช้อปปิ้งและพักผ่อน 2026-11-17",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ เงินสำรองฉุกเฉิน 2026-11-16",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ ลงทุนระยะยาว 2026-11-15",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกเงินเดือนเริ่มต้น",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "categories",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ทั่วไป",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "หมวดงบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มหมวด",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ อาหารและเครื่องดื่ม",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ที่พักและสาธารณูปโภค",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เดินทาง",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ช้อปปิ้งและพักผ่อน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ เงินสำรองฉุกเฉิน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ ลงทุนระยะยาว",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "จัดลำดับ หมวดสมมติที่ยังไม่มีประวัติ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไข",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เก็บถาวร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ลบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เพิ่มรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "แก้ไขรายการประจำ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "JSON ทั้งระบบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV รายการ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV งบ",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV พอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "CSV หมวด",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "expense",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "portfolio",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": false,
+    "focus": {
+      "style": "solid",
+      "width": "3px"
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "type": "month",
+        "name": "",
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เดือนปัจจุบัน",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "ภาพรวมค่าใช้จ่าย",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "เงินเก็บและพอร์ต",
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ย้อนหลังสูงสุด 12 เดือนเลือกตามปี",
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)อาหาร",
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "name": "ดูตารางข้อมูล (12 เดือน)",
+        "height": 50
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "height": 46
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": "",
+        "height": 104
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "name": "บันทึกมูลค่าพอร์ต",
+        "height": 44
+      }
+    ]
+  }
+]

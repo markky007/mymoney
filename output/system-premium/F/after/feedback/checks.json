@@ -1,0 +1,174 @@
+[
+  {
+    "state": "entry-validation",
+    "theme": "light",
+    "overflow": false,
+    "targets": [
+      {
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "name": "บันทึกรายการ",
+        "height": 48
+      }
+    ],
+    "checkboxFocus": [],
+    "shared": true
+  },
+  {
+    "state": "onboarding-validation",
+    "theme": "light",
+    "overflow": false,
+    "targets": [
+      {
+        "name": "เริ่มใช้งาน · ตั้งงบภายหลังได้",
+        "height": 48
+      }
+    ],
+    "checkboxFocus": [
+      {
+        "height": 51.59375,
+        "outline": "solid"
+      }
+    ],
+    "shared": true
+  },
+  {
+    "state": "export-error",
+    "theme": "light",
+    "overflow": false,
+    "targets": [
+      {
+        "name": "เข้าสู่ระบบอีกครั้งในแท็บใหม่",
+        "height": 44
+      }
+    ],
+    "checkboxFocus": [],
+    "shared": true
+  },
+  {
+    "state": "recurring-checkbox",
+    "theme": "light",
+    "overflow": false,
+    "targets": [
+      {
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "name": "บันทึกรายการประจำ",
+        "height": 48
+      }
+    ],
+    "checkboxFocus": [
+      {
+        "height": 44,
+        "outline": "solid"
+      }
+    ],
+    "shared": false
+  },
+  {
+    "state": "entry-validation",
+    "theme": "dark",
+    "overflow": false,
+    "targets": [
+      {
+        "name": "ปิด",
+        "height": 44
+      },
+      {
+        "name": "ใช้จ่าย",
+        "height": 44
+      },
+      {
+        "name": "เก็บ/ลงทุน",
+        "height": 44
+      },
+      {
+        "name": "รายได้เสริม",
+        "height": 44
+      },
+      {
+        "name": "ยกเลิก",
+        "height": 48
+      },
+      {
+        "name": "บันทึกรายการ",
+        "height": 48
+      }
+    ],
+    "checkboxFocus": [],
+    "shared": true
+  },
+  {
+    "state": "onboarding-validation",
+    "theme": "dark",
+    "overflow": false,
+    "targets": [
+      {
+        "name": "เริ่มใช้งาน · ตั้งงบภายหลังได้",
+        "height": 48
+      }
+    ],
+    "checkboxFocus": [
+      {
+        "height": 51.59375,
+        "outline": "solid"
+      }
+    ],
+    "shared": true
+  },
+  {
+    "state": "export-error",
+    "theme": "dark",
+    "overflow": false,
+    "targets": [
+      {
+        "name": "เข้าสู่ระบบอีกครั้งในแท็บใหม่",
+        "height": 44
+      }
+    ],
+    "checkboxFocus": [],
+    "shared": true
+  },
+  {
+    "state": "recurring-checkbox",
+    "theme": "dark",
+    "overflow": false,
+    "targets": [
+      {
+        "name": "ยกเลิก",
+        "height": 44
+      },
+      {
+        "name": "บันทึกรายการประจำ",
+        "height": 48
+      }
+    ],
+    "checkboxFocus": [
+      {
+        "height": 44,
+        "outline": "solid"
+      }
+    ],
+    "shared": false
+  }
+]

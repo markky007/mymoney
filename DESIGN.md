@@ -224,8 +224,115 @@ Surface และ dialog โค้ง 16px; controls 8px; tag 6px และ segm
 
 อ้างอิงกฎ responsive ปัจจุบันใน CSS และ `docs/iphone17-verification.md`: viewport-fit=cover พร้อม safe-area สี่ด้านและเปิด zoom ตามปกติ. Mobile surface padding 16px, SectionHead 18px, secondary metric 24px, featured/trends metric 30px. Summary stack เมื่อยอดยาวอย่างน้อย 11 ตัว; จอ ≤374px ใช้เกณฑ์ 10 ตัว; tablet กฎ 12 ตัวคงเดิม. กฎนี้แทนรายละเอียด mobile ก่อนหน้า
 
-ปุ่มแก้เงินเดือนอยู่หัวข้อรายได้. Mobile budget แยกชื่อ/สถานะกับยอด/progress เป็นสองแถว; metadata/actions ของ transaction อยู่แถวร่วมกัน ยกเว้นจอแคบ. Select สูง 48px ใช้ SVG chevron และ native picker. ตารางกราฟเปิด/ซ่อนด้วยปุ่ม aria-expanded/controls ทั้งบนมือถือและ desktop. Export เป็นสองคอลัมน์บนมือถือ. Dialog ติดตาม visualViewport resize/scroll; landscape จอเตี้ยใช้ navigation แนวนอนเป้าสัมผัส 44px
+ปุ่มแก้เงินเดือนอยู่หัวข้อรายได้. Mobile budget แยกชื่อ/สถานะกับยอด/progress เป็นสองแถว; metadata/actions ของ transaction อยู่แถวร่วมกัน ยกเว้นจอแคบ. Select สูง 48px ใช้ CSS chevron จาก token และ native picker. ตารางกราฟเปิด/ซ่อนด้วยปุ่ม aria-expanded/controls ทั้งบนมือถือและ desktop. Export เป็นสองคอลัมน์บนมือถือ. Dialog ติดตาม visualViewport resize/scroll; landscape จอเตี้ยใช้ navigation แนวนอนเป้าสัมผัส 44px
 
 ## แนวโน้ม — ธันวาคม 2026
 
 หน้าแนวโน้มเริ่มช่วงข้อมูลที่ธันวาคม 2026 สรุปยอดก่อนกราฟ ตารางรายละเอียดเปิด–ปิดได้ทุกขนาดหน้าจอ ตัวกรองเรียงคอลัมน์เดียวบนมือถือ กราฟหลักกว้างกว่ากราฟเปรียบเทียบบน desktop โดยใช้ palette และ typography เดิม
+
+
+## Phase 1 approved foundation — 1 December 2026
+
+Scope: existing React shared components and global CSS only. No page markup, financial semantics, data flow, or navigation changes. This section defines the approved token implementation; the existing Thai font, light palette, border-led surfaces, type hierarchy and responsive layout remain authoritative.
+
+### Semantic colors (CSS variables)
+
+Dark mode follows `prefers-color-scheme` only. Declare `color-scheme: light dark`, then `dark` in the dark media query; no manual toggle or persisted preference. Canvas, surface, and muted surface form the depth hierarchy. All authored CSS colors reference variables, including selection, overlay and inverse text. Selects retain native selection behavior with a theme-aware CSS chevron using existing variables.
+
+| Variable | Light | Dark |
+|---|---|---|
+| `--canvas` | #f6f8fb | #0e1726 |
+| `--surface` | #ffffff | #152238 |
+| `--surface-muted` | #eef2f7 | #203149 |
+| `--text` | #172b4d | #edf2fa |
+| `--muted` | #52627a | #b0bfd3 |
+| `--border` | #d8e0ea | #34465f |
+| `--control` | #7c8aa0 | #8193ad |
+| `--primary` | #2458c6 | #91b5ff |
+| `--primary-hover` | #1b45a0 | #b2caff |
+| `--primary-soft` | #eaf0fc | #203658 |
+| `--positive` | #176349 | #77d6ad |
+| `--positive-soft` | #eaf5ef | #183b32 |
+| `--warning` | #805200 | #f3ca78 |
+| `--warning-soft` | #fff4d6 | #41331b |
+| `--negative` | #b22d3c | #ff9ca7 |
+| `--negative-soft` | #fbecef | #432532 |
+| `--on-primary` | #ffffff | #102449 |
+| `--on-primary-muted` | #edf2ff | #102449 |
+| `--danger-fill` | #b22d3c | #b22d3c |
+| `--danger-hover` | #982333 | #982333 |
+| `--on-danger` | #ffffff | #ffffff |
+| `--selection` | #c8d9fc | #304f7b |
+| `--backdrop` | #172b4d66 | #060b14b3 |
+| `--shadow-color` | #172b4d30 | #00000066 |
+| `--chart-remaining` | #a6b7cf | #8193ad |
+
+Normal text, placeholders and status text target ≥4.5:1 against their actual surfaces. Functional control boundaries and focus indicators target ≥3:1. Decorative surface separators (`--border`) are deliberately quiet, do not identify controls, and are exempt from the non-text contrast requirement. Controls use `--control`; selected controls use primary plus a label/state. Income/savings use positive, expense/overspend negative, warning warning, always with text. Filled danger actions use their own fill and inverse foreground so readable status text is never reused as a dark-mode button background.
+
+### Type, spacing, radius, border and elevation tokens
+
+| Tokens | Values / role |
+|---|---|
+| `--text-xs`, `--text-nav`, `--text-sm`, `--text-body` | 12, 13, 14, 16px; metadata, mobile navigation, labels, body |
+| `--text-subtitle`, `--text-title`, `--text-headline-mobile`, `--text-headline` | 18, 20, 24, 28px |
+| `--text-metric-compact`, `--text-metric` | 30, 36px |
+| `--weight-body`, `--weight-label`, `--weight-strong` | 400, 500, 600 |
+| `--leading-body`, `--leading-label`, `--leading-heading`, `--leading-metric` | 1.6, 1.5, 1.4, 1.3 |
+| `--tracking-heading`, `--tracking-metric` | -0.02em, -0.025em |
+| `--space-1` through `--space-10` | 4, 8, 12, 16, 20, 24, 28, 32, 36, 40px |
+| `--space-half`, `--space-1-5` | Existing 2px and 6px detail spacing |
+| `--space-section` | `--space-6` (24px) |
+| `--radius-dot`, `--radius-detail`, `--radius-tag`, `--radius-control`, `--radius-segmented`, `--radius-surface` | 2, 4, 6, 8, 10, 16px |
+| `--border-width`, `--focus-width`, `--focus-offset` | 1px, 3px, 3px |
+| `--shadow-overlay` | 0 16px 64px `--shadow-color`; dialog only; surfaces have no shadow |
+| `--control-height`, `--control-height-mobile` | 44px / 48px |
+| `--opacity-disabled` | 0.6; disabled controls retain their state without hover/active feedback |
+
+All financial numerals use tabular figures, including shared inputs, metrics and definition values. Never truncate amounts. Retain documented breakpoint grids and money-length wrapping.
+
+### States, rhythm and motion
+
+- PageHeader separates title/description from controls; SectionHead wraps actions with the heading; Toolbar aligns field baselines. Existing content and order are preserved.
+- Buttons and inputs use functional borders, visible focus with offset, hover feedback only when enabled, and distinct pressed feedback without moving the layout. Disabled controls use a neutral cursor; no false loading cursor.
+- `--motion-fast`: 120ms for pressed feedback; `--motion-standard`: 180ms for color/background/border; `--ease-out`: ease-out. No entrance animations or chart animation. Reduced motion disables transitions, animations and smooth scrolling.
+- Notice uses a full 1px border, semantic surface and readable text. EmptyState uses a restrained shared icon, title, explanation and existing actions.
+- Extend existing Loading only: `layout="month"`, `"transactions"`, `"shell"`, `"form"` or default `"summary"`. Month reserves hero + budget panels; transactions reserve filters + totals + rows; shell reserves navigation + header + content; form reserves fields. Existing nested form callers get form skeletons from their container without edits. Screen-reader loading status remains available; visible loading uses skeletons only. No shimmer; reduced motion is naturally respected.
+- Native dialog behavior, focus management, visualViewport handling, dirty confirmation and mutation behavior remain unchanged. Shared dialog header/actions receive consistent spacing and semantic surfaces.
+
+Browser theme-color metadata is omitted: CSS variables cannot be resolved in the HTML meta color value, and a fixed light value conflicts with automatic dark mode.
+
+
+## Batch 1 dashboard pilot — approved
+
+The hero now conforms to the existing system: remaining expense budget/overspend first, spending second, savings/investment third, followed by salary/extra income and a separate income-remaining explanation. Existing financial fields/calculations are preserved. The 24px hero radius, gradient, oversized income type and visible promotional heading are removed; no visual exceptions or new tokens are retained. Existing SectionHead and MetricCard supply the hierarchy. The accessible region name “ทุกบาท มีภาพรวม” is preserved by explicit user decision, without displaying that promotional heading. Future recurring amounts included in totals remain visible with count and amount. Budget rows, icons and recent transactions follow the approved rollout.
+
+
+## Batch 1 approved dashboard rollout
+
+Uses existing tokens only. Budget rows emphasize recorded amounts at the title size, with plan/remaining at label size; overspend retains explicit เกินงบ text. Row minimum height follows two control heights plus section spacing, expanding for wrapped Thai names. Category SVGs keep existing mapping, paths and stroke, with shared 32px neutral containers and 20px artwork. Recent entries use aligned category/amount and date/type/action tracks inside the month view only; note text is quieter, income/expense/savings retain visible type labels. All month monetary text inherits tabular numerals. Existing SectionHead, EmptyState and Notice are used throughout. Month loading mirrors three metrics, income/category panels, representative four expense/two saving rows and five recent placeholders (the existing recent-entry cap). Actual category counts/content may change loaded height. No new token, financial rule or wrapper component is introduced.
+
+
+## Batch 2 transactions pilot — approved
+
+Existing shared select styles now apply appearance:none and explicit control-height tokens so WebKit honors 44px/48px targets. The CSS chevron is functional geometry using the existing muted color, spacing and size variables; native selection behavior is retained. Existing Toolbar stacks filters full-width on mobile. No new tokens or wrappers.
+
+The existing TransactionList owns one category/amount track and one date/type/action track, with a full-width quieter note below; dates use semantic time markup. Separators remain per row instead of adding grouping calculations. The same shared rows keep dashboard recent entries consistent. Amounts remain tabular/right-aligned, and type text distinguishes income, expense and savings. The existing Loading transactions variant mirrors the Toolbar, totals and five representative rows. Empty, filtered-empty and error states keep existing shared components and recovery behavior. Settings categories and RecurringPanel displays now reuse this approved pattern, including SectionHead; the recurring editor uses the shared form treatment below.
+
+## Remaining premium rollout: dialog presentation rule
+
+While a native dialog is open, CSS locks document scrolling; the dialog retains its own scroll region. All dialog headers and primary-action rows remain reachable with sticky positioning using existing surface/border/spacing/focus tokens and safe-area insets. Native showModal, focus trap/return, Esc handling, backdrop non-dismissal, visualViewport handling, dirty checks and mutations are preserved. No new tokens are required. This rule makes the user's existing scroll-lock and action-reachability requirements explicit.
+
+## Form measure token
+
+`--width-form: 560px` names the existing settings/form width already used in the app. Form editors and form skeletons share this measure; it introduces no new visual size, palette, radius or behavior. This token replaces repeated width literals in form presentation only.
+
+
+## Completed premium surfaces — 1 December 2026
+
+The approved dashboard/list patterns now cover settings categories and recurring displays; shared SectionHead owns their headings. Forms keep the existing validation/submission behavior, use the shared form measure and adjacent help/error presentation. JSON backup is the primary export action; CSV formats remain secondary.
+
+Analytics preserves all calculations and exact tables. Comparison series use hollow/dashed marks as well as token colors and labels; existing transparent 44px hit areas cover both line and bar points. Chart/table scrolling is contained on narrow screens.
+
+Existing Loading now provides matching month, transaction, analytics/chart, settings/category, recurring and form/shell variants. Empty and error families use EmptyState and Notice; snapshot/chart statuses also use Notice. Onboarding uses SectionHead and a semantic optional-category fieldset with native checkmarks and ≥44px label targets. All monetary text inherits tabular numerals.
+
+Invalid borders remain negative through hover/focus while the existing 3px focus ring stays visible. Recovery links have ≥44px targets; checkbox focus frames the associated label. Inline money-error descriptions use each input's existing unique ID, without changing field keys or validation. Existing motion tokens, disabled opacity and prefers-reduced-motion rules remain authoritative. Native dialog lifecycle hooks, business handlers, APIs, routes, store behavior, data flow and financial/chart calculations are unchanged.
