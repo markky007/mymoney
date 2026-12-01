@@ -1,0 +1,199 @@
+
+> mymoney@0.1.0 test:browser
+> playwright test
+
+[WebServer] (node:36501) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36501) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:36605) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/access.spec.ts:3:1 › unauthenticated page and data requests fail closed (40ms)
+  ✓  2 tests/browser/month-hero.spec.ts:4:1 › monthly hero reflects income, deficit, zero income and category navigation (1.0s)
+  ✓  3 tests/browser/month-hero.spec.ts:52:1 › monthly hero groups categories after the five largest (143ms)
+  ✘  4 tests/browser/mvp.spec.ts:4:1 › MVP through compiled Worker: setup, budget, entries, history, failures, and responsive layouts (8.2s)
+(node:37238) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 tests/browser/mvp.spec.ts:296:1 › zero salary, long Thai labels, Unicode notes, 200% zoom, keyboard and short viewport (5.3s)
+(node:37545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 tests/browser/phase2.spec.ts:4:1 › Phase 2 settings, protected download, recurring actual and snapshot on mobile/desktop (5.4s)
+(node:37986) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  7 tests/browser/phase3.spec.ts:3:1 › Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and responsive tables (5.2s)
+(node:38361) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  8 tests/browser/ui-layout.spec.ts:6:1 › shared UI: balanced layout, responsive pages, full amounts and empty states (4.3s)
+(node:38625) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  9 tests/browser/iphone17.spec.ts:7:1 › iPhone 17 Safari: portrait, landscape, touch, tables and short form viewport (10.7s)
+
+
+  1) tests/browser/iphone17.spec.ts:7:1 › iPhone 17 Safari: portrait, landscape, touch, tables and short form viewport 
+
+    TimeoutError: locator.boundingBox: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('.metrics .metric-card').nth(1)
+
+
+      47 |         for (const amount of await metrics.locator(":scope > strong").all()) expect((await amount.boundingBox())!.height).toBeLessThan(50);
+      48 |         if (orientation === "portrait") {
+    > 49 |           const a = await metrics.nth(1).boundingBox(), b = await metrics.nth(2).boundingBox();
+         |                                          ^
+      50 |           expect(a!.y).toBe(b!.y);
+      51 |           expect((await metrics.last().boundingBox())!.y + (await metrics.last().boundingBox())!.height).toBeLessThan(600);
+      52 |         }
+        at /private/tmp/mymoney-foundation-baseline-l1jdhnn6/tests/browser/iphone17.spec.ts:49:42
+
+    Error Context: test-results/iphone17-iPhone-17-Safari--a5626-les-and-short-form-viewport/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/iphone17-iPhone-17-Safari--a5626-les-and-short-form-viewport/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/iphone17-iPhone-17-Safari--a5626-les-and-short-form-viewport/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/mvp.spec.ts:4:1 › MVP through compiled Worker: setup, budget, entries, history, failures, and responsive layouts 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.metrics')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.metrics') with timeout 5000ms
+      - waiting for locator('.metrics')
+
+
+      228 |   ).toHaveCount(3);
+      229 |   await page.getByRole("link", { name: "เดือนนี้", exact: true }).click();
+    > 230 |   await expect(page.locator(".metrics")).toBeVisible();
+          |                                          ^
+      231 |   await mkdir("docs/evidence/phase-1", { recursive: true });
+      232 |   for (const width of [320, 360, 390, 768, 1024, 1440]) {
+      233 |     await page.setViewportSize({ width, height: 900 });
+        at /private/tmp/mymoney-foundation-baseline-l1jdhnn6/tests/browser/mvp.spec.ts:230:42
+
+    Error Context: test-results/mvp-MVP-through-compiled-W-fca75-ures-and-responsive-layouts/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/mvp-MVP-through-compiled-W-fca75-ures-and-responsive-layouts/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/mvp-MVP-through-compiled-W-fca75-ures-and-responsive-layouts/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/browser/mvp.spec.ts:296:1 › zero salary, long Thai labels, Unicode notes, 200% zoom, keyboard and short viewport 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.income-strip')
+    Expected substring: "฿0.00"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('.income-strip') with timeout 5000ms
+      - waiting for locator('.income-strip')
+
+
+      322 |     );
+      323 |   await page.goto("/month?month=2028-01");
+    > 324 |   await expect(page.locator(".income-strip")).toContainText("฿0.00");
+          |                                               ^
+      325 |   await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).click();
+      326 |   const dialog = page.getByRole("dialog");
+      327 |   await dialog.getByRole("textbox", { name: /จำนวนเงิน/ }).fill("0.001");
+        at /private/tmp/mymoney-foundation-baseline-l1jdhnn6/tests/browser/mvp.spec.ts:324:47
+
+    Error Context: test-results/mvp-zero-salary-long-Thai--ab657-keyboard-and-short-viewport/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/mvp-zero-salary-long-Thai--ab657-keyboard-and-short-viewport/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/mvp-zero-salary-long-Thai--ab657-keyboard-and-short-viewport/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/browser/phase2.spec.ts:4:1 › Phase 2 settings, protected download, recurring actual and snapshot on mobile/desktop 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/ยอดจริงรวมรายการประจำในอนาคต/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/ยอดจริงรวมรายการประจำในอนาคต/) with timeout 5000ms
+      - waiting for getByText(/ยอดจริงรวมรายการประจำในอนาคต/)
+
+
+      47 |   await write(`/months/${template.effective_month}/prepare`, {});
+      48 |   await page.goto(`/month?month=${template.effective_month}`);
+    > 49 |   await expect(page.getByText(/ยอดจริงรวมรายการประจำในอนาคต/)).toBeVisible();
+         |                                                                ^
+      50 |   await expect(
+      51 |     page.getByText("รายการประจำ · อนาคต (รวมในยอดจริงแล้ว)"),
+      52 |   ).toBeVisible();
+        at /private/tmp/mymoney-foundation-baseline-l1jdhnn6/tests/browser/phase2.spec.ts:49:64
+
+    Error Context: test-results/phase2-Phase-2-settings-pr-b1ec4--snapshot-on-mobile-desktop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/phase2-Phase-2-settings-pr-b1ec4--snapshot-on-mobile-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/phase2-Phase-2-settings-pr-b1ec4--snapshot-on-mobile-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests/browser/phase3.spec.ts:3:1 › Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and responsive tables 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'มกราคม–ธันวาคม 2040' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'มกราคม–ธันวาคม 2040' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'มกราคม–ธันวาคม 2040' })
+
+
+       8 |   await expect(
+       9 |     page.getByRole("heading", { name: "มกราคม–ธันวาคม 2040" }),
+    > 10 |   ).toBeVisible();
+         |     ^
+      11 |   await expect(
+      12 |     page.getByRole("heading", { name: "ยังไม่มีข้อมูลในช่วงนี้" }),
+      13 |   ).toBeVisible();
+        at /private/tmp/mymoney-foundation-baseline-l1jdhnn6/tests/browser/phase3.spec.ts:10:5
+
+    Error Context: test-results/phase3-Phase-3-trends-touc-57e0d-fresh-and-responsive-tables/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/phase3-Phase-3-trends-touc-57e0d-fresh-and-responsive-tables/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/phase3-Phase-3-trends-touc-57e0d-fresh-and-responsive-tables/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    tests/browser/iphone17.spec.ts:7:1 › iPhone 17 Safari: portrait, landscape, touch, tables and short form viewport 
+    tests/browser/mvp.spec.ts:4:1 › MVP through compiled Worker: setup, budget, entries, history, failures, and responsive layouts 
+    tests/browser/mvp.spec.ts:296:1 › zero salary, long Thai labels, Unicode notes, 200% zoom, keyboard and short viewport 
+    tests/browser/phase2.spec.ts:4:1 › Phase 2 settings, protected download, recurring actual and snapshot on mobile/desktop 
+    tests/browser/phase3.spec.ts:3:1 › Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and responsive tables 
+  4 passed (43.8s)

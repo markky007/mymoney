@@ -1,0 +1,812 @@
+[
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "text",
+    "bg": "canvas",
+    "ratio": 13.25,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "muted",
+    "bg": "canvas",
+    "ratio": 5.83,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "primary",
+    "bg": "canvas",
+    "ratio": 6.01,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "positive",
+    "bg": "canvas",
+    "ratio": 6.77,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "negative",
+    "bg": "canvas",
+    "ratio": 5.92,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "warning",
+    "bg": "canvas",
+    "ratio": 6.32,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "text",
+    "bg": "surface",
+    "ratio": 14.1,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "muted",
+    "bg": "surface",
+    "ratio": 6.2,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "primary",
+    "bg": "surface",
+    "ratio": 6.39,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "positive",
+    "bg": "surface",
+    "ratio": 7.2,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "negative",
+    "bg": "surface",
+    "ratio": 6.3,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "warning",
+    "bg": "surface",
+    "ratio": 6.72,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "text",
+    "bg": "surface-muted",
+    "ratio": 12.54,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "muted",
+    "bg": "surface-muted",
+    "ratio": 5.52,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "primary",
+    "bg": "surface-muted",
+    "ratio": 5.68,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "positive",
+    "bg": "surface-muted",
+    "ratio": 6.4,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "negative",
+    "bg": "surface-muted",
+    "ratio": 5.6,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "text/status",
+    "fg": "warning",
+    "bg": "surface-muted",
+    "ratio": 5.98,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "semantic soft text",
+    "fg": "primary",
+    "bg": "primary-soft",
+    "ratio": 5.59,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "body on soft",
+    "fg": "text",
+    "bg": "primary-soft",
+    "ratio": 12.33,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "secondary on soft",
+    "fg": "muted",
+    "bg": "primary-soft",
+    "ratio": 5.42,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "semantic soft text",
+    "fg": "positive",
+    "bg": "positive-soft",
+    "ratio": 6.45,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "body on soft",
+    "fg": "text",
+    "bg": "positive-soft",
+    "ratio": 12.63,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "secondary on soft",
+    "fg": "muted",
+    "bg": "positive-soft",
+    "ratio": 5.55,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "semantic soft text",
+    "fg": "negative",
+    "bg": "negative-soft",
+    "ratio": 5.5,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "body on soft",
+    "fg": "text",
+    "bg": "negative-soft",
+    "ratio": 12.32,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "secondary on soft",
+    "fg": "muted",
+    "bg": "negative-soft",
+    "ratio": 5.42,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "semantic soft text",
+    "fg": "warning",
+    "bg": "warning-soft",
+    "ratio": 6.13,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "body on soft",
+    "fg": "text",
+    "bg": "warning-soft",
+    "ratio": 12.87,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "secondary on soft",
+    "fg": "muted",
+    "bg": "warning-soft",
+    "ratio": 5.66,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "functional boundary",
+    "fg": "control",
+    "bg": "surface",
+    "ratio": 3.5,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "focus",
+    "fg": "primary",
+    "bg": "surface",
+    "ratio": 6.39,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "functional boundary",
+    "fg": "control",
+    "bg": "canvas",
+    "ratio": 3.29,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "focus",
+    "fg": "primary",
+    "bg": "canvas",
+    "ratio": 6.01,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "functional boundary",
+    "fg": "control",
+    "bg": "surface-muted",
+    "ratio": 3.11,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "focus",
+    "fg": "primary",
+    "bg": "surface-muted",
+    "ratio": 5.68,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "filled primary text",
+    "fg": "on-primary",
+    "bg": "primary",
+    "ratio": 6.39,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "filled primary text",
+    "fg": "on-primary-muted",
+    "bg": "primary",
+    "ratio": 5.7,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "filled primary text",
+    "fg": "on-primary",
+    "bg": "primary-hover",
+    "ratio": 8.73,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "filled primary text",
+    "fg": "on-primary-muted",
+    "bg": "primary-hover",
+    "ratio": 7.79,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "filled danger text",
+    "fg": "on-danger",
+    "bg": "danger-fill",
+    "ratio": 6.3,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "filled danger text",
+    "fg": "on-danger",
+    "bg": "danger-hover",
+    "ratio": 8.01,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "selection",
+    "fg": "text",
+    "bg": "selection",
+    "ratio": 9.93,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "decorative separator (exempt)",
+    "fg": "border",
+    "bg": "canvas",
+    "ratio": 1.25,
+    "min": 1,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "name": "decorative separator (exempt)",
+    "fg": "border",
+    "bg": "surface",
+    "ratio": 1.33,
+    "min": 1,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "text",
+    "bg": "canvas",
+    "ratio": 15.98,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "muted",
+    "bg": "canvas",
+    "ratio": 9.61,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "primary",
+    "bg": "canvas",
+    "ratio": 8.77,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "positive",
+    "bg": "canvas",
+    "ratio": 10.27,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "negative",
+    "bg": "canvas",
+    "ratio": 9.04,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "warning",
+    "bg": "canvas",
+    "ratio": 11.57,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "text",
+    "bg": "surface",
+    "ratio": 14.18,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "muted",
+    "bg": "surface",
+    "ratio": 8.53,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "primary",
+    "bg": "surface",
+    "ratio": 7.78,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "positive",
+    "bg": "surface",
+    "ratio": 9.11,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "negative",
+    "bg": "surface",
+    "ratio": 8.02,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "warning",
+    "bg": "surface",
+    "ratio": 10.27,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "text",
+    "bg": "surface-muted",
+    "ratio": 11.7,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "muted",
+    "bg": "surface-muted",
+    "ratio": 7.04,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "primary",
+    "bg": "surface-muted",
+    "ratio": 6.42,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "positive",
+    "bg": "surface-muted",
+    "ratio": 7.52,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "negative",
+    "bg": "surface-muted",
+    "ratio": 6.62,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "text/status",
+    "fg": "warning",
+    "bg": "surface-muted",
+    "ratio": 8.47,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "semantic soft text",
+    "fg": "primary",
+    "bg": "primary-soft",
+    "ratio": 5.93,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "body on soft",
+    "fg": "text",
+    "bg": "primary-soft",
+    "ratio": 10.8,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "secondary on soft",
+    "fg": "muted",
+    "bg": "primary-soft",
+    "ratio": 6.5,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "semantic soft text",
+    "fg": "positive",
+    "bg": "positive-soft",
+    "ratio": 7.02,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "body on soft",
+    "fg": "text",
+    "bg": "positive-soft",
+    "ratio": 10.92,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "secondary on soft",
+    "fg": "muted",
+    "bg": "positive-soft",
+    "ratio": 6.57,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "semantic soft text",
+    "fg": "negative",
+    "bg": "negative-soft",
+    "ratio": 6.82,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "body on soft",
+    "fg": "text",
+    "bg": "negative-soft",
+    "ratio": 12.06,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "secondary on soft",
+    "fg": "muted",
+    "bg": "negative-soft",
+    "ratio": 7.25,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "semantic soft text",
+    "fg": "warning",
+    "bg": "warning-soft",
+    "ratio": 7.89,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "body on soft",
+    "fg": "text",
+    "bg": "warning-soft",
+    "ratio": 10.9,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "secondary on soft",
+    "fg": "muted",
+    "bg": "warning-soft",
+    "ratio": 6.56,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "functional boundary",
+    "fg": "control",
+    "bg": "surface",
+    "ratio": 5.09,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "focus",
+    "fg": "primary",
+    "bg": "surface",
+    "ratio": 7.78,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "functional boundary",
+    "fg": "control",
+    "bg": "canvas",
+    "ratio": 5.74,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "focus",
+    "fg": "primary",
+    "bg": "canvas",
+    "ratio": 8.77,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "functional boundary",
+    "fg": "control",
+    "bg": "surface-muted",
+    "ratio": 4.2,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "focus",
+    "fg": "primary",
+    "bg": "surface-muted",
+    "ratio": 6.42,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "filled primary text",
+    "fg": "on-primary",
+    "bg": "primary",
+    "ratio": 7.48,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "filled primary text",
+    "fg": "on-primary-muted",
+    "bg": "primary",
+    "ratio": 7.48,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "filled primary text",
+    "fg": "on-primary",
+    "bg": "primary-hover",
+    "ratio": 9.33,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "filled primary text",
+    "fg": "on-primary-muted",
+    "bg": "primary-hover",
+    "ratio": 9.33,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "filled danger text",
+    "fg": "on-danger",
+    "bg": "danger-fill",
+    "ratio": 6.3,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "filled danger text",
+    "fg": "on-danger",
+    "bg": "danger-hover",
+    "ratio": 8.01,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "selection",
+    "fg": "text",
+    "bg": "selection",
+    "ratio": 7.38,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "decorative separator (exempt)",
+    "fg": "border",
+    "bg": "canvas",
+    "ratio": 1.87,
+    "min": 1,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "name": "decorative separator (exempt)",
+    "fg": "border",
+    "bg": "surface",
+    "ratio": 1.66,
+    "min": 1,
+    "pass": true
+  }
+]

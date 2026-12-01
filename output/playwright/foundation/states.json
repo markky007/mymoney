@@ -1,0 +1,60 @@
+[
+  {
+    "theme": "light",
+    "route": "month",
+    "loadingLayout": "month",
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "route": "transactions",
+    "loadingLayout": "transactions",
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "focus": {
+      "width": "3px",
+      "style": "solid",
+      "offset": "3px"
+    }
+  },
+  {
+    "theme": "light",
+    "invalid": "true",
+    "tabular": "tabular-nums"
+  },
+  {
+    "theme": "light",
+    "reducedMotion": "0s"
+  },
+  {
+    "theme": "dark",
+    "route": "month",
+    "loadingLayout": "month",
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "route": "transactions",
+    "loadingLayout": "transactions",
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "focus": {
+      "width": "3px",
+      "style": "solid",
+      "offset": "3px"
+    }
+  },
+  {
+    "theme": "dark",
+    "invalid": "true",
+    "tabular": "tabular-nums"
+  },
+  {
+    "theme": "dark",
+    "reducedMotion": "0s"
+  }
+]
