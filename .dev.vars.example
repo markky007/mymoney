@@ -1,4 +1,3 @@
-ACCESS_TEAM_DOMAIN="https://your-team.cloudflareaccess.com"
-ACCESS_AUDIENCE="replace-with-application-aud"
-ACCESS_ALLOWED_EMAIL="owner@example.invalid"
+AUTH_PASSWORD="replace-with-a-strong-password"
+SESSION_SECRET="replace-with-at-least-32-random-characters"
 APP_ORIGIN="http://127.0.0.1:3000"

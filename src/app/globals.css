@@ -805,6 +805,34 @@ input[type="checkbox"] { flex-shrink: 0; margin: 0; }
   .analytics-loading .metrics { grid-template-columns: minmax(0, 1fr); }
 }
 
+.login-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background:
+    radial-gradient(circle at top, var(--primary-soft), transparent 55%),
+    var(--canvas);
+}
+.login-card {
+  width: min(100%, var(--width-form));
+  margin: 0;
+}
+.login-card h1 {
+  font-size: var(--text-headline);
+  letter-spacing: var(--tracking-heading);
+}
+.login-card > p {
+  margin-top: var(--space-2);
+  color: var(--muted);
+}
+.login-card .actions {
+  justify-content: stretch;
+}
+.login-card .actions button {
+  width: 100%;
+}
+
 /* Final states retain the established visual language and motion tokens. */
 form :is(input, select, textarea)[aria-invalid="true"]:is(:hover, :focus-visible) { border-color: var(--negative); }
 .notice a { display: inline-flex; align-items: center; min-height: var(--control-height); }

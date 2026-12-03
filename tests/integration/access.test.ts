@@ -1,97 +1,81 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
-  createLocalJWKSet,
-  exportJWK,
-  generateKeyPair,
-  SignJWT,
-  type JWTVerifyGetKey,
-} from "jose";
-import { accessConfig, verifyAccess, authorizeAccess, requestOrigin } from "../../src/lib/server/access";
+  SESSION_COOKIE,
+  authorizeAccess,
+  createSessionToken,
+  isPublicPath,
+  passwordMatches,
+  requestOrigin,
+  safeNextPath,
+  sessionSecrets,
+  verifySession,
+} from "../../src/lib/server/access";
 import { requireSameOrigin } from "../../src/lib/server/guard";
 
-const config = {
-  issuer: "https://test.cloudflareaccess.com",
-  audience: "test-aud",
-  email: "owner@example.invalid",
-};
-let keys: JWTVerifyGetKey;
-let privateKey: CryptoKey;
-beforeAll(async () => {
-  const pair = await generateKeyPair("RS256");
-  privateKey = pair.privateKey;
-  keys = createLocalJWKSet({
-    keys: [{ ...(await exportJWK(pair.publicKey)), kid: "test", alg: "RS256" }],
-  });
-});
-async function token(overrides = {}) {
-  return new SignJWT({ email: config.email, ...overrides })
-    .setProtectedHeader({ alg: "RS256", kid: "test" })
-    .setIssuer(config.issuer)
-    .setAudience(config.audience)
-    .setSubject("synthetic-owner")
-    .setIssuedAt()
-    .setExpirationTime("5m")
-    .sign(privateKey);
-}
+const secret = "test-session-secret-at-least-32-chars";
+const password = "owner-password";
+const env = {
+  AUTH_PASSWORD: password,
+  SESSION_SECRET: secret,
+  APP_ORIGIN: "https://app.invalid",
+} as CloudflareEnv;
 
-describe("Access", () => {
-  it("allows the single configured identity", async () => {
-    expect((await verifyAccess(await token(), config, keys)).subject).toBe(
-      "synthetic-owner",
-    );
+describe("session auth", () => {
+  it("allows a valid owner session cookie", async () => {
+    const token = await createSessionToken(secret);
+    const headers = new Headers({
+      cookie: `${SESSION_COOKIE}=${encodeURIComponent(token)}`,
+    });
+    expect((await authorizeAccess(headers, env)).subject).toBe("owner");
   });
-  it("rejects absent, forged and foreign identity tokens", async () => {
-    await expect(verifyAccess(null, config, keys)).rejects.toThrow();
-    await expect(verifyAccess("forged", config, keys)).rejects.toThrow();
+
+  it("rejects absent, forged and expired sessions", async () => {
+    await expect(verifySession(null, secret)).rejects.toThrow();
+    await expect(verifySession("forged", secret)).rejects.toThrow();
     await expect(
-      verifyAccess(
-        await token({ email: "other@example.invalid" }),
-        config,
-        keys,
+      authorizeAccess(new Headers(), env),
+    ).rejects.toThrow();
+    await expect(
+      authorizeAccess(
+        new Headers({ cookie: `${SESSION_COOKIE}=forged` }),
+        env,
       ),
     ).rejects.toThrow();
   });
-  it("checks issuer, audience, expiry and signature", async () => {
-    await expect(
-      verifyAccess(
-        await token(),
-        { ...config, issuer: "https://other.cloudflareaccess.com" },
-        keys,
-      ),
-    ).rejects.toThrow();
-    await expect(
-      verifyAccess(await token(), { ...config, audience: "wrong" }, keys),
-    ).rejects.toThrow();
-    const expired = await new SignJWT({ email: config.email })
-      .setProtectedHeader({ alg: "RS256", kid: "test" })
-      .setIssuer(config.issuer)
-      .setAudience(config.audience)
-      .setSubject("test")
-      .setIssuedAt()
-      .setExpirationTime(1)
-      .sign(privateKey);
-    await expect(verifyAccess(expired, config, keys)).rejects.toThrow();
-    const other = await generateKeyPair("RS256");
-    const forged = await new SignJWT({ email: config.email })
-      .setProtectedHeader({ alg: "RS256", kid: "test" })
-      .setIssuer(config.issuer)
-      .setAudience(config.audience)
-      .setSubject("test")
-      .setIssuedAt()
-      .setExpirationTime("5m")
-      .sign(other.privateKey);
-    await expect(verifyAccess(forged, config, keys)).rejects.toThrow();
+
+  it("compares passwords in a timing-safe way", async () => {
+    expect(await passwordMatches(password, password)).toBe(true);
+    expect(await passwordMatches("wrong", password)).toBe(false);
   });
+
   it("fails closed with invalid environment", () => {
-    expect(() => accessConfig({})).toThrow();
+    expect(() => sessionSecrets({} as CloudflareEnv)).toThrow();
     expect(() =>
-      accessConfig({
-        ACCESS_TEAM_DOMAIN: "https://evil.invalid",
-        ACCESS_AUDIENCE: "x",
-        ACCESS_ALLOWED_EMAIL: "x",
-      }),
+      sessionSecrets({
+        AUTH_PASSWORD: "x",
+        SESSION_SECRET: "too-short",
+      } as CloudflareEnv),
     ).toThrow();
   });
+
+  it("exposes only the public auth and static paths", () => {
+    expect(isPublicPath("/login")).toBe(true);
+    expect(isPublicPath("/api/auth/login")).toBe(true);
+    expect(isPublicPath("/api/auth/logout")).toBe(true);
+    expect(isPublicPath("/_next/static/chunk.js")).toBe(true);
+    expect(isPublicPath("/")).toBe(false);
+    expect(isPublicPath("/api/health")).toBe(false);
+    expect(isPublicPath("/_next/image")).toBe(false);
+  });
+
+  it("keeps login redirects on-site", () => {
+    expect(safeNextPath("/month")).toBe("/month");
+    expect(safeNextPath("//evil.invalid")).toBe("/");
+    expect(safeNextPath("https://evil.invalid")).toBe("/");
+    expect(safeNextPath("/login")).toBe("/");
+    expect(safeNextPath("/api/health")).toBe("/");
+  });
+
   it("requires explicit origin and JSON on mutations", () => {
     const request = (origin: string) =>
       new Request("https://app.invalid/api", {
@@ -104,39 +88,8 @@ describe("Access", () => {
     expect(() =>
       requireSameOrigin(request("https://app.invalid"), "https://app.invalid"),
     ).not.toThrow();
-  });
-});
-
-
-describe("local development access", () => {
-  afterEach(() => vi.unstubAllEnvs());
-  const env = {} as CloudflareEnv;
-  const localHeaders = () => new Headers({ host: "127.0.0.1:3000" });
-  it("allows explicitly enabled loopback development and uses its mutation origin", async () => {
-    vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("LOCAL_DEV_AUTH", "1");
-    expect((await authorizeAccess(localHeaders(), env)).subject).toBe("local-development");
-    const request = new Request("http://127.0.0.1:3000/api/settings", {
-      method: "PUT",
-      headers: { host: "127.0.0.1:3000", origin: "http://127.0.0.1:3000", "content-type": "application/json" },
-    });
-    expect(() => requireSameOrigin(request, requestOrigin(request, "https://tunnel.invalid"))).not.toThrow();
-    request.headers.set("origin", "https://evil.invalid");
-    expect(() => requireSameOrigin(request, requestOrigin(request))).toThrow();
-  });
-  it("rejects disabled mode, production, public hosts and tunnel headers", async () => {
-    vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("LOCAL_DEV_AUTH", "0");
-    await expect(authorizeAccess(localHeaders(), env)).rejects.toThrow();
-    vi.stubEnv("LOCAL_DEV_AUTH", "1");
-    vi.stubEnv("NODE_ENV", "production");
-    await expect(authorizeAccess(localHeaders(), env)).rejects.toThrow();
-    vi.stubEnv("NODE_ENV", "development");
-    await expect(authorizeAccess(new Headers({ host: "dev.example.com" }), env)).rejects.toThrow();
-    for (const name of ["forwarded", "x-forwarded-host", "cf-connecting-ip", "cf-ray", "cf-access-jwt-assertion"]) {
-      const headers = localHeaders();
-      headers.set(name, "external");
-      await expect(authorizeAccess(headers, env)).rejects.toThrow();
-    }
+    expect(requestOrigin(request("https://app.invalid"), "https://app.invalid")).toBe(
+      "https://app.invalid",
+    );
   });
 });

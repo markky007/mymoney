@@ -8,7 +8,6 @@
   },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
-    "dev:local": "LOCAL_DEV_AUTH=1 next dev --hostname 127.0.0.1",
     "build": "next build --webpack",
     "build:worker": "opennextjs-cloudflare build",
     "preview": "opennextjs-cloudflare preview --ip 127.0.0.1",

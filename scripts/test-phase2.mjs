@@ -17,7 +17,7 @@ export async function testPhase2(runtime, token) {
       {
         method,
         headers: {
-          "Cf-Access-Jwt-Assertion": token,
+          cookie: `mymoney_session=${encodeURIComponent(token)}`,
           Origin: "https://app.invalid",
           "Content-Type": "application/json",
           "Idempotency-Key": mutationKey,
@@ -277,7 +277,7 @@ export async function testPhase2(runtime, token) {
     checks++;
     const response = await runtime.dispatchFetch(
       `https://app.invalid/api/export?format=${format}`,
-      { headers: { "Cf-Access-Jwt-Assertion": token } },
+      { headers: { cookie: `mymoney_session=${encodeURIComponent(token)}` } },
     );
     assert.equal(response.status, 200);
     assert.match(response.headers.get("content-disposition"), /mymoney-/);
@@ -312,7 +312,7 @@ export async function testPhase2(runtime, token) {
       );
       assert.doesNotMatch(
         JSON.stringify(backup),
-        /Cf-Access-Jwt|ACCESS_ALLOWED|privateKey/,
+        /mymoney_session|AUTH_PASSWORD|SESSION_SECRET|privateKey/,
       );
     } else {
       const csv = await response.text();

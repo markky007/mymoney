@@ -47,7 +47,7 @@ export function Notice({
         typeof children === "string" &&
         children.includes("เข้าสู่ระบบ") && (
           <p>
-            <a href="/month" target="_blank" rel="noreferrer">
+            <a href="/login" target="_blank" rel="noreferrer">
               เข้าสู่ระบบอีกครั้งในแท็บใหม่
             </a>{" "}
             แล้วกลับมาลองบันทึกต่อ

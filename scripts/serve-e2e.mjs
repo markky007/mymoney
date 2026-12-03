@@ -1,15 +1,12 @@
-// Test-only proxy: signs synthetic identities outside the application and serves compiled Worker assets.
+// Test-only proxy: signs synthetic sessions outside the application and serves compiled Worker assets.
 import { createServer } from "node:http";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
-import { exportJWK, generateKeyPair, SignJWT } from "jose";
-const origin = "http://127.0.0.1:3100",
-  issuer = "https://test.cloudflareaccess.com";
-const { publicKey, privateKey } = await generateKeyPair("RS256");
-const jwks = {
-  keys: [{ ...(await exportJWK(publicKey)), kid: "e2e", alg: "RS256" }],
-};
+import { SignJWT } from "jose";
+
+const origin = "http://127.0.0.1:3100";
+const sessionSecret = "e2e-session-secret-at-least-32-chars!!";
 const assetRoot = resolve(".open-next/assets");
 const types = {
   ".js": "application/javascript",
@@ -29,9 +26,8 @@ const runtime = new Miniflare(
     compatibilityFlags: ["nodejs_compat"],
     d1Databases: ["DB"],
     bindings: {
-      ACCESS_TEAM_DOMAIN: issuer,
-      ACCESS_AUDIENCE: "test-aud",
-      ACCESS_ALLOWED_EMAIL: "owner@example.invalid",
+      AUTH_PASSWORD: "e2e-password",
+      SESSION_SECRET: sessionSecret,
       APP_ORIGIN: origin,
     },
     serviceBindings: {
@@ -54,10 +50,6 @@ const runtime = new Miniflare(
         }
       },
     },
-    outboundService: (request) =>
-      request.url === `${issuer}/cdn-cgi/access/certs`
-        ? Response.json(jwks)
-        : new Response("Unexpected outbound request", { status: 502 }),
   }),
 );
 const db = await runtime.getD1Database("DB");
@@ -69,14 +61,12 @@ for (const file of (await readdir("drizzle"))
   ))
     if (sql.trim()) await db.prepare(sql).run();
 }
-const token = await new SignJWT({ email: "owner@example.invalid" })
-  .setProtectedHeader({ alg: "RS256", kid: "e2e" })
-  .setIssuer(issuer)
-  .setAudience("test-aud")
-  .setSubject("synthetic-e2e-owner")
+const token = await new SignJWT({})
+  .setProtectedHeader({ alg: "HS256" })
+  .setSubject("owner")
   .setIssuedAt()
   .setExpirationTime("1h")
-  .sign(privateKey);
+  .sign(new TextEncoder().encode(sessionSecret));
 const server = createServer(async (incoming, outgoing) => {
   if (incoming.url === "/__test/ready") {
     outgoing.end("ready");
@@ -87,8 +77,11 @@ const server = createServer(async (incoming, outgoing) => {
     for (const [name, value] of Object.entries(incoming.headers))
       if (value)
         headers.set(name, Array.isArray(value) ? value.join(",") : value);
-    if (headers.get("x-test-session") !== "off")
-      headers.set("Cf-Access-Jwt-Assertion", token);
+    if (headers.get("x-test-session") !== "off") {
+      const existing = headers.get("cookie");
+      const session = `mymoney_session=${encodeURIComponent(token)}`;
+      headers.set("cookie", existing ? `${existing}; ${session}` : session);
+    }
     headers.delete("x-test-session");
     const chunks = [];
     for await (const chunk of incoming) chunks.push(chunk);
@@ -96,10 +89,21 @@ const server = createServer(async (incoming, outgoing) => {
     const response = await runtime.dispatchFetch(`${origin}${incoming.url}`, {
       method: incoming.method,
       headers,
+      redirect: "manual",
       ...(body.length ? { body } : {}),
     });
-    outgoing.writeHead(response.status, Object.fromEntries(response.headers));
-    outgoing.end(Buffer.from(await response.arrayBuffer()));
+    const responseHeaders = Object.fromEntries(response.headers);
+    // Node's writeHead rejects null bodies on redirects; pass through status/headers as-is.
+    outgoing.writeHead(response.status, responseHeaders);
+    outgoing.end(
+      response.status === 301 ||
+        response.status === 302 ||
+        response.status === 303 ||
+        response.status === 307 ||
+        response.status === 308
+        ? undefined
+        : Buffer.from(await response.arrayBuffer()),
+    );
   } catch (error) {
     console.error(error);
     outgoing.writeHead(500);

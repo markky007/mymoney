@@ -17,7 +17,7 @@ export async function testPhase1(runtime, token) {
       {
         method,
         headers: {
-          "Cf-Access-Jwt-Assertion": token,
+          cookie: `mymoney_session=${encodeURIComponent(token)}`,
           Origin: "https://app.invalid",
           "Content-Type": "application/json",
           "Idempotency-Key": mutationKey,

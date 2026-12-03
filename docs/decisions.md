@@ -18,9 +18,10 @@
 ## Foundation implementation decisions
 
 - npm + exact direct versions + package-lock.json; Node 22–24. Next 16.4.6, React 19.3.1, OpenNext 1.20.19, Wrangler 4.169.1 รองรับกันตาม adapter peer range ที่ตรวจจาก npm. TypeScript 6.0.3 ใช้แทน 7 เพราะ typescript-eslint ปฏิเสธ TS7; ESLint 9.39.5 เพื่อให้ตรง peer ของ Next plugins (ข้อจำกัด support ดู verification)
-- Route Handlers เป็น data/mutation/export boundary, ไม่ใช้ Server Actions. ทุก operation ผ่าน Access guard; mutation ต้องตรวจ Origin/JSON และ validate ซ้ำฝั่ง server
+- Route Handlers เป็น data/mutation/export boundary, ไม่ใช้ Server Actions. ทุก operation ผ่าน session cookie guard; mutation ต้องตรวจ Origin/JSON และ validate ซ้ำฝั่ง server
 - เพิ่ม `months` และ `mutation_receipts` นอกเหนือ 6 ตาราง Spec เพื่อแยก initialized-zero และ persisted retry. Snapshot ไม่ FK กับ months เพราะกรอก snapshot ไม่จำเป็นต้องสร้างงบ/เงินเดือน
-- `workers/index.ts` ครอบ OpenNext fetch ด้วย JWT guard ก่อน image/static routing; `src/proxy.ts` ป้องกัน dev และ Next requests เพิ่มเติม. ไม่พึ่ง experimental Node proxy เป็นด่านเดียวใน production
+- `workers/index.ts` ครอบ OpenNext fetch ด้วย session cookie guard ก่อน image/static routing; `src/proxy.ts` ป้องกัน dev และ Next requests เพิ่มเติม. ไม่พึ่ง experimental Node proxy เป็นด่านเดียวใน production
+- D11 ACCEPTED: เลิก Cloudflare Access ใช้รหัสผ่านคนเดียว + session cookie อายุ 180 วัน ในแอป (ผู้ใช้ยืนยัน 3 ธันวาคม 2026)
 - Category kind trigger อยู่ใน custom migration และ FK เป็น RESTRICT; archive validation/service และ month initialization จะทำใน T08/T09 ไม่อ้างว่าเสร็จใน T05
 - ไม่มี Cron HTTP route, real account provisioning, deployment, business CRUD หรือ feature UI ใน Phase 0
 
@@ -34,7 +35,7 @@
 - Prepare ใช้ unique month marker; concurrent loser อ่าน month ที่ชนะแล้วสร้างเฉพาะ receipt ของตน. ขอบ supported calendar 1000-01 ไม่มี source month จึงเริ่มงบ 0 โดยไม่เรียก previousMonth นอกช่วง
 - Boundary/read models อยู่ `src/lib/domain/models.ts`; สูตรรวม integer satang อยู่ `domain/totals.ts`; UI import จาก domain เท่านั้น. Dynamic queries ใช้ D1 prepared SQL เพื่อทำ batch/conditional read/write ชัดเจน; Drizzle schema/connection และ migrations เดิมคงเป็นฐาน
 - Desktop budget editor แทรกใน section เดิม; mobile ใช้ whole-month panel. Native dialog ใช้ focus trap/return ของ browser. MoneyInput ไม่จัด comma ระหว่างพิมพ์เพื่อคง caret และ composition; display read-only ใช้ formatMoney
-- Playwright เรียก compiled OpenNext Worker ผ่าน local workerd พร้อม assets จริงและ JWT สมมติที่ sign ใน test proxy เท่านั้น; ไม่มี env test bypass ใน application. ข้อจำกัด 200% CSS zoom/short viewport และ physical device ระบุใน verification
+- Playwright เรียก compiled OpenNext Worker ผ่าน local workerd พร้อม assets จริงและ session cookie สมมติที่ sign ใน test proxy เท่านั้น; ไม่มี env test bypass ใน application. ข้อจำกัด 200% CSS zoom/short viewport และ physical device ระบุใน verification
 
 ## MVP deployment authorization (1 ธันวาคม 2026)
 

@@ -44,11 +44,11 @@ Filtered totals คืน incomeSatang/expenseSatang/savingSatang แยกก�
 
 Mutation success ให้ refetch selected month summary/list/budgets/income ที่เกี่ยวข้อง; หากย้าย occurredOn ข้ามเดือนให้ invalidate ทั้ง old/new month และ history ช่วงเกี่ยวข้อง. ไม่ optimistic เงินรวมก่อน server ยืนยัน. Response เก่าต้องถูกทิ้งเมื่อ URL/context เปลี่ยน (request identity/AbortController); pending/error ต้องเก็บ draft
 
-## Access / runtime
+## Auth / runtime
 
-Outer Worker guard ก่อน OpenNext image/assets routing; Next proxy ครอบทุก path รวม download/API; Route Handler และ server-page เรียก guard ซ้ำก่อนข้อมูล. JWT RS256 ใช้ issuer exact HTTPS team, audience, expiry และ required iat/sub/email; email ต้องตรง owner. ไม่เชื่อ Cf-Access-Authenticated-User-Email หรือ client-provided identity. JWKS cache ต่อ issuer ผ่าน jose
+Outer Worker guard ก่อน OpenNext image/assets routing; Next proxy ครอบทุก path รวม download/API; Route Handler และ server-page เรียก guard ซ้ำก่อนข้อมูล. Session เป็น JWT HS256 ใน cookie `mymoney_session` เซ็นด้วย `SESSION_SECRET` subject คงที่ `owner` อายุ 180 วัน. รหัสผ่านตรวจจาก `AUTH_PASSWORD` แบบ timing-safe ตอน `POST /api/auth/login`. Public paths: `/login`, `/api/auth/login`, `/api/auth/logout`, `/_next/static/*`. HTML ที่ไม่ login → 302 `/login`; API → 401
 
-ไม่มี local bypass หรือ test secret ในแอป. Synthetic key ใช้เฉพาะ tests; production ต้องตั้ง Access policy owner และทุก hostname, workers_dev=false, preview_urls=false, assets.run_worker_first=true. Mutation ต้องใช้ requireSameOrigin และ application/json; export ใน T23 guard เช่นเดียวกับ data. Scheduled handler T26 เรียก trusted internal service โดยตรง ไม่สร้าง route สาธารณะ
+ไม่มี local bypass หรือ test secret ในแอป. Synthetic session ใช้เฉพาะ tests; production ตั้ง `AUTH_PASSWORD`/`SESSION_SECRET`/`APP_ORIGIN` และปิด Cloudflare Access application เดิม. Mutation ต้องใช้ requireSameOrigin และ application/json; export guard เช่นเดียวกับ data. Scheduled handler เรียก trusted internal service โดยตรง ไม่สร้าง route สาธารณะ
 
 ## Phase 1 endpoint mapping (implemented)
 

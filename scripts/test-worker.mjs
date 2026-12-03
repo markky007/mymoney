@@ -4,14 +4,10 @@ import { testPhase2 } from "./test-phase2.mjs";
 import { testPhase1 } from "./test-phase1.mjs";
 import { readFile, readdir } from "node:fs/promises";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
-import { exportJWK, generateKeyPair, SignJWT } from "jose";
+import { SignJWT } from "jose";
 
-const { publicKey, privateKey } = await generateKeyPair("RS256");
-const jwks = {
-  keys: [{ ...(await exportJWK(publicKey)), kid: "synthetic", alg: "RS256" }],
-};
-const issuer = "https://test.cloudflareaccess.com";
-const email = "owner@example.invalid";
+const sessionSecret = "worker-session-secret-at-least-32-chars!";
+const password = "worker-test-password";
 const runtime = new Miniflare(
   convertV4MiniflareOptions({
     modules: true,
@@ -20,60 +16,59 @@ const runtime = new Miniflare(
     compatibilityFlags: ["nodejs_compat"],
     d1Databases: ["DB"],
     bindings: {
-      ACCESS_TEAM_DOMAIN: issuer,
-      ACCESS_AUDIENCE: "test-aud",
-      ACCESS_ALLOWED_EMAIL: email,
+      AUTH_PASSWORD: password,
+      SESSION_SECRET: sessionSecret,
       APP_ORIGIN: "https://app.invalid",
     },
     serviceBindings: {
       ASSETS: () => new Response("Not found", { status: 404 }),
-    },
-    outboundService: (request) => {
-      assert.equal(request.url, `${issuer}/cdn-cgi/access/certs`);
-      return Response.json(jwks);
     },
   }),
 );
 
 async function sign(overrides = {}) {
   const now = Math.floor(Date.now() / 1000);
-  return new SignJWT({
-    iss: issuer,
-    aud: "test-aud",
-    sub: "synthetic-owner",
-    email,
-    iat: now,
-    exp: now + 300,
-    ...overrides,
-  })
-    .setProtectedHeader({ alg: "RS256", kid: "synthetic" })
-    .sign(privateKey);
+  return new SignJWT({})
+    .setProtectedHeader({ alg: "HS256" })
+    .setSubject(overrides.sub ?? "owner")
+    .setIssuedAt(overrides.iat ?? now)
+    .setExpirationTime(overrides.exp ?? now + 300)
+    .sign(new TextEncoder().encode(overrides.secret ?? sessionSecret));
 }
-const fetch = (path, token, host = "app.invalid") =>
+
+function cookie(token) {
+  return token ? { cookie: `mymoney_session=${encodeURIComponent(token)}` } : {};
+}
+
+const fetch = (path, token, host = "app.invalid", redirect = "follow") =>
   runtime.dispatchFetch(`https://${host}${path}`, {
-    headers: token ? { "Cf-Access-Jwt-Assertion": token } : {},
+    headers: cookie(token),
+    redirect,
   });
 let checks = 0;
 try {
   for (const host of ["app.invalid", "alternate.workers.dev"]) {
     for (const path of [
-      "/",
       "/api/health",
       "/exports/backup.json",
-      "/_next/static/test.js",
       "/_next/image?url=%2Fprivate.png&w=64&q=75",
     ]) {
       const response = await fetch(path, null, host);
       assert.equal(response.status, 401, `${host}${path}`);
       checks++;
     }
+    const home = await fetch("/", null, host, "manual");
+    assert.equal(home.status, 302, `${host}/`);
+    assert.match(home.headers.get("location") ?? "", /^\/login\?next=/);
+    checks++;
   }
+  assert.equal((await fetch("/login", null)).status, 200);
+  checks++;
   for (const token of [
     "forged",
     await sign({ exp: 1 }),
-    await sign({ aud: "wrong" }),
-    await sign({ iss: "https://wrong.cloudflareaccess.com" }),
-    await sign({ email: "other@example.invalid" }),
+    await sign({ sub: "intruder" }),
+    await sign({ secret: "other-session-secret-at-least-32-chars" }),
   ]) {
     assert.equal((await fetch("/api/health", token)).status, 401);
     checks++;
@@ -105,7 +100,7 @@ try {
     runtime.dispatchFetch("https://app.invalid/api/settings", {
       method: options.method ?? "PUT",
       headers: {
-        "Cf-Access-Jwt-Assertion": valid,
+        ...cookie(options.token === undefined ? valid : options.token),
         Origin: "https://app.invalid",
         "Content-Type": "application/json",
         "Idempotency-Key": options.key ?? "settings-fixture-0001",
@@ -139,12 +134,12 @@ try {
   );
   for (const method of ["GET", "PUT"]) {
     await expectSettings(
-      { method, headers: { "Cf-Access-Jwt-Assertion": "" } },
+      { method, token: "" },
       401,
       "UNAUTHORIZED",
     );
     await expectSettings(
-      { method, headers: { "Cf-Access-Jwt-Assertion": "forged" } },
+      { method, token: "forged" },
       401,
       "UNAUTHORIZED",
     );
@@ -269,7 +264,7 @@ try {
     0,
   );
   console.log(
-    `PASS: ${checks} compiled Worker checks (JWT/JWKS, page, D1, protected settings, validation, replay, rollback, unchanged monthly history)`,
+    `PASS: ${checks} compiled Worker checks (session cookie, page, D1, protected settings, validation, replay, rollback, unchanged monthly history)`,
   );
   await testPhase1(runtime, valid);
   await testPhase2(runtime, valid);

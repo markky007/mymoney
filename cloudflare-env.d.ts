@@ -1,7 +1,6 @@
 interface CloudflareEnv {
   DB: import("@cloudflare/workers-types").D1Database;
-  ACCESS_TEAM_DOMAIN?: string;
-  ACCESS_AUDIENCE?: string;
-  ACCESS_ALLOWED_EMAIL?: string;
+  AUTH_PASSWORD?: string;
+  SESSION_SECRET?: string;
   APP_ORIGIN?: string;
 }

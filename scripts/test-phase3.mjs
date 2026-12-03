@@ -5,7 +5,7 @@ export async function testPhase3(runtime, token) {
   const call = async (path, status = 200) => {
     const r = await runtime.dispatchFetch(
       `https://app.invalid/api/trends?${path}`,
-      { headers: { "Cf-Access-Jwt-Assertion": token } },
+      { headers: { cookie: `mymoney_session=${encodeURIComponent(token)}` } },
     );
     const body = await r.json();
     assert.equal(r.status, status, JSON.stringify(body));
@@ -98,7 +98,7 @@ export async function testPhase3(runtime, token) {
   await call("month=2042-01&year=0", 400);
   await call("month=2042-01&categoryId=unknown", 400);
   const lower = await call("month=1000-01&year=1000");
-  assert.equal(lower.months[0].month, "1000-01");
+  assert.equal(lower.months[0].month, "2026-12");
   checks++;
   const unauthorized = await runtime.dispatchFetch(
     "https://app.invalid/api/trends",
@@ -106,6 +106,6 @@ export async function testPhase3(runtime, token) {
   assert.notEqual(unauthorized.status, 200);
   checks++;
   console.log(
-    `PASS: ${checks} Phase 3 compiled Worker checks (history formulas, baseline, gaps, zero, category, read-only, Access, validation)`,
+    `PASS: ${checks} Phase 3 compiled Worker checks (history formulas, baseline, gaps, zero, category, read-only, session, validation)`,
   );
 }

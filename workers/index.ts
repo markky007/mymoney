@@ -1,6 +1,10 @@
 import handler from "../.open-next/worker.js";
 import type { ExecutionContext } from "@cloudflare/workers-types";
-import { accessConfig, verifyAccess } from "../src/lib/server/access";
+import {
+  authorizeAccess,
+  isPublicPath,
+  unauthorizedResponse,
+} from "../src/lib/server/access";
 
 import { prepareMonth } from "../src/lib/server/months";
 import { generateRecurring } from "../src/lib/server/recurring";
@@ -13,19 +17,13 @@ const worker = {
     await generateRecurring(env.DB, month);
   },
   async fetch(request: Request, env: CloudflareEnv, context: ExecutionContext) {
-    try {
-      await verifyAccess(
-        request.headers.get("Cf-Access-Jwt-Assertion"),
-        accessConfig(env),
-      );
-    } catch {
-      return Response.json(
-        {
-          ok: false,
-          error: { code: "UNAUTHORIZED", message: "กรุณาเข้าสู่ระบบ" },
-        },
-        { status: 401, headers: { "Cache-Control": "no-store" } },
-      );
+    const pathname = new URL(request.url).pathname;
+    if (!isPublicPath(pathname)) {
+      try {
+        await authorizeAccess(request.headers, env);
+      } catch {
+        return unauthorizedResponse(request);
+      }
     }
     const result = await handler.fetch(request, env, context);
     const response = new Response(result.body, result);

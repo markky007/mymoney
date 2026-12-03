@@ -42,12 +42,12 @@
 | Framework         | Next.js (App Router)        | deploy บน Cloudflare Workers ผ่าน OpenNext adapter (@opennextjs/cloudflare) |
 | Database          | Cloudflare D1 (SQLite)      | ข้อมูลน้อยมากสำหรับใช้คนเดียว อยู่ใน free tier สบาย                         |
 | ORM / Migration   | Drizzle ORM + drizzle-kit   | รองรับ D1 โดยตรง                                                            |
-| Auth              | Cloudflare Access           | login ผ่านอีเมล/Google ไม่เขียนระบบ auth เอง                                |
+| Auth              | Password + session cookie   | รหัสผ่านคนเดียวในแอป session อายุยาว ไม่พึ่ง Cloudflare Access            |
 | Storage           | R2                          | ใช้เก็บไฟล์ backup/export เท่านั้น (ไม่มีไฟล์แนบ) ดูข้อ 9                   |
 | งานตามเวลา        | Cron Triggers               | สร้างรายการประจำของเดือนใหม่ และ backup (ถ้าเลือกทำ)                        |
 | UI state / charts | ตัดสินใจตอนคุยเรื่อง design |                                                                             |
 
-**ข้อควรระวังเรื่อง Access:** ฝั่งแอปต้องตรวจ JWT ในเฮดเดอร์ Cf-Access-Jwt-Assertion (ตรวจ signature, audience และ issuer) ใน middleware ทุก request ไม่ใช่พึ่งแค่ว่า Access ครอบอยู่หน้า ป้องกันกรณีเข้าถึง Worker โดยตรงผ่าน URL อื่น (เช่น workers.dev) และควรปิด workers.dev subdomain หรือให้ Access ครอบทุก route ที่เปิดอยู่
+**ข้อควรระวังเรื่อง Auth:** ฝั่งแอปต้องตรวจ session cookie ที่เซ็นด้วย `SESSION_SECRET` (HS256) ใน Worker และ Next proxy ทุก request ที่ไม่ใช่หน้า login / auth API / static assets หน้า HTML ที่ยังไม่ login ให้ redirect ไป `/login` ส่วน API คืน 401 ไม่เปิด public hostname โดยไม่มีรหัสผ่าน
 
 ## 4. นิยามคำศัพท์
 
