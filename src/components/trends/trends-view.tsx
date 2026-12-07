@@ -10,15 +10,26 @@ import {
 } from "@/lib/domain/history";
 import { formatMoney } from "@/lib/domain/money";
 import type { Category } from "@/lib/domain/models";
-import { ChartWithTable } from "./chart-with-table";
+import { MonthBars, type BarItem } from "./month-bars";
 import { EmptyState, Loading, Notice } from "../ui/controls";
-import { SectionHead, Toolbar, MetricCard } from "../ui/presentation";
+import { Toolbar } from "../ui/presentation";
 import { SnapshotForm } from "../snapshot-form";
+const SHORT = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+const short = (m: string) => SHORT[Number(m.slice(5, 7)) - 1];
 const money = (v: number | null) => (v === null ? "N/A" : formatMoney(v));
 const percent = (v: number | null) =>
   v === null
     ? "N/A"
     : `${(v * 100).toLocaleString("th-TH", { maximumFractionDigits: 2 })}%`;
+function Delta({ v, good }: { v: number | null; good: "down" | "up" }) {
+  return v === null ? (
+    <span className="muted">N/A</span>
+  ) : (
+    <span className="delta" data-good={(good === "down" ? v <= 0 : v >= 0) ? "true" : "false"}>
+      {v > 0 ? "▲" : v < 0 ? "▼" : "•"} {percent(Math.abs(v))}
+    </span>
+  );
+}
 export function TrendsView({
   month,
   query,
@@ -42,6 +53,7 @@ export function TrendsView({
     ),
     [error, setError] = useState<{ url: string; message: string } | null>(null),
     [retry, setRetry] = useState(0),
+    [picked, setPicked] = useState<{ url: string; month: string } | null>(null),
     version = useRef(0);
   const reload = useCallback(() => {
     setRetry((v) => v + 1);
@@ -70,82 +82,68 @@ export function TrendsView({
     navigate(`/trends?${next}`);
   }
   const data = state?.url === endpoint ? state.data : null,
-    rows = (data?.months ?? []).filter((row) => row.month >= HISTORY_START),
-    labels = rows.map((r) => r.month);
-  const series = (name: string, key: keyof HistoryMonth, pattern = false) => ({
-    name,
-    values: rows.map((r) => r[key] as number | null),
-    pattern,
-  });
+    rows = (data?.months ?? []).filter((row) => row.month >= HISTORY_START);
+  const catName = categories.find((c) => c.id === categoryId)?.name ?? "ทุกหมวด";
+  const hasData = (r: HistoryMonth) => (portfolio ? r.incomeSatang !== null || r.valueSatang !== null : r.actualSatang !== null || r.expenseSatang !== null);
+  const latest = [...rows].reverse().find(hasData) ?? null;
+  const current = rows.find((r) => r.month === (picked?.url === endpoint ? picked.month : latest?.month)) ?? latest;
+  const pick = (month: string) => setPicked({ url: endpoint, month });
   const income = totalKnown(rows.map((r) => r.incomeSatang)),
-    saving = totalKnown(rows.map((r) => r.savingSatang));
-  const expense = totalKnown(rows.map((r) => r.expenseSatang));
-  const budget = totalKnown(rows.map((r) => r.budgetSatang));
-  const actual = totalKnown(rows.map((r) => r.actualSatang));
-  const remaining = budget === null || actual === null ? null : budget - actual;
-  const title = rows.length === 1
-    ? formatMonth(rows[0].month)
-    : rows.length ? `${formatMonth(rows[0].month)} – ${formatMonth(rows[rows.length - 1].month)}` : "เริ่มธันวาคม 2026";
+    saving = totalKnown(rows.map((r) => r.savingSatang)),
+    expense = totalKnown(rows.map((r) => r.expenseSatang));
+  const known = rows.filter((r) => r.expenseSatang !== null);
+  const avg = known.length && expense !== null ? Math.round(expense / known.length) : null;
+  const peak = known.reduce<HistoryMonth | null>((m, r) => (m === null || (r.expenseSatang ?? 0) > (m.expenseSatang ?? 0) ? r : m), null);
+  const budgeted = rows.filter((r) => r.budgetSatang && r.actualSatang !== null);
+  const overCount = budgeted.filter((r) => (r.remainingSatang ?? 0) < 0).length;
+  const savingRate = saving === null || !income ? null : saving / income;
+  const period = rows.length === 1 ? formatMonth(rows[0].month) : rows.length ? `${formatMonth(rows[0].month)} – ${formatMonth(rows[rows.length - 1].month)}` : "";
+  const filterSummary = `${year ? `ปี ${year}` : "12 เดือนล่าสุด"} · ${catName}`;
+  const spendItems: BarItem[] = rows.map((r) => ({
+    month: r.month, short: short(r.month), value: r.actualSatang, marker: r.budgetSatang,
+    over: (r.remainingSatang ?? 0) < 0 && !!r.budgetSatang,
+    caption: `${formatMonth(r.month)} ใช้จริง ${money(r.actualSatang)} งบ ${money(r.budgetSatang)}`,
+  }));
+  const saveItems: BarItem[] = rows.map((r) => ({
+    month: r.month, short: short(r.month), value: r.savingsRate === null ? null : Math.max(0, r.savingsRate),
+    caption: `${formatMonth(r.month)} อัตราเงินเก็บ ${percent(r.savingsRate)}`,
+  }));
   return (
     <div className="trends-view">
       <div className="trends-controls">
-      <div className="section-tabs" aria-label="มุมมองแนวโน้ม">
-        <button aria-pressed={!portfolio} onClick={() => select("tab", "")}>
-          ภาพรวมค่าใช้จ่าย
-        </button>
-        <button
-          aria-pressed={portfolio}
-          onClick={() => select("tab", "portfolio")}
-        >
-          เงินเก็บและพอร์ต
-        </button>
-      </div>
-      <Toolbar label="ตัวกรองแนวโน้ม">
-        <label>
-          ช่วงเวลา
-          <select
-            value={year ? "year" : "rolling"}
-            onChange={(e) =>
-              select("year", e.target.value === "year" ? month.slice(0, 4) : "")
-            }
-          >
-            <option value="rolling">ย้อนหลังสูงสุด 12 เดือน</option>
-            <option value="year">เลือกตามปี</option>
-          </select>
-        </label>
-        {year && (
-          <label>
-            ปี (ค.ศ.)
-            <input
-              type="number"
-              min="2026"
-              max="9999"
-              key={year}
-              defaultValue={year}
-              onBlur={(e) => {
-                if (/^[1-9]\d{3}$/.test(e.target.value) && Number(e.target.value) >= 2026)
-                  select("year", e.target.value);
-              }}
-            />
-          </label>
-        )}
-        <label>
-          หมวดงบเทียบยอดจริง
-          <select
-            value={categoryId}
-            onChange={(e) => select("categoryId", e.target.value)}
-          >
-            <option value="">ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-                {c.archivedAt ? " (เก็บถาวร)" : ""}
-              </option>
-            ))}
-          </select>
-        </label>
-      </Toolbar>
-      <p className="trends-start-note">เริ่มติดตามตั้งแต่ธันวาคม 2026 · ไม่แสดงเดือนก่อนหน้า</p>
+        <div className="section-tabs" role="group" aria-label="มุมมองแนวโน้ม">
+          <button aria-pressed={!portfolio} onClick={() => select("tab", "")}>การใช้จ่าย</button>
+          <button aria-pressed={portfolio} onClick={() => select("tab", "portfolio")}>เงินเก็บและพอร์ต</button>
+        </div>
+        <details className="trends-filters">
+          <summary><span>ตัวกรอง</span><span className="muted">{filterSummary}</span></summary>
+          <Toolbar label="ตัวกรองแนวโน้ม">
+            <label>
+              ช่วงเวลา
+              <select value={year ? "year" : "rolling"} onChange={(e) => select("year", e.target.value === "year" ? month.slice(0, 4) : "")}>
+                <option value="rolling">ย้อนหลังสูงสุด 12 เดือน</option>
+                <option value="year">เลือกตามปี</option>
+              </select>
+            </label>
+            {year && (
+              <label>
+                ปี (ค.ศ.)
+                <input type="number" min="2026" max="9999" key={year} defaultValue={year}
+                  onBlur={(e) => { if (/^[1-9]\d{3}$/.test(e.target.value) && Number(e.target.value) >= 2026) select("year", e.target.value); }} />
+              </label>
+            )}
+            <label>
+              หมวดงบเทียบยอดจริง
+              <select value={categoryId} onChange={(e) => select("categoryId", e.target.value)}>
+                <option value="">ทุกหมวด (ใช้จ่าย + เก็บ/ลงทุน)</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name}{c.archivedAt ? " (เก็บถาวร)" : ""}</option>
+                ))}
+              </select>
+            </label>
+          </Toolbar>
+        </details>
+        <p className="trends-start-note">เริ่มติดตามตั้งแต่ธันวาคม 2026 · ไม่แสดงเดือนก่อนหน้า</p>
       </div>
       {error?.url === endpoint ? (
         <Notice error>
@@ -156,130 +154,98 @@ export function TrendsView({
         <Loading layout="charts" />
       ) : (
         <>
-          <SectionHead title={title} description={`${rows.length} เดือนในช่วงที่เลือก · จำนวนเงินเป็นบาท`} />
           {rows.some((r) => r.month >= monthOf(bangkokToday())) && (
             <Notice>
-              เดือนปัจจุบันยังไม่สิ้นสุดและเดือนอนาคตยังไม่เริ่ม
-              ยอดอาจเปลี่ยนแปลงได้ รายการประจำล่วงหน้ารวมในยอดจริงแล้ว (
-              {money(totalKnown(rows.map((r) => r.futureRecurringSatang)))} บาท)
+              เดือนปัจจุบันยังไม่สิ้นสุดและเดือนอนาคตยังไม่เริ่ม ยอดอาจเปลี่ยนแปลงได้ รายการประจำล่วงหน้ารวมในยอดจริงแล้ว ({money(totalKnown(rows.map((r) => r.futureRecurringSatang)))} บาท)
             </Notice>
           )}
-          {!rows.some(
-            (r) => r.expenseSatang !== null || r.valueSatang !== null,
-          ) && (
+          {!latest ? (
             <EmptyState title="ยังไม่มีข้อมูลในช่วงนี้">
-              N/A หมายถึงยังไม่มีข้อมูล ไม่ใช่ยอดศูนย์
-              เลือกช่วงอื่นหรือเริ่มบันทึกในหน้าเดือน
+              N/A หมายถึงยังไม่มีข้อมูล ไม่ใช่ยอดศูนย์ เลือกช่วงอื่นหรือเริ่มบันทึกในหน้าเดือน
             </EmptyState>
-          )}
-          {portfolio ? (
+          ) : portfolio ? (
             <>
-              <div className="metrics">
-                <MetricCard label="เก็บ/ลงทุนรวม" value={money(saving)} tone="positive" />
-                <MetricCard label="รายได้รวม" value={money(income)} />
-                <MetricCard label="สัดส่วนเงินเก็บต่อรายได้" value={percent(saving === null || !income ? null : saving / income)} />
-              </div>
-              <div className="chart-grid">
-              <ChartWithTable
-                title="เงินเก็บและรายได้"
-                labels={labels}
-                series={[
-                  series("เก็บ/ลงทุน C", "savingSatang"),
-                  series("รายได้ I", "incomeSatang"),
-                ]}
-                format={money}
-              />
-              <ChartWithTable
-                title="อัตราเงินเก็บ C / I"
-                labels={labels}
-                series={[series("อัตราเงินเก็บ", "savingsRate")]}
-                format={percent}
-                unit="สัดส่วน"
-                line
-              />
-              <ChartWithTable
-                title="มูลค่าพอร์ตสิ้นเดือน"
-                labels={labels}
-                series={[series("มูลค่าพอร์ต", "valueSatang")]}
-                format={money}
-                line
-              />
-              <ChartWithTable
-                title="การเติบโตของพอร์ต"
-                labels={labels}
-                series={[
-                  series("การเติบโต", "growth"),
-                  series("หักเงินเก็บเดือนนี้", "adjustedGrowth", true),
-                ]}
-                format={percent}
-                unit="สัดส่วน"
-                line
-              />
-              </div>
+              <section className="surface trend-verdict" aria-label="สรุปเงินเก็บ">
+                <p className="trend-kicker">{period}</p>
+                <p className="trend-big" data-tone="positive">{percent(savingRate)}</p>
+                <p className="trend-sentence">ของรายได้ถูกเก็บ/ลงทุน · เก็บ {money(saving)} จากรายได้ {money(income)}</p>
+                <div className="progress saving" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.max(0, (savingRate ?? 0) * 100))}%` }} /></div>
+              </section>
+              <dl className="trend-stats">
+                <div><dt>พอร์ตล่าสุด</dt><dd>{money([...rows].reverse().find((r) => r.valueSatang !== null)?.valueSatang ?? null)}</dd></div>
+                <div><dt>เก็บเฉลี่ย/เดือน</dt><dd>{money(saving !== null && rows.filter((r) => r.savingSatang !== null).length ? Math.round(saving / rows.filter((r) => r.savingSatang !== null).length) : null)}</dd></div>
+                <div><dt>เติบโตเดือนล่าสุด</dt><dd><Delta v={latest.adjustedGrowth} good="up" /></dd></div>
+              </dl>
+              <section className="surface">
+                <MonthBars title="อัตราเงินเก็บรายเดือน (เก็บ ÷ รายได้)" items={saveItems} selected={current?.month ?? null} onSelect={pick} />
+                {current && (
+                  <div className="month-readout" role="status">
+                    <h2>{formatMonth(current.month)}</h2>
+                    <dl>
+                      <div><dt>เก็บ/ลงทุน</dt><dd>{money(current.savingSatang)}</dd></div>
+                      <div><dt>รายได้</dt><dd>{money(current.incomeSatang)}</dd></div>
+                      <div><dt>อัตราเงินเก็บ</dt><dd>{percent(current.savingsRate)}</dd></div>
+                      <div><dt>มูลค่าพอร์ต</dt><dd>{money(current.valueSatang)}</dd></div>
+                      <div><dt>เติบโต (หักเงินเก็บ)</dt><dd><Delta v={current.adjustedGrowth} good="up" /></dd></div>
+                    </dl>
+                  </div>
+                )}
+              </section>
             </>
           ) : (
             <>
-            <div className="metrics trends-summary">
-              <MetricCard label="ใช้จ่ายรวม" value={money(expense)} detail="ไม่รวมเงินเก็บและเงินลงทุน" tone="featured" />
-              <MetricCard label="งบรวมที่เลือก" value={money(budget)} detail={categories.find((c) => c.id === categoryId)?.name ?? "ทุกหมวด รวมเก็บ/ลงทุน"} />
-              <MetricCard label={remaining !== null && remaining < 0 ? "เกินงบรวม" : "งบรวมคงเหลือ"} value={money(remaining === null ? null : Math.abs(remaining))} tone={remaining !== null && remaining < 0 ? "over" : "positive"} detail="งบที่เลือก หักยอดบันทึกจริง" />
-            </div>
-            <div className="chart-grid">
-              <ChartWithTable
-                title="ค่าใช้จ่ายรายเดือน"
-                labels={labels}
-                series={[series("ใช้จ่าย (ไม่รวมเงินเก็บ)", "expenseSatang")]}
-                format={money}
-              />
-              <ChartWithTable
-                title="ค่าใช้จ่ายเปลี่ยนไปเท่าไร"
-                labels={labels}
-                series={[series("เทียบเดือนก่อน", "mom")]}
-                format={percent}
-                unit="สัดส่วน"
-                line
-              />
-              <ChartWithTable
-                title={`งบเทียบยอดจริง · ${categories.find((c) => c.id === categoryId)?.name ?? "ทุกหมวด"}`}
-                labels={labels}
-                series={[
-                  series("งบ", "budgetSatang"),
-                  series("ยอดจริง", "actualSatang"),
-                  series("เหลือ (ติดลบ = เกินงบ)", "remainingSatang"),
-                ]}
-                format={money}
-              />
-              <ChartWithTable
-                title="เหลือ/เกินงบเป็นสัดส่วนของงบ"
-                labels={labels}
-                series={[series("เหลือ (ติดลบ = เกินงบ)", "remainingRate")]}
-                format={percent}
-                unit="สัดส่วน"
-                line
-              />
-            </div>
+              {current && (() => {
+                const left = current.remainingSatang ?? null, over = left !== null && left < 0 && !!current.budgetSatang;
+                const used = current.budgetSatang ? (current.actualSatang ?? 0) / current.budgetSatang : null;
+                return (
+                  <section className="surface trend-verdict" data-over={over ? "true" : undefined} aria-label="สรุปการใช้จ่าย">
+                    <p className="trend-kicker">{formatMonth(current.month)} · {catName}</p>
+                    <p className="trend-big">{money(current.actualSatang)}</p>
+                    <p className="trend-sentence">
+                      {current.budgetSatang
+                        ? over ? `เกินงบ ${money(Math.abs(left!))} (งบ ${money(current.budgetSatang)})` : `ใช้ไป ${percent(used)} ของงบ · เหลือ ${money(left)}`
+                        : "ยังไม่ได้ตั้งงบในเดือนนี้"}
+                    </p>
+                    <div className={`progress${over ? " over" : ""}`} aria-hidden="true"><i style={{ width: `${Math.min(100, (used ?? 0) * 100)}%` }} /></div>
+                    <p className="trend-compare">เทียบเดือนก่อน <Delta v={current.mom} good="down" /></p>
+                  </section>
+                );
+              })()}
+              <dl className="trend-stats">
+                <div><dt>เฉลี่ย/เดือน</dt><dd>{money(avg)}</dd></div>
+                <div><dt>สูงสุด</dt><dd>{peak ? `${short(peak.month)} · ${money(peak.expenseSatang)}` : "N/A"}</dd></div>
+                <div><dt>เดือนที่เกินงบ</dt><dd>{budgeted.length ? `${overCount} / ${budgeted.length}` : "N/A"}</dd></div>
+              </dl>
+              <section className="surface">
+                <MonthBars title="ใช้จริงเทียบงบรายเดือน" items={spendItems} selected={current?.month ?? null} onSelect={pick} markerLabel="งบ" />
+                <p className="trend-hint">แตะแท่งเพื่อดูรายละเอียดเดือนนั้น</p>
+              </section>
             </>
           )}
           <details className="surface">
+            <summary>ดูตัวเลขทุกเดือน</summary>
+            <ul className="month-list">
+              {rows.map((r) => {
+                const over = !portfolio && (r.remainingSatang ?? 0) < 0 && !!r.budgetSatang;
+                return (
+                  <li key={r.month}>
+                    <span>{formatMonth(r.month)}</span>
+                    {portfolio ? (
+                      <span>เก็บ {money(r.savingSatang)} · {percent(r.savingsRate)} · พอร์ต {money(r.valueSatang)}</span>
+                    ) : (
+                      <span>ใช้ {money(r.actualSatang)} / งบ {money(r.budgetSatang)} {over && <b className="negative">เกินงบ</b>}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+          <details className="surface">
             <summary>สูตรและข้อจำกัดของตัวเลข</summary>
-            <p>
-              S = ใช้จ่าย ไม่รวมเงินเก็บ · C = เงินเก็บ/ลงทุนที่บันทึก · I =
-              เงินเดือน + รายได้เสริม · V = snapshot สิ้นเดือน
-            </p>
-            <p>
-              MoM = (S − S เดือนก่อน) / S เดือนก่อน · อัตราเงินเก็บ = C / I ·
-              รวมช่วง = ΣC / ΣI
-            </p>
-            <p>
-              การเติบโต = (V − V เดือนก่อน) / V เดือนก่อน · หักเงินเก็บ = (V − V
-              เดือนก่อน − C) / V เดือนก่อน
-            </p>
-            <p>
-              ฐานเป็นศูนย์หรือขาดข้อมูลแสดง N/A ไม่ข้ามเดือนที่ snapshot หาย
-              สูตรหักเงินเก็บไม่ใช่ผลตอบแทนการลงทุนที่แม่นยำ
-              เพราะไม่ปรับเงินถอนและเวลาที่เติมเงิน
-              หมวดที่เลือกมีผลเฉพาะงบเทียบยอดจริง
-            </p>
+            <p>S = ใช้จ่าย ไม่รวมเงินเก็บ · C = เงินเก็บ/ลงทุนที่บันทึก · I = เงินเดือน + รายได้เสริม · V = snapshot สิ้นเดือน</p>
+            <p>เทียบเดือนก่อน = (S − S เดือนก่อน) / S เดือนก่อน · อัตราเงินเก็บ = C / I · รวมช่วง = ΣC / ΣI</p>
+            <p>การเติบโต (หักเงินเก็บ) = (V − V เดือนก่อน − C) / V เดือนก่อน</p>
+            <p>ฐานเป็นศูนย์หรือขาดข้อมูลแสดง N/A ไม่ข้ามเดือนที่ snapshot หาย สูตรหักเงินเก็บไม่ใช่ผลตอบแทนการลงทุนที่แม่นยำ เพราะไม่ปรับเงินถอนและเวลาที่เติมเงิน หมวดที่เลือกมีผลเฉพาะงบเทียบยอดจริง</p>
           </details>
         </>
       )}

@@ -31,7 +31,7 @@ test("shared UI: balanced layout, responsive pages, full amounts and empty state
       await page.goto(`${path}${path.includes("?") ? "&" : "?"}month=${month}`);
       await expect(page.getByRole("heading", {level: 1})).toBeVisible();
       await expect(page.getByRole("status", {name: "กำลังโหลดข้อมูล"})).toHaveCount(0);
-      if (name === "trends" || name === "portfolio") await expect(page.locator(".chart-section")).toHaveCount(4);
+      if (name === "trends" || name === "portfolio") await expect(page.locator(".month-bars")).toHaveCount(1);
       if (name === "settings") await expect(page.getByRole("button", {name: "JSON ทั้งระบบ"})).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} at ${width}`).toBe(true);

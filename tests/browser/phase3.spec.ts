@@ -5,9 +5,7 @@ test("Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and 
   request,
 }) => {
   await page.goto("/trends?month=2040-12&year=2040");
-  await expect(
-    page.getByRole("heading", { name: "มกราคม–ธันวาคม 2040" }),
-  ).toBeVisible();
+  await page.getByText("ตัวกรอง", { exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "ยังไม่มีข้อมูลในช่วงนี้" }),
   ).toBeVisible();
@@ -26,19 +24,11 @@ test("Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and 
     .getByRole("button", { name: "บันทึกมูลค่าพอร์ต", exact: true })
     .click();
   await expect(page.getByText("บันทึกไว้ ฿12,345.67 บาท")).toBeVisible();
-  const portfolio = page.locator("section").filter({
-    has: page.getByRole("heading", {
-      name: "มูลค่าพอร์ตสิ้นเดือน V",
-      exact: true,
-    }),
-  });
-  await expect(
-    portfolio.getByRole("cell", { name: "฿12,345.67", exact: true }),
-  ).toBeVisible();
-  const point = portfolio.locator('svg g[tabindex="0"]').first();
-  await point.focus();
-  await expect(portfolio.getByRole("status")).toContainText("฿12,345.67");
-  await point.click();
+  await expect(page.locator(".trend-stats")).toContainText("฿12,345.67");
+  const column = page.locator(".month-bar-col").last();
+  await column.focus();
+  await column.click();
+  await expect(page.locator(".month-readout")).toContainText("฿12,345.67");
   await mkdir("docs/evidence/phase-3", { recursive: true });
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -52,16 +42,15 @@ test("Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and 
       fullPage: true,
     });
   }
-  await page.getByRole("button", { name: "ใช้จ่าย", exact: true }).click();
+  await page.getByRole("button", { name: "การใช้จ่าย", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "ใช้จ่าย", exact: true }),
+    page.getByRole("button", { name: "การใช้จ่าย", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".trends-filters").evaluate((d) => ((d as HTMLDetailsElement).open = true));
   await page
     .getByRole("combobox", { name: "ช่วงเวลา", exact: true })
     .selectOption("rolling");
-  await expect(
-    page.getByRole("heading", { name: /มกราคม 2040 – ธันวาคม 2040/ }),
-  ).toBeVisible();
+  await expect(page.locator(".trends-filters summary")).toContainText("12 เดือนล่าสุด");
   await page.route("**/api/trends?**", (route) =>
     route.fulfill({
       status: 500,
@@ -72,6 +61,7 @@ test("Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and 
       }),
     }),
   );
+  await page.locator(".trends-filters").evaluate((d) => ((d as HTMLDetailsElement).open = true));
   await page
     .getByRole("combobox", { name: "ช่วงเวลา", exact: true })
     .selectOption("year");
@@ -81,7 +71,7 @@ test("Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and 
   await page.getByRole("button", { name: "ลองอีกครั้ง", exact: true }).click();
   await expect(page.locator(".notice.error")).toHaveCount(0);
   await expect(
-    page.getByRole("heading", { name: "ค่าใช้จ่ายรายเดือน S", exact: true }),
+    page.getByRole("heading", { name: "ยังไม่มีข้อมูลในช่วงนี้" }).or(page.locator(".month-bars")),
   ).toBeVisible();
   await page.setViewportSize({ width: 390, height: 900 });
   await page.screenshot({

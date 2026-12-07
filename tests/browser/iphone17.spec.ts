@@ -32,7 +32,7 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
       await page.goto(`${path}${path.includes("?") ? "&" : "?"}month=${month}`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.getByRole("status", { name: "กำลังโหลดข้อมูล" })).toHaveCount(0);
-      if (name === "trends" || name === "portfolio") await expect(page.locator(".chart-section")).toHaveCount(4);
+      if (name === "trends" || name === "portfolio") await expect(page.locator(".month-bars")).toHaveCount(1);
       if (name === "settings") await expect(page.getByRole("button", { name: "JSON ทั้งระบบ" })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} ${orientation}`).toBe(true);
@@ -72,13 +72,12 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
   }
   await page.setViewportSize(devices["iPhone 17"].viewport);
   await page.goto(`/trends?month=${month}&year=2026`);
-  const chart = page.locator(".chart-section").first();
-  await expect(chart.locator(".chart-data-toggle")).toHaveAttribute("aria-expanded", "false");
-  await expect(chart.getByRole("table")).toHaveCount(0);
-  await chart.getByRole("button", { name: /ดูตารางข้อมูล/ }).tap();
-  await expect(chart.getByRole("table")).toBeVisible();
-  await chart.getByRole("button", { name: "ซ่อนตารางข้อมูล" }).tap();
-  await expect(chart.getByRole("table")).toHaveCount(0);
+  const column = page.locator(".month-bar-col").first();
+  await column.tap();
+  await expect(column).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".month-list")).toBeHidden();
+  await page.getByText("ดูตัวเลขทุกเดือน").tap();
+  await expect(page.locator(".month-list")).toBeVisible();
   await page.getByRole("navigation", { name: "เมนูหลัก" }).getByRole("link", { name: "เดือนนี้" }).tap();
   await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).tap();
   const dialog = page.getByRole("dialog");
