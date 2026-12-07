@@ -2,6 +2,7 @@
 import { SectionHead } from "./ui/presentation";
 import { RecurringPanel } from "./recurring-panel";
 import { ExportPanel } from "./export-panel";
+import { ThemeToggle } from "./ui/theme-toggle";
 import { useRef, useState } from "react";
 import type { Category, Settings } from "@/lib/domain/models";
 import { decimal } from "@/lib/client/api";
@@ -93,6 +94,11 @@ export function SettingsView({
         </button>
       </div>
       {tab === "general" ? (
+        <>
+        <section className="surface">
+          <SectionHead title="โหมดสี" description="เลือกสว่าง มืด หรือให้ตามการตั้งค่าของอุปกรณ์" />
+          <ThemeToggle />
+        </section>
         <section className="surface settings-form">
           <SectionHead title="เงินเดือนเริ่มต้น" description="ใช้กับเดือนที่ยังไม่สร้างเท่านั้น เงินเดือนของเดือนเดิมแก้ได้ที่หน้าเดือน" />
           <Form
@@ -135,6 +141,7 @@ export function SettingsView({
             </div>
           </dl>
         </section>
+        </>
       ) : (
         <section className="surface categories-panel">
           <SectionHead title="หมวดงบของคุณ" description="การเปลี่ยนชื่อสะท้อนในประวัติ หมวดที่มีประวัติให้เก็บถาวรแทนการลบ" action={

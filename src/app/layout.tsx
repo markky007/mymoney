@@ -41,13 +41,17 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
 };
+const themeScript = `try{var t=localStorage.getItem("mymoney-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 export const dynamic = "force-dynamic";
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="th" className={`${numerals.variable} ${thai.variable}`}>
+    <html lang="th" className={`${numerals.variable} ${thai.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

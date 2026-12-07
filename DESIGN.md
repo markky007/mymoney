@@ -2,22 +2,22 @@
 name: MyMoney
 description: ระบบภาพสำหรับจัดสรรเงินรายเดือนภาษาไทย
 colors:
-  canvas: "#f6f8fb"
+  canvas: "#f2faf8"
   surface: "#ffffff"
-  surface-muted: "#eef2f7"
-  text: "#172b4d"
-  muted: "#52627a"
-  border: "#d8e0ea"
-  control: "#7c8aa0"
-  primary: "#2458c6"
-  primary-hover: "#1b45a0"
-  primary-soft: "#eaf0fc"
-  positive: "#176349"
-  positive-soft: "#eaf5ef"
-  warning: "#805200"
-  warning-soft: "#fff4d6"
-  negative: "#b22d3c"
-  negative-soft: "#fbecef"
+  surface-muted: "#e6f5f1"
+  text: "#0f2a2e"
+  muted: "#486568"
+  border: "#cfe6e0"
+  control: "#6f9594"
+  primary: "#0f766e"
+  primary-hover: "#0b5d57"
+  primary-soft: "#dcf4ef"
+  positive: "#15803d"
+  positive-soft: "#edf8f1"
+  warning: "#92400e"
+  warning-soft: "#fff3d6"
+  negative: "#be123c"
+  negative-soft: "#fde8ec"
 typography:
   headline:
     fontFamily: "Manrope, IBM Plex Sans Thai, Tahoma, system-ui, sans-serif"
@@ -123,7 +123,7 @@ components:
 
 ## Overview
 
-MyMoney เป็นเครื่องมือจัดสรรเงินรายเดือนภาษาไทยในโหมด Operate: เห็นสถานะการเงิน อ่านยอด และลงมือทำต่อได้ในพื้นที่เดียว ใช้ palette เดิมและ Manrope คู่กับ IBM Plex Sans Thai ที่ self-host ไม่สร้างชื่อแบรนด์หรืออุปมาใหม่
+MyMoney เป็นเครื่องมือจัดสรรเงินรายเดือนภาษาไทยในโหมด Operate: เห็นสถานะการเงิน อ่านยอด และลงมือทำต่อได้ในพื้นที่เดียว ใช้ palette Fresh Teal (โทนสว่าง เหมาะกับการเงิน) และ Manrope คู่กับ IBM Plex Sans Thai ที่ self-host ไม่สร้างชื่อแบรนด์หรืออุปมาใหม่
 
 หน้าจอใช้ความต่างของตัวเลข น้ำหนักหัวข้อ เส้นขอบ และแนวจัดวางร่วมกัน เพื่อแยกเงินใช้จ่าย เงินเก็บ/ลงทุน และมูลค่าพอร์ตอย่างชัดเจน สีช่วยอธิบายสถานะพร้อมข้อความเสมอ
 
@@ -136,7 +136,7 @@ MyMoney เป็นเครื่องมือจัดสรรเงิน
 
 ## Colors
 
-คง palette D01: A · light theme เดิม สี primary สำหรับการกระทำและยอดสำคัญ สีสถานะไม่แทนความหมายของข้อความ
+ใช้ palette Fresh Teal: light theme โทนมิ้นต์สว่างและ dark theme teal เข้ม สี primary สำหรับการกระทำและยอดสำคัญ สีสถานะไม่แทนความหมายของข้อความ
 
 ### Primary
 - **Primary / Primary hover / Primary soft:** ปุ่มหลัก navigation ที่เลือก และ summary ยอดเหลือ
@@ -178,7 +178,7 @@ MyMoney เป็นเครื่องมือจัดสรรเงิน
 
 ## Elevation & Depth
 
-พื้นขาวบน canvas อ่อนและเส้นขอบสร้างระดับ Surface ปกติไม่มีเงา Dialog ใช้ `0 16px 64px #172b4d30` และ backdrop `#172b4d66`
+พื้นขาวบน canvas อ่อนและเส้นขอบสร้างระดับ Surface ปกติไม่มีเงา Dialog ใช้ `0 16px 64px #0f2a2e30` และ backdrop `#0f2a2e66`
 
 **The Border Before Shadow Rule.** พื้นผิวปกติใช้สีและเส้นขอบสร้างระดับ ใช้เงาเฉพาะ dialog
 
@@ -210,7 +210,7 @@ Surface และ dialog โค้ง 16px; controls 8px; tag 6px และ segm
 
 ### Don't:
 - **Don't** ใช้สีเพียงอย่างเดียวอธิบายสถานะหรือเปลี่ยนความหมาย expense/saving
-- **Don't** เพิ่มเงาบน surface ปกติหรือสร้าง palette/font ใหม่
+- **Don't** เพิ่มเงาบน surface ปกติหรือเพิ่มสี/font นอก palette Fresh Teal
 - **Don't** ย่อหรือตัดยอดเงินเพื่อรักษา grid หรือทำให้ทั้งหน้าเลื่อนแนวนอน
 
 หลักฐานปัจจุบัน: `docs/ui-redesign-verification.md` และ `.impeccable/review/` (22 ภาพ: month/transactions/trends/portfolio/settings/categories ที่ 375/552/1440px, entry ที่ 375/1440px, month-long/empty ที่ 375px) ผล lint, typecheck, 44 unit tests, Worker build และ 6 browser tests อ้างจากรายงานนั้น ไม่ใช่การรันใหม่ในรอบเอกสารนี้
@@ -241,31 +241,31 @@ Dark mode follows `prefers-color-scheme` only. Declare `color-scheme: light dark
 
 | Variable | Light | Dark |
 |---|---|---|
-| `--canvas` | #f6f8fb | #0e1726 |
-| `--surface` | #ffffff | #152238 |
-| `--surface-muted` | #eef2f7 | #203149 |
-| `--text` | #172b4d | #edf2fa |
-| `--muted` | #52627a | #b0bfd3 |
-| `--border` | #d8e0ea | #34465f |
-| `--control` | #7c8aa0 | #8193ad |
-| `--primary` | #2458c6 | #91b5ff |
-| `--primary-hover` | #1b45a0 | #b2caff |
-| `--primary-soft` | #eaf0fc | #203658 |
-| `--positive` | #176349 | #77d6ad |
-| `--positive-soft` | #eaf5ef | #183b32 |
-| `--warning` | #805200 | #f3ca78 |
-| `--warning-soft` | #fff4d6 | #41331b |
-| `--negative` | #b22d3c | #ff9ca7 |
-| `--negative-soft` | #fbecef | #432532 |
-| `--on-primary` | #ffffff | #102449 |
-| `--on-primary-muted` | #edf2ff | #102449 |
-| `--danger-fill` | #b22d3c | #b22d3c |
-| `--danger-hover` | #982333 | #982333 |
+| `--canvas` | #f2faf8 | #0a1b1e |
+| `--surface` | #ffffff | #102a2d |
+| `--surface-muted` | #e6f5f1 | #173a3d |
+| `--text` | #0f2a2e | #e9f6f4 |
+| `--muted` | #486568 | #a9c6c6 |
+| `--border` | #cfe6e0 | #2b4f52 |
+| `--control` | #6f9594 | #7fa6a5 |
+| `--primary` | #0f766e | #5eead4 |
+| `--primary-hover` | #0b5d57 | #99f6e4 |
+| `--primary-soft` | #dcf4ef | #14444a |
+| `--positive` | #15803d | #6ee7a0 |
+| `--positive-soft` | #edf8f1 | #12382a |
+| `--warning` | #92400e | #fbbf5c |
+| `--warning-soft` | #fff3d6 | #3d3216 |
+| `--negative` | #be123c | #fda4af |
+| `--negative-soft` | #fde8ec | #43212c |
+| `--on-primary` | #ffffff | #06302c |
+| `--on-primary-muted` | #e6fbf7 | #06302c |
+| `--danger-fill` | #be123c | #be123c |
+| `--danger-hover` | #9f1239 | #9f1239 |
 | `--on-danger` | #ffffff | #ffffff |
-| `--selection` | #c8d9fc | #304f7b |
-| `--backdrop` | #172b4d66 | #060b14b3 |
-| `--shadow-color` | #172b4d30 | #00000066 |
-| `--chart-remaining` | #a6b7cf | #8193ad |
+| `--selection` | #b8ece2 | #1f5a58 |
+| `--backdrop` | #0f2a2e66 | #031012b3 |
+| `--shadow-color` | #0f2a2e30 | #00000066 |
+| `--chart-remaining` | #a9c7c2 | #7fa6a5 |
 
 Normal text, placeholders and status text target ≥4.5:1 against their actual surfaces. Functional control boundaries and focus indicators target ≥3:1. Decorative surface separators (`--border`) are deliberately quiet, do not identify controls, and are exempt from the non-text contrast requirement. Controls use `--control`; selected controls use primary plus a label/state. Income/savings use positive, expense/overspend negative, warning warning, always with text. Filled danger actions use their own fill and inverse foreground so readable status text is never reused as a dark-mode button background.
 
