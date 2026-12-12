@@ -90,7 +90,8 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   const amount = dialog.getByRole("textbox", { name: "จำนวนเงิน (บาท)" });
-  expect(await amount.evaluate(el => getComputedStyle(el).fontSize)).toBe("16px");
+  // iOS zooms into inputs below 16px; the hero amount is larger on purpose.
+  expect(parseFloat(await amount.evaluate(el => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
   await amount.fill("1234.50");
   await page.screenshot({ path: `${directory}/entry-portrait.png`, scale: "css" });
   // A reduced visual area checks layout resilience; this does not emulate a physical iOS keyboard.

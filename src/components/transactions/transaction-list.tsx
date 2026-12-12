@@ -1,9 +1,10 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import type { Entry } from "@/lib/domain/models";
 import { bangkokToday, formatDate } from "@/lib/domain/calendar";
 import { formatMoney } from "@/lib/domain/money";
-import { ConfirmDialog, Notice, useMutation } from "../ui/controls";
+import { DeleteEntryDialog } from "./delete-entry-dialog";
+import { ExpenseCategoryIcon } from "../budget/expense-category-icon";
 export function TransactionList({
   entries,
   edit,
@@ -17,8 +18,7 @@ export function TransactionList({
   notify?: (text: string) => void;
   groupByDate?: boolean;
 }) {
-  const [deleting, setDeleting] = useState<Entry | null>(null),
-    mutation = useMutation();
+  const [deleting, setDeleting] = useState<Entry | null>(null);
   const listId = useId();
   const today = bangkokToday();
   const groups: { date: string; entries: Entry[] }[] = [];
@@ -37,8 +37,12 @@ export function TransactionList({
               <span>{group.entries.length} รายการ</span>
             </h3>}
             <div className="entry-list" role="list">
-              {group.entries.map((entry) => (
-                <article className="entry transaction-row" key={entry.id} role="listitem">
+              {group.entries.map((entry, rowIndex) => (
+                <article className="entry transaction-row" key={entry.id} role="listitem" style={{ "--i": Math.min(rowIndex, 8) } as CSSProperties}>
+                  <ExpenseCategoryIcon
+                    name={entry.categoryName ?? ""}
+                    kind={entry.type === "income" ? "income" : entry.kind === "saving" ? "saving" : "expense"}
+                  />
                   <div className="entry-info">
                     <strong>
                       {entry.categoryName ??
@@ -78,10 +82,7 @@ export function TransactionList({
                       <button
                         className="text-danger"
                         title="ลบรายการ"
-                        onClick={() => {
-                          mutation.setError("");
-                          setDeleting(entry);
-                        }}
+                        onClick={() => setDeleting(entry)}
                         aria-label={`ลบ ${entry.categoryName ?? "รายได้เสริม"} ${entry.occurredOn}`}
                       >
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></svg>
@@ -95,28 +96,15 @@ export function TransactionList({
         ))}
       </div>
       {deleting && (
-        <ConfirmDialog
-          title="ลบรายการนี้?"
-          confirmLabel="ลบรายการ"
-          pending={mutation.pending}
+        <DeleteEntryDialog
+          entry={deleting}
           onClose={() => setDeleting(null)}
-          onConfirm={() =>
-            mutation.run(
-              `/transactions/${deleting.id}`,
-              "DELETE",
-              {},
-              async () => {
-                setDeleting(null);
-                notify?.("ลบรายการแล้ว");
-                await refresh();
-              },
-            )
-          }
-        >
-          {deleting.categoryName ?? "รายได้เสริม"} · {formatDate(deleting.occurredOn)} ·{" "}
-          {formatMoney(deleting.amountSatang)} การลบจะปรับยอดของเดือนนี้และย้อนกลับไม่ได้
-          {mutation.error && <Notice error>{mutation.error}</Notice>}
-        </ConfirmDialog>
+          onDeleted={async () => {
+            setDeleting(null);
+            notify?.("ลบรายการแล้ว");
+            await refresh();
+          }}
+        />
       )}
     </>
   );

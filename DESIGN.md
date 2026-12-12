@@ -345,3 +345,7 @@ Analytics preserves all calculations and exact tables. Comparison series use hol
 Existing Loading now provides matching month, transaction, analytics/chart, settings/category, recurring and form/shell variants. Empty and error families use EmptyState and Notice; snapshot/chart statuses also use Notice. Onboarding uses SectionHead and a semantic optional-category fieldset with native checkmarks and ≥44px label targets. All monetary text inherits tabular numerals.
 
 Invalid borders remain negative through hover/focus while the existing 3px focus ring stays visible. Recovery links have ≥44px targets; checkbox focus frames the associated label. Inline money-error descriptions use each input's existing unique ID, without changing field keys or validation. Existing motion tokens, disabled opacity and prefers-reduced-motion rules remain authoritative. Native dialog lifecycle hooks, business handlers, APIs, routes, store behavior, data flow and financial/chart calculations are unchanged.
+
+## Motion และ sheet (มือถือ) — 12 ธันวาคม 2026
+
+Tokens ใหม่ใน `globals.css`: `--ease-sheet` cubic-bezier(.32,.72,0,1), `--motion-sheet-in` 300ms, `--motion-sheet-out` 200ms, `--motion-press` 120ms, `--sheet-radius` 24px. Animate เฉพาะ transform/opacity; sheet ใช้เป็นรูปแบบ entry/แก้ไขบนมือถือ รายละเอียดอยู่ใน `docs/ui-standard.md`

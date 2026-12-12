@@ -12,11 +12,19 @@ const icons = [
   { match: /ผ่อน|หนี้|บัตร|loan|debt|credit/i, path: "M3 5h18v14H3ZM3 10h18M7 15h3" },
 ];
 
-export function ExpenseCategoryIcon({ name }: { name: string }) {
-  const path = icons.find((icon) => icon.match.test(name))?.path
-    ?? "M5 3h14v18l-3-2-4 2-4-2-3 2ZM8 8h8m-8 4h8m-8 4h4";
+export function ExpenseCategoryIcon({ name, kind = "expense", inline = false }: {
+  name: string;
+  kind?: "expense" | "saving" | "income";
+  inline?: boolean;
+}) {
+  const fallback = kind === "saving"
+    ? "M4 17 10 11l4 4 6-7M15 8h5v5"
+    : kind === "income"
+      ? "M12 19V5m-6 6 6-6 6 6"
+      : "M5 3h14v18l-3-2-4 2-4-2-3 2ZM8 8h8m-8 4h8m-8 4h4";
+  const path = (kind === "expense" ? icons.find((icon) => icon.match.test(name))?.path : undefined) ?? fallback;
   return (
-    <svg className="expense-category-icon" width="20" height="20" viewBox="0 0 24 24"
+    <svg className={`expense-category-icon${inline ? " inline" : ""}`} width="20" height="20" viewBox="0 0 24 24"
       fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"
       strokeLinejoin="round" aria-hidden="true" focusable="false">
       <path d={path} />

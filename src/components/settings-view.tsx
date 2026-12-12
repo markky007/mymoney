@@ -15,6 +15,7 @@ import {
   Modal,
   MoneyInput,
   Notice,
+  Segmented,
   useMutation,
 } from "./ui/controls";
 
@@ -317,20 +318,19 @@ export function SettingsView({
                   }}
                 />
               </label>
-              <label>
-                ชนิดหมวด
-                <select
-                  value={kind}
-                  disabled={editing !== "new" && !!editing.referenced}
-                  onChange={(event) => {
-                    setKind(event.target.value);
-                    mark();
-                  }}
-                >
-                  <option value="expense">ใช้จ่าย</option>
-                  <option value="saving">เก็บ/ลงทุน</option>
-                </select>
-              </label>
+              <Segmented
+                label="ชนิดหมวด"
+                value={kind}
+                disabled={editing !== "new" && !!editing.referenced}
+                options={[
+                  ["expense", "ใช้จ่าย"],
+                  ["saving", "เก็บ/ลงทุน"],
+                ]}
+                onChange={(value) => {
+                  setKind(value);
+                  mark();
+                }}
+              />
               {editing !== "new" && !!editing.referenced && (
                 <p className="muted">
                   หมวดมีประวัติแล้ว จึงเปลี่ยนชนิดไม่ได้
@@ -339,6 +339,35 @@ export function SettingsView({
               )}
             </fieldset>
             {mutation.error && <Notice error>{mutation.error}</Notice>}
+            {editing !== "new" && (
+              <div className="category-manage">
+                {!editing.archivedAt && (
+                  <button
+                    type="button"
+                    disabled={mutation.pending}
+                    onClick={() => {
+                      setConfirm({ category: editing, action: "archive" });
+                      mutation.setError("");
+                    }}
+                  >
+                    เก็บถาวร
+                  </button>
+                )}
+                {!editing.referenced && (
+                  <button
+                    type="button"
+                    className="text-danger"
+                    disabled={mutation.pending}
+                    onClick={() => {
+                      setConfirm({ category: editing, action: "delete" });
+                      mutation.setError("");
+                    }}
+                  >
+                    ลบ
+                  </button>
+                )}
+              </div>
+            )}
             <div className="actions">
               <button className="primary" disabled={mutation.pending}>
                 บันทึกหมวด
@@ -360,6 +389,8 @@ export function SettingsView({
               confirm.action === "archive" ? { action: "archive" } : {},
               async () => {
                 setConfirm(null);
+                setEditing(null);
+                clear();
                 notify(confirm.action === "archive" ? "เก็บหมวดถาวรแล้ว" : "ลบหมวดแล้ว");
                 await refresh();
               },

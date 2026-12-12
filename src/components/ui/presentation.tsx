@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export function SectionHead({
   title,
@@ -44,7 +44,7 @@ export function MetricCard({
       <strong>{value}</strong>
       {progress && (
         <div className={`progress${tone === "over" ? " over" : ""}`} role="img" aria-label={progress.label}>
-          <i style={{ width: `${Math.min(100, Math.max(0, progress.percent ?? 0))}%` }} />
+          <i style={{ "--p": Math.min(100, Math.max(0, progress.percent ?? 0)) / 100 } as CSSProperties} />
         </div>
       )}
       {detail && <small>{detail}</small>}

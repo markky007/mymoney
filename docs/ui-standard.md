@@ -62,3 +62,21 @@ MoneyInput คง string ระหว่างกรอก ใช้ decimal inp
 อ้างอิงกฎ responsive ปัจจุบันใน CSS และ `docs/iphone17-verification.md`: viewport-fit=cover พร้อม safe-area สี่ด้านและเปิด zoom ตามปกติ. Mobile surface padding 16px, SectionHead 18px, secondary metric 24px, featured/trends metric 30px. Summary stack เมื่อยอดยาวอย่างน้อย 11 ตัว; จอ ≤374px ใช้เกณฑ์ 10 ตัว; tablet กฎ 12 ตัวคงเดิม. กฎนี้แทนรายละเอียด mobile ก่อนหน้า
 
 ปุ่มแก้เงินเดือนอยู่หัวข้อรายได้. Mobile budget แยกชื่อ/สถานะกับยอด/progress เป็นสองแถว; metadata/actions ของ transaction อยู่แถวร่วมกัน ยกเว้นจอแคบ. Select สูง 48px ใช้ SVG chevron และ native picker. ตารางกราฟเปิด/ซ่อนด้วยปุ่ม aria-expanded/controls บนมือถือ และแสดงตามเดิมบน desktop. Export เป็นสองคอลัมน์บนมือถือ. Dialog ติดตาม visualViewport resize/scroll; landscape จอเตี้ยใช้ navigation แนวนอนเป้าสัมผัส 44px
+
+
+## Mobile redesign — 12 ธันวาคม 2026 (แทนรายละเอียด entry panel ก่อนหน้า)
+
+เป้าหมาย: เพิ่ม/แก้รายการบน iPhone ให้ใช้มือเดียวและเห็นครบโดยไม่ต้องเลื่อน กฎส่วนนี้ใช้ ≤767px เป็นหลัก desktop คง side panel 520px เดิม
+
+- **Entry sheet** (`Modal panel`): bottom sheet โค้งบน 24px เว้นขอบบน 12px (หรือ safe-area) เห็นหน้าเดิมเป็นแถบบาง มี grab handle; ความสูงเต็ม visual viewport หักช่องว่างบน (ตำแหน่งมาจาก `--vv-height`/`--vv-top` ที่ `Modal` อัปเดตจาก `visualViewport`) ไม่ใช้ sheet ครึ่งความสูงเพราะชนกับคีย์บอร์ด iOS
+- **ลำดับฟิลด์**: จำนวนเงินขนาดใหญ่ (36px, `<input inputMode="decimal">` โฟกัสอัตโนมัติ) → ประเภท (`Segmented` มี thumb เลื่อน) → หมวด (chip มีไอคอน เลื่อนแนวนอน 2 แถวเมื่อมากกว่า 4 หมวด) → วันที่ + วันนี้/เมื่อวาน → โน้ต (ช่องเตี้ยขยายตอน focus) → แถบปุ่มติดล่าง
+- **MoneyInput** select ข้อความทั้งหมดเมื่อ focus เพื่อแทนที่ค่าเดิมได้ทันที (ทุกที่ที่ใช้)
+- **ลบ**: ในโหมดแก้ไขมีปุ่ม "ลบรายการนี้" (เปิด `DeleteEntryDialog` เดิม) ไอคอนถังขยะในแถวซ่อนที่ ≤1023px; ไม่มี swipe-to-delete/undo
+- **ปิด sheet**: ปุ่มปิด, Esc, แตะพื้นหลังด้านบน, ลากที่ handle/ส่วนหัวลง (เกิน 30% หรือ flick) ทุกทางผ่าน dirty guard เดียวกัน; ถ้ามีข้อมูลค้าง sheet เด้งกลับและขึ้น DiscardDialog ทางปิดใช้ `useExit` + `Modal closing/onExited` เพื่อเล่น exit animation
+- **Focus trap**: `Modal` วน Tab ภายใน dialog เองแม้เนื้อหาไม่เลื่อน
+- **งบรายหมวด**: ปุ่ม "จากงบ ฿x ✎" ในแถวงบเปิด dialog ช่องเดียว (PUT ทุกแถว เปลี่ยนเฉพาะหมวดนั้น); ตัวแก้งบทั้งเดือนมี `AllocationMeter` (จัดสรร/ยังไม่จัดสรร/เกิน + แถบ) ติดอยู่ในแถบปุ่มล่าง
+- **หมวด** (≤767px): แตะทั้งแถวเปิด dialog แก้ไข; เก็บถาวร/ลบอยู่ใน dialog; ชนิดหมวดเป็น `Segmented`
+- **การโหลด**: เปลี่ยนเดือน/ตัวกรองในหน้าเดิมคงเนื้อหาเดิมไว้ (opacity .55, `inert`, แถบ progress บนสุด) แทน skeleton ทั้งหน้า; เนื้อหาใหม่ fade-up 240ms
+- **Motion tokens**: `--ease-sheet: cubic-bezier(.32,.72,0,1)`, sheet เข้า 300ms/ออก 200ms, press `scale(.97)` 120ms เฉพาะ `hover: none`, progress เติมด้วย `scaleX(var(--p))`, แถวรายการ fade-up stagger 30ms (สูงสุด 8 แถว), toast มี exit; `prefers-reduced-motion` ปิดทั้งหมด (timeout สำรอง 260ms ทำให้ sheet ยังปิดได้)
+- **Tests**: font-size ช่องจำนวนเงินต้อง ≥16px (ไม่ใช่ =16px) เพื่อกัน iOS zoom; `tests/browser/mobile-flow.spec.ts` รันเป็น project หลัง `main` เพราะใช้ฐานข้อมูลร่วมกับ `mvp.spec.ts`
+- **ยังไม่ได้ตรวจบนอุปกรณ์จริง**: Chromium/WebKit จำลองคีย์บอร์ดและ dialog ของ Safari ไม่ได้ ต้องตรวจ sheet กับคีย์บอร์ด, drag-dismiss และความลื่นบน iPhone (Safari + Home Screen)

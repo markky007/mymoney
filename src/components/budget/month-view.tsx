@@ -1,5 +1,5 @@
 "use client";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { Summary, Entry } from "@/lib/domain/models";
 import { decimal } from "@/lib/client/api";
 import { formatMoney, parseMoney } from "@/lib/domain/money";
@@ -42,7 +42,8 @@ export function MonthView({
   const [editor, setEditor] = useState(false),
     [salaryOpen, setSalaryOpen] = useState(false);
   const [changed, setChanged] = useState(false),
-    [discarding, setDiscarding] = useState(false);
+    [discarding, setDiscarding] = useState(false),
+    [quick, setQuick] = useState<{ id: string; value: string } | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({}),
     [salary, setSalary] = useState("");
   const mutation = useMutation();
@@ -63,6 +64,7 @@ export function MonthView({
   function finish() {
     setEditor(false);
     setSalaryOpen(false);
+    setQuick(null);
     setChanged(false);
     onDirty(false);
   }
@@ -74,6 +76,7 @@ export function MonthView({
     if (changed) setDiscarding(true);
     else finish();
   }
+  const quickRow = quick ? data.rows.find((row) => row.categoryId === quick.id) : undefined;
   const budgetForm = (
     <>
       <p className="muted">
@@ -117,20 +120,9 @@ export function MonthView({
             />
           ))}
         </fieldset>
-        <Notice>
-          {total === null ? (
-            "กรุณาตรวจจำนวนเงินในทุกช่อง"
-          ) : (
-            <>
-              จัดสรร {formatMoney(total)} ·{" "}
-              {(data.salarySatang ?? 0) - total < 0
-                ? `จัดสรรเกินเงินเดือน ${formatMoney(total - (data.salarySatang ?? 0))} คุณยังบันทึกงบนี้ได้`
-                : `ยังไม่จัดสรร ${formatMoney((data.salarySatang ?? 0) - total)}`}
-            </>
-          )}
-        </Notice>
         {mutation.error && <Notice error>{mutation.error}</Notice>}
-        <div className="actions">
+        <div className="actions budget-actions">
+          <AllocationMeter total={total} salary={data.salarySatang ?? 0} />
           <button type="button" onClick={close} disabled={mutation.pending}>
             ยกเลิก
           </button>
@@ -187,7 +179,19 @@ export function MonthView({
                       </button>
                       <div className="budget-amount">
                         <strong className="budget-actual">{formatMoney(row.actualSatang)}</strong>
-                        <span className="budget-plan">จากงบ {formatMoney(row.budgetSatang)}</span>
+                        <button
+                          type="button"
+                          className="budget-plan budget-plan-edit"
+                          aria-label={`แก้งบ ${row.name}`}
+                          onClick={() => {
+                            mutation.setError("");
+                            setChanged(false);
+                            setQuick({ id: row.categoryId, value: decimal(row.budgetSatang) });
+                          }}
+                        >
+                          จากงบ {formatMoney(row.budgetSatang)}
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15v5Z" /></svg>
+                        </button>
                         <div
                           className={`progress ${kind === "saving" ? "saving" : row.remainingSatang < 0 ? "over" : ""}`}
                           role="img"
@@ -199,8 +203,8 @@ export function MonthView({
                         >
                           <i
                             style={{
-                              width: `${Math.min(100, row.percentage ?? (row.actualSatang ? 100 : 0))}%`,
-                            }}
+                              "--p": Math.min(100, row.percentage ?? (row.actualSatang ? 100 : 0)) / 100,
+                            } as CSSProperties}
                           />
                         </div>
                       </div>
@@ -264,6 +268,48 @@ export function MonthView({
           {budgetForm}
         </Modal>
       )}
+      {quick && quickRow && (
+        <Modal title={`งบ ${quickRow.name}`} onClose={close} pending={mutation.pending}>
+          <Form
+            submit={() => {
+              const amountSatang = parseMoney(quick.value);
+              return mutation.run(
+                `/months/${data.month}/budgets`,
+                "PUT",
+                { rows: data.rows.map((row) => ({ categoryId: row.categoryId, amountSatang: row.categoryId === quick.id ? amountSatang : row.budgetSatang })) },
+                async () => {
+                  finish();
+                  notify(`บันทึกงบ ${quickRow.name} แล้ว`);
+                  await refresh();
+                },
+              );
+            }}
+          >
+            <p className="muted">
+              ใช้ไปแล้ว {formatMoney(quickRow.actualSatang)} · เฉพาะเดือน {formatMonth(data.month)}
+            </p>
+            <MoneyInput
+              initialFocus
+              label="งบเดือนนี้ (บาท)"
+              value={quick.value}
+              onChange={(value) => {
+                setQuick({ id: quick.id, value });
+                mark();
+              }}
+              disabled={mutation.pending}
+            />
+            {mutation.error && <Notice error>{mutation.error}</Notice>}
+            <div className="actions">
+              <button type="button" onClick={close} disabled={mutation.pending}>
+                ยกเลิก
+              </button>
+              <button className="primary" disabled={mutation.pending}>
+                {mutation.pending ? "กำลังบันทึก…" : "บันทึกงบหมวดนี้"}
+              </button>
+            </div>
+          </Form>
+        </Modal>
+      )}
       {salaryOpen && (
         <Modal
           title="เงินเดือนของเดือนนี้"
@@ -314,6 +360,27 @@ export function MonthView({
           }}
         />
       )}
+    </div>
+  );
+}
+
+function AllocationMeter({ total, salary }: { total: number | null; salary: number }) {
+  if (total === null) return <div className="budget-meter" role="status">กรุณาตรวจจำนวนเงินในทุกช่อง</div>;
+  const over = total > salary;
+  const ratio = salary > 0 ? Math.min(1, total / salary) : total > 0 ? 1 : 0;
+  return (
+    <div className="budget-meter" data-over={over ? "true" : undefined} role="status">
+      <div className="budget-meter-text">
+        <strong>จัดสรร {formatMoney(total)}</strong>
+        <span>
+          {over
+            ? `จัดสรรเกินเงินเดือน ${formatMoney(total - salary)} คุณยังบันทึกงบนี้ได้`
+            : `ยังไม่จัดสรร ${formatMoney(salary - total)}`}
+        </span>
+      </div>
+      <div className={`progress${over ? " over" : ""}`} aria-hidden="true">
+        <i style={{ "--p": ratio } as CSSProperties} />
+      </div>
     </div>
   );
 }

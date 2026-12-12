@@ -47,6 +47,10 @@ const tabs = [
   { path: "/settings", label: "ตั้งค่า" },
 ];
 const subscribeNothing = () => () => {};
+const viewOf = (target: string) => {
+  const path = new URL(target, "https://app.invalid").pathname;
+  return path === "/" ? "/month" : path;
+};
 // Safari and Firefox on desktop render type="month" as a plain text field.
 function monthInputSupported() {
   const probe = document.createElement("input");
@@ -66,13 +70,19 @@ export function FinanceApp() {
   const [acceptedUrl, setAcceptedUrl] = useState(rawUrl),
     [state, setState] = useState<State>({ status: "loading" });
   const [entry, setEntry] = useState<Entry | "new" | null>(null),
-    [toast, setToast] = useState<{ id: number; text: string; tone: "default" | "error" } | null>(null);
+    [toast, setToast] = useState<{ id: number; text: string; tone: "default" | "error"; leaving?: boolean } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dismissToast = useCallback((id?: number) => {
+    // Let the exit animation play before the node goes away; a newer toast is never removed by an older timer.
+    setToast((current) => (current && (id === undefined || current.id === id) ? { ...current, leaving: true } : current));
+    setTimeout(() => setToast((current) => (current?.leaving && (id === undefined || current.id === id) ? null : current)), 180);
+  }, []);
   const notify = useCallback((text: string, tone: "default" | "error" = "default") => {
     if (toastTimer.current) clearTimeout(toastTimer.current);
-    setToast({ id: Date.now(), text, tone });
-    toastTimer.current = setTimeout(() => setToast(null), tone === "error" ? 9000 : 4500);
-  }, []);
+    const id = Date.now();
+    setToast({ id, text, tone });
+    toastTimer.current = setTimeout(() => dismissToast(id), tone === "error" ? 9000 : 4500);
+  }, [dismissToast]);
   useEffect(() => () => {
     if (toastTimer.current) clearTimeout(toastTimer.current);
   }, []);
@@ -124,7 +134,8 @@ export function FinanceApp() {
       const query = requestUrl.searchParams.toString(),
         view = requestUrl.pathname === "/" ? "/month" : requestUrl.pathname;
       // A silent reload (after a save) keeps the current page on screen and swaps in fresh data.
-      if (!silent) setState({ status: "loading" });
+      // Same page, other month/filter: keep the old content on screen (dimmed) instead of a skeleton flash.
+      if (!silent) setState((previous) => (previous.status === "ready" && viewOf(previous.url) === view ? previous : { status: "loading" }));
       try {
         parseMonth(month);
         const [categories, settings, setup] = await Promise.all([
@@ -220,8 +231,12 @@ export function FinanceApp() {
   } catch {
     /* The request error supplies a recovery action below. */
   }
-  const data =
+  const fresh =
     state.status === "ready" && state.url === acceptedUrl ? state.data : null;
+  const stale =
+    !fresh && state.status === "ready" && viewOf(state.url) === view ? state.data : null;
+  const data = fresh ?? stale;
+  const refreshing = !fresh && !!stale;
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main">
@@ -371,7 +386,8 @@ export function FinanceApp() {
               </button>
             )}
         </PageHeader>
-        {(state.status === "loading" ||
+        {refreshing && <div className="refresh-bar" aria-hidden="true" />}
+        {!data && (state.status === "loading" ||
           (state.status === "ready" && state.url !== acceptedUrl)) && (
           <Loading layout={view === "/month" ? "month" : view === "/transactions" ? "transactions" : view === "/trends" ? "analytics" : url.searchParams.get("section") === "categories" ? "categories" : "settings"} />
         )}
@@ -386,8 +402,9 @@ export function FinanceApp() {
             </div>
           </Notice>
         )}
-        {data &&
-          (view === "/settings" ? (
+        {data && (
+        <div className="view-body" key={`${view}:${data.summary.month}`} inert={refreshing} aria-busy={refreshing}>
+          {(view === "/settings" ? (
             <SettingsView
               data={data.settings}
               categories={data.categories}
@@ -417,7 +434,7 @@ export function FinanceApp() {
             />
           ) : view === "/month" ? (
             <MonthView
-              key={month}
+              key={data.summary.month}
               data={data.summary}
               notify={notify}
               refresh={refresh}
@@ -526,13 +543,15 @@ export function FinanceApp() {
               )}
             </>
           ))}
+        </div>
+        )}
         <footer>MyMoney · งบเดือนปฏิทิน ไม่มีการยกยอดคงเหลือ</footer>
       </main>
       <div className="toast-region" role="status" aria-live="polite" aria-atomic="true">
         {toast && (
-          <div className="toast" data-tone={toast.tone} key={toast.id}>
+          <div className="toast" data-tone={toast.tone} data-leaving={toast.leaving ? "" : undefined} key={toast.id}>
             <span>{toast.text}</span>
-            <button type="button" aria-label="ปิดข้อความแจ้ง" onClick={() => setToast(null)}>
+            <button type="button" aria-label="ปิดข้อความแจ้ง" onClick={() => dismissToast(toast.id)}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="m6 6 12 12M18 6 6 18" />
               </svg>
@@ -549,6 +568,10 @@ export function FinanceApp() {
           onClose={() => setEntry(null)}
           onSaved={async () => {
             notify("บันทึกรายการแล้ว");
+            await refresh();
+          }}
+          onDeleted={async () => {
+            notify("ลบรายการแล้ว");
             await refresh();
           }}
           onDirty={onDirty}

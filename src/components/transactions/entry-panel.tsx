@@ -15,8 +15,11 @@ import {
   Modal,
   MoneyInput,
   Notice,
+  Segmented,
+  useExit,
   useMutation,
 } from "../ui/controls";
+import { DeleteEntryDialog } from "./delete-entry-dialog";
 
 export function EntryPanel({
   entry,
@@ -24,6 +27,7 @@ export function EntryPanel({
   categories,
   onClose,
   onSaved,
+  onDeleted,
   onDirty,
 }: {
   entry?: Entry;
@@ -31,6 +35,7 @@ export function EntryPanel({
   categories: Category[];
   onClose: () => void;
   onSaved: () => Promise<void>;
+  onDeleted: () => Promise<void>;
   onDirty: (dirty: boolean) => void;
 }) {
   const [kind, setKind] = useState(
@@ -50,7 +55,9 @@ export function EntryPanel({
   const again = useRef(false),
     refocus = useRef(false),
     formRef = useRef<HTMLDivElement>(null);
-  const mutation = useMutation();
+  const mutation = useMutation(),
+    { closing, exit } = useExit(),
+    [deleting, setDeleting] = useState(false);
   useEffect(() => {
     // The form is disabled while saving, so focus returns to the amount once it is enabled again.
     if (!refocus.current || mutation.pending) return;
@@ -65,7 +72,7 @@ export function EntryPanel({
     if (changed) setDiscarding(true);
     else {
       onDirty(false);
-      onClose();
+      exit();
     }
   }
   async function save() {
@@ -98,7 +105,7 @@ export function EntryPanel({
           setChanged(false);
           refocus.current = true;
           setSavedCount((count) => count + 1);
-        } else onClose();
+        } else exit();
       },
     );
   }
@@ -107,6 +114,8 @@ export function EntryPanel({
     <Modal
       title={entry ? "แก้ไขรายการ" : "เพิ่มรายการ"}
       onClose={close}
+      onExited={onClose}
+      closing={closing}
       panel
       pending={mutation.pending}
     >
@@ -137,32 +146,32 @@ export function EntryPanel({
         }}
       >
         <fieldset disabled={mutation.pending}>
-          <legend>ประเภทรายการ</legend>
-          <div className="segmented">
-            {[
+          <MoneyInput
+            hero
+            required
+            initialFocus
+            value={amount}
+            onChange={(value) => {
+              setAmount(value);
+              dirty();
+            }}
+          />
+          <Segmented
+            label="ประเภทรายการ"
+            value={kind}
+            options={[
               ["expense", "ใช้จ่าย"],
               ["saving", "เก็บ/ลงทุน"],
               ["extra", "รายได้เสริม"],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={kind === value}
-                className={kind === value ? "selected" : ""}
-                onClick={() => {
-                  if (value !== kind) {
-                    setKind(value);
-                    setCategoryId("");
-                    setCategoryNotice(true);
-                    dirty();
-                  }
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {categoryNotice && (
+            ]}
+            onChange={(value) => {
+              setKind(value);
+              setCategoryId("");
+              setCategoryNotice(true);
+              dirty();
+            }}
+          />
+          {categoryNotice && kind !== "extra" && (
             <p className="muted" role="status">
               เปลี่ยนประเภทแล้ว กรุณาเลือกหมวดใหม่
             </p>
@@ -179,15 +188,6 @@ export function EntryPanel({
               }}
             />
           )}
-          <MoneyInput
-            required
-            initialFocus
-            value={amount}
-            onChange={(value) => {
-              setAmount(value);
-              dirty();
-            }}
-          />
           <DateField
             value={date}
             onChange={(value) => {
@@ -201,22 +201,33 @@ export function EntryPanel({
               ยอดทั้งสองเดือนจะเปลี่ยนตามวันที่นี้
             </Notice>
           )}
-          <label>
+          <label className="note-field">
             โน้ต
             <textarea
               name="note"
-              rows={3}
+              rows={2}
+              placeholder="ไม่บังคับ"
               value={note}
               onChange={(event) => {
                 setNote(event.target.value);
                 dirty();
               }}
             />
-            <small>{[...note].length}/500 ตัวอักษร</small>
+            <small className="note-count">{[...note].length}/500 ตัวอักษร</small>
             <FieldMessage name="note" />
           </label>
         </fieldset>
         {mutation.error && <Notice error>{mutation.error}</Notice>}
+        {entry && entry.incomeKind !== "salary" && (
+          <button
+            type="button"
+            className="text-danger entry-delete"
+            disabled={mutation.pending}
+            onClick={() => setDeleting(true)}
+          >
+            ลบรายการนี้
+          </button>
+        )}
         <div className="actions">
           <button type="button" className="cancel" onClick={close} disabled={mutation.pending}>
             ยกเลิก
@@ -252,7 +263,19 @@ export function EntryPanel({
         onDiscard={() => {
           setDiscarding(false);
           onDirty(false);
-          onClose();
+          exit();
+        }}
+      />
+    )}
+    {deleting && entry && (
+      <DeleteEntryDialog
+        entry={entry}
+        onClose={() => setDeleting(false)}
+        onDeleted={async () => {
+          setDeleting(false);
+          onDirty(false);
+          await onDeleted();
+          exit();
         }}
       />
     )}

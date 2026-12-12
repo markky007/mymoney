@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { api } from "@/lib/client/api";
 import { bangkokToday, formatMonth, monthOf } from "@/lib/domain/calendar";
 import {
@@ -168,7 +168,7 @@ export function TrendsView({
                 <p className="trend-kicker">{period}</p>
                 <p className="trend-big" data-tone="positive">{percent(savingRate)}</p>
                 <p className="trend-sentence">ของรายได้ถูกเก็บ/ลงทุน · เก็บ {money(saving)} จากรายได้ {money(income)}</p>
-                <div className="progress saving" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.max(0, (savingRate ?? 0) * 100))}%` }} /></div>
+                <div className="progress saving" aria-hidden="true"><i style={{ "--p": Math.min(1, Math.max(0, savingRate ?? 0)) } as CSSProperties} /></div>
               </section>
               <dl className="trend-stats">
                 <div><dt>พอร์ตล่าสุด</dt><dd>{money([...rows].reverse().find((r) => r.valueSatang !== null)?.valueSatang ?? null)}</dd></div>
@@ -209,7 +209,7 @@ export function TrendsView({
                         ? over ? `เกินงบ ${money(Math.abs(left!))} (งบ ${money(current.budgetSatang)})` : `ใช้ไป ${percent(used)} ของงบ · เหลือ ${money(left)}`
                         : "ยังไม่ได้ตั้งงบในเดือนนี้"}
                     </p>
-                    <div className={`progress${over ? " over" : ""}`} aria-hidden="true"><i style={{ width: `${Math.min(100, (used ?? 0) * 100)}%` }} /></div>
+                    <div className={`progress${over ? " over" : ""}`} aria-hidden="true"><i style={{ "--p": Math.min(1, used ?? 0) } as CSSProperties} /></div>
                     <p className="trend-compare">เทียบเดือนก่อน <Delta v={current.mom} good="down" /></p>
                   </section>
                 );

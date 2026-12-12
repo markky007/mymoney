@@ -6,12 +6,15 @@ import {
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type FormEvent,
   type ReactNode,
 } from "react";
 import { api } from "@/lib/client/api";
 import type { Category } from "@/lib/domain/models";
 import { bangkokToday } from "@/lib/domain/calendar";
+import { useSheetDrag } from "./use-sheet-drag";
+import { ExpenseCategoryIcon } from "../budget/expense-category-icon";
 
 const FieldErrors = createContext<Record<string, string>>({});
 export class FieldError extends Error {
@@ -177,6 +180,7 @@ export function MoneyInput({
   onChange,
   initialFocus = false,
   hint,
+  hero = false,
   ...props
 }: {
   label?: string;
@@ -187,29 +191,81 @@ export function MoneyInput({
   disabled?: boolean;
   initialFocus?: boolean;
   hint?: string;
+  /** Large amount field for the main task of a sheet. */
+  hero?: boolean;
 }) {
   const id = useId(),
     errors = useContext(FieldErrors),
     name = props.name ?? "amountSatang";
+  const input = (
+    <input
+      {...props}
+      name={name}
+      aria-invalid={!!errors[name]}
+      id={id}
+      inputMode="decimal"
+      enterKeyHint="done"
+      type="text"
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      // Editing an existing amount should replace it, not append to it.
+      onFocus={(event) => event.currentTarget.select()}
+      autoComplete="off"
+      data-initial-focus={initialFocus ? "" : undefined}
+      aria-describedby={[hint ? `${id}-help` : "", errors[name] ? `${id}-error` : ""].filter(Boolean).join(" ") || undefined}
+    />
+  );
   return (
-    <label htmlFor={id}>
+    <label htmlFor={id} className={hero ? "money-hero" : undefined}>
       {label}
-      <input
-        {...props}
-        name={name}
-        aria-invalid={!!errors[name]}
-        id={id}
-        inputMode="decimal"
-        type="text"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        autoComplete="off"
-        data-initial-focus={initialFocus ? "" : undefined}
-        aria-describedby={[hint ? `${id}-help` : "", errors[name] ? `${id}-error` : ""].filter(Boolean).join(" ") || undefined}
-      />
+      {hero ? (
+        <span className="money-hero-field">
+          <span aria-hidden="true">฿</span>
+          {input}
+        </span>
+      ) : (
+        input
+      )}
       {hint && <small id={`${id}-help`}>{hint}</small>}
       <FieldMessage name={name} id={`${id}-error`} />
     </label>
+  );
+}
+export function Segmented({
+  label,
+  options,
+  value,
+  onChange,
+  disabled = false,
+}: {
+  label: string;
+  options: readonly (readonly [string, string])[];
+  value: string;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+}) {
+  const index = Math.max(0, options.findIndex(([option]) => option === value));
+  return (
+    <div
+      className="segmented"
+      role="group"
+      aria-label={label}
+      style={{ "--seg-count": options.length, "--seg-index": index } as CSSProperties}
+    >
+      <span className="segmented-thumb" aria-hidden="true" />
+      {options.map(([option, text]) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={value === option}
+          className={value === option ? "selected" : ""}
+          disabled={disabled}
+          onClick={() => option !== value && onChange(option)}
+        >
+          {text}
+        </button>
+      ))}
+    </div>
   );
 }
 export function DateField({
@@ -268,11 +324,16 @@ export function CategorySelect({
   const choices = categories.filter(
     (c) => c.kind === kind && (!c.archivedAt || c.id === originalId),
   );
-  // One tap per choice (a select needs open, pick, confirm) and every category stays visible.
+  // One tap per choice (a select needs open, pick, confirm) and every category stays reachable.
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Editing an entry whose category sits off-screen in the scroller: bring it into view once.
+    grid.current?.querySelector<HTMLElement>("input:checked")?.parentElement?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, []);
   return (
     <fieldset className="category-chips">
       <legend>หมวด</legend>
-      <div className="chip-grid">
+      <div className="chip-grid" ref={grid} data-rows={choices.length > 4 ? "2" : "1"}>
         {choices.map((c, index) => (
           <label className="chip" key={c.id}>
             <input
@@ -284,6 +345,7 @@ export function CategorySelect({
               onChange={() => onChange(c.id)}
             />
             <span>
+              <ExpenseCategoryIcon name={c.name} kind={c.kind === "saving" ? "saving" : "expense"} inline />
               {c.name}
               {c.archivedAt ? " (เก็บถาวร)" : ""}
             </span>
@@ -295,21 +357,58 @@ export function CategorySelect({
     </fieldset>
   );
 }
+const EXIT_FALLBACK_MS = 260;
+/**
+ * Exit animation for sheets: the parent keeps the Modal mounted, flips `closing`, and unmounts it in
+ * `onExited`. Every way of closing (button, Esc, drag, save) should go through the parent's `exit()`.
+ */
+export function useExit() {
+  const [closing, setClosing] = useState(false);
+  return { closing, exit: () => setClosing(true) };
+}
 export function Modal({
   title,
   children,
   onClose,
   panel = false,
   pending = false,
+  closing = false,
+  onExited,
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
   panel?: boolean;
   pending?: boolean;
+  closing?: boolean;
+  onExited?: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null),
-    id = useId();
+    id = useId(),
+    exited = useRef(onExited);
+  useEffect(() => {
+    exited.current = onExited;
+  });
+  const drag = useSheetDrag(onClose, panel && !closing && !pending);
+  useEffect(() => {
+    if (!closing) return;
+    const el = ref.current;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      exited.current?.();
+    };
+    const timer = setTimeout(finish, EXIT_FALLBACK_MS);
+    const ended = (event: AnimationEvent) => {
+      if (event.target === el) finish();
+    };
+    el?.addEventListener("animationend", ended);
+    return () => {
+      clearTimeout(timer);
+      el?.removeEventListener("animationend", ended);
+    };
+  }, [closing]);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null,
       viewport = window.visualViewport;
@@ -317,8 +416,9 @@ export function Modal({
       if (!ref.current || !viewport) return;
       ref.current.style.maxHeight = `${viewport.height}px`;
       if (panel) {
-        ref.current.style.height = `${viewport.height}px`;
-        ref.current.style.top = `${viewport.offsetTop}px`;
+        // CSS positions the sheet from these (desktop side panel and mobile sheet differ).
+        ref.current.style.setProperty("--vv-height", `${viewport.height}px`);
+        ref.current.style.setProperty("--vv-top", `${viewport.offsetTop}px`);
       }
     }
     ref.current?.showModal();
@@ -337,15 +437,39 @@ export function Modal({
     <dialog
       ref={ref}
       className={panel ? "entry-panel" : ""}
+      data-closing={closing ? "" : undefined}
       aria-labelledby={id}
       onCancel={(event) => {
         event.preventDefault();
-        if (!pending) onClose();
+        if (!pending && !closing) onClose();
+      }}
+      onKeyDown={(event) => {
+        // Keep Tab inside the dialog even when its content does not scroll (browsers otherwise hand focus to the page).
+        if (event.key !== "Tab" || !ref.current) return;
+        const items = [...ref.current.querySelectorAll<HTMLElement>(
+          'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',
+        )].filter((item) => !(item as HTMLButtonElement).disabled && item.getClientRects().length > 0);
+        const first = items[0], last = items.at(-1);
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }}
+      onClick={(event) => {
+        // A tap on the dimmed page above a sheet closes it, like the close button.
+        if (!panel || pending || closing || event.target !== ref.current) return;
+        const box = ref.current.getBoundingClientRect();
+        if (event.clientY < box.top || event.clientX < box.left) onClose();
       }}
     >
-      <header className="dialog-head">
+      <header className="dialog-head" {...(panel ? drag : {})}>
+        {panel && <span className="sheet-grabber" aria-hidden="true" />}
         <h2 id={id}>{title}</h2>
-        <button type="button" onClick={onClose} disabled={pending}>
+        <button type="button" onClick={onClose} disabled={pending || closing}>
           ปิด
         </button>
       </header>
