@@ -75,7 +75,7 @@
   --motion-fast: 120ms;
   --motion-standard: 180ms;
   --ease-out: ease-out;
-  --bottom-nav-height: 64px;
+  --bottom-nav-height: 56px;
   --glass-bg: #ffffff8c;
   --glass-border: #ffffffb3;
   --glass-edge: #0f2a2e1f;
@@ -989,18 +989,59 @@ button { transition-property: background, border-color, color, opacity; }
   .page-head > .fab {
     position: fixed; z-index: 9; grid-column: auto; grid-row: auto; margin: 0;
     right: max(var(--space-4), env(safe-area-inset-right));
-    /* dock: 12px offset + 8px padding + 2px border + 64px item = 86px, plus 12px gap */
-    bottom: calc(98px + env(safe-area-inset-bottom));
+    /* dock: 12px offset + 8px padding + 2px border + 56px item = 78px, plus 12px gap */
+    bottom: calc(90px + env(safe-area-inset-bottom));
     min-height: var(--control-height-mobile); padding: 10px var(--space-5);
     border: 2px solid var(--canvas); border-radius: var(--radius-dock-item); gap: var(--space-2);
   }
-  .app-shell main { padding-bottom: calc(184px + env(safe-area-inset-bottom)); }
+  .app-shell main { padding-bottom: calc(172px + env(safe-area-inset-bottom)); }
   .toast-region { bottom: auto; top: max(var(--space-3), env(safe-area-inset-top)); }
 }
 @media (max-height: 480px) and (max-width: 1023px) {
   .app-shell main { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
-  .page-head > .fab { bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .page-head > .fab { bottom: calc(78px + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 1024px) {
   .page-head > .fab svg { display: none; }
+}
+
+/* Category chips and date shortcuts: logging an entry should take taps, not menus. */
+.category-chips { border: 0; padding: 0; margin: 0; min-width: 0; }
+.chip-grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip-grid > .chip { position: relative; display: inline-flex; flex-direction: row; margin: 0; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.chip span { display: inline-flex; align-items: center; min-height: var(--control-height); padding: 0 var(--space-4); border: var(--border-width) solid var(--control); border-radius: var(--radius-control); background: var(--surface); font-size: var(--text-sm); font-weight: var(--weight-label); transition: background var(--motion-standard) var(--ease-out), border-color var(--motion-standard) var(--ease-out); }
+.chip input:checked + span { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: var(--weight-strong); }
+.chip input:focus-visible + span { outline: var(--focus-width) solid var(--primary); outline-offset: var(--focus-offset); }
+.date-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2); }
+.date-field > label { min-width: 0; }
+.quick-dates { display: flex; gap: var(--space-2); }
+.quick-dates button { font-size: var(--text-sm); }
+.quick-dates button[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+/* Transactions filter: one segmented row for type, one row for category. */
+.type-filter { margin: 0; width: 100%; }
+.type-filter button { flex: 1; padding-inline: var(--space-2); white-space: nowrap; }
+.category-filter { min-width: 0; }
+
+@media (max-width: 1023px) {
+  .page-title p { display: none; }
+  .page-head { padding-bottom: var(--space-3); margin-bottom: var(--space-3); gap: var(--space-3); }
+  .filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-3); padding: var(--space-3); }
+  .filters .type-filter { grid-column: 1 / -1; }
+  .filters .category-filter { grid-column: 1; min-width: 0; }
+  .filters > button { grid-column: 2; width: auto; align-self: end; }
+  .filters .category-filter + button, .filters .type-filter + button { grid-column: 2; }
+  /* The whole transaction row opens the editor; the pencil stays as the visible cue. */
+  .transaction-row { position: relative; }
+  .transaction-row .entry-actions button:first-child::after { content: ""; position: absolute; inset: 0; }
+  .transaction-row .entry-actions button + button { position: relative; z-index: 1; }
+  .entry-panel .actions .cancel { display: none; }
+  .entry-panel .actions { flex-wrap: nowrap; justify-content: stretch; }
+  .entry-panel .actions > button { flex: 1; }
+  .entry-panel .actions > button.primary { flex: 1.4; }
+  .hero-categories { display: none; }
+  .category-info { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); }
+  .category-actions { padding-left: calc(var(--control-height) + var(--space-3)); }
+  button, a, summary, select, input[type="checkbox"], input[type="radio"] { touch-action: manipulation; }
 }

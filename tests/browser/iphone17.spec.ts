@@ -39,12 +39,15 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
       await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /viewport-fit=cover/);
       if (name !== "settings" && name !== "categories") {
         const monthInput = await page.locator(".month-bar input").boundingBox();
-        const currentMonth = await page.getByRole("button", { name: "เดือนปัจจุบัน", exact: true }).boundingBox();
         expect(monthInput!.height, "month picker touch target").toBe(48);
-        expect(currentMonth!.height, "current month touch target").toBe(48);
-        expect(currentMonth!.y, "current-month button sits below the month stepper").toBeGreaterThan(monthInput!.y);
-        const monthField = await page.locator(".month-field").boundingBox();
-        expect(currentMonth!.y, "current-month button leaves space below the month field").toBeGreaterThanOrEqual(monthField!.y + monthField!.height + 4);
+        const currentMonth = page.getByRole("button", { name: "เดือนปัจจุบัน", exact: true });
+        // The shortcut only appears when another month is open, so it does not depend on today's date.
+        if (await currentMonth.count()) {
+          const bounds = (await currentMonth.boundingBox())!;
+          expect(bounds.height, "current month touch target").toBe(48);
+          const monthField = await page.locator(".month-field").boundingBox();
+          expect(bounds.y, "current-month button leaves space below the month field").toBeGreaterThanOrEqual(monthField!.y + monthField!.height + 4);
+        }
         for (const step of await page.locator(".month-stepper .step").all()) expect((await step.boundingBox())!.height, "month stepper touch target").toBeGreaterThanOrEqual(44);
         await expect(page.locator(".month-value")).toContainText("2026");
         await expect(page.locator(".month-value")).not.toContainText(/2569|BE/);

@@ -143,7 +143,6 @@ export function TrendsView({
             </label>
           </Toolbar>
         </details>
-        <p className="trends-start-note">เริ่มติดตามตั้งแต่ธันวาคม 2026 · ไม่แสดงเดือนก่อนหน้า</p>
       </div>
       {error?.url === endpoint ? (
         <Notice error>

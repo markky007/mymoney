@@ -35,11 +35,18 @@ const numerals = localFont({
 export const metadata: Metadata = {
   title: "MyMoney · จัดสรรเงินรายเดือน",
   description: "จัดงบ บันทึกรายจ่าย และแยกเงินเก็บในแต่ละเดือน",
+  // Home Screen launch on iPhone: full screen, no Safari chrome.
+  appleWebApp: { capable: true, title: "MyMoney", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2faf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1b1e" },
+  ],
 };
 const themeScript = `try{var t=localStorage.getItem("mymoney-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 export const dynamic = "force-dynamic";

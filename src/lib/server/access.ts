@@ -79,6 +79,10 @@ export function isPublicPath(pathname: string) {
     pathname === "/login" ||
     pathname === "/api/auth/login" ||
     pathname === "/api/auth/logout" ||
+    // Home Screen install assets: static, contain no account data, fetched without a session.
+    pathname === "/manifest.webmanifest" ||
+    pathname === "/icon.png" ||
+    pathname === "/apple-icon.png" ||
     pathname.startsWith("/_next/static/")
   );
 }

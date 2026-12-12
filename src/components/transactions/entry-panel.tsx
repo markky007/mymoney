@@ -167,15 +167,6 @@ export function EntryPanel({
               เปลี่ยนประเภทแล้ว กรุณาเลือกหมวดใหม่
             </p>
           )}
-          <MoneyInput
-            required
-            initialFocus
-            value={amount}
-            onChange={(value) => {
-              setAmount(value);
-              dirty();
-            }}
-          />
           {kind !== "extra" && (
             <CategorySelect
               categories={categories}
@@ -188,6 +179,15 @@ export function EntryPanel({
               }}
             />
           )}
+          <MoneyInput
+            required
+            initialFocus
+            value={amount}
+            onChange={(value) => {
+              setAmount(value);
+              dirty();
+            }}
+          />
           <DateField
             value={date}
             onChange={(value) => {
@@ -218,7 +218,7 @@ export function EntryPanel({
         </fieldset>
         {mutation.error && <Notice error>{mutation.error}</Notice>}
         <div className="actions">
-          <button type="button" onClick={close} disabled={mutation.pending}>
+          <button type="button" className="cancel" onClick={close} disabled={mutation.pending}>
             ยกเลิก
           </button>
           {!entry && (

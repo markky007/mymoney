@@ -343,14 +343,14 @@ export function FinanceApp() {
                 {chevron("right")}
               </button>
             </div>
-            <div className="month-context">
-              <button disabled={month === currentMonth} onClick={() => navigate(`${view}?month=${currentMonth}`)}>
-                เดือนปัจจุบัน
-              </button>
-              {month !== currentMonth && (
+            {month !== currentMonth && (
+              <div className="month-context">
+                <button onClick={() => navigate(`${view}?month=${currentMonth}`)}>
+                  เดือนปัจจุบัน
+                </button>
                 <p className="muted">กำลังดูเดือนอื่น · แก้ไขได้เฉพาะเดือนนั้น</p>
-              )}
-            </div>
+              </div>
+            )}
             {view === "/trends" && (
               <p className="muted month-note">
                 {trendsClamped
@@ -428,24 +428,27 @@ export function FinanceApp() {
           ) : (
             <>
               <Toolbar label="ตัวกรองรายการ">
-                <label>
-                  ประเภท
-                  <select
-                    value={
-                      url.searchParams.get("kind") ??
-                      url.searchParams.get("type") ??
-                      ""
-                    }
-                    onChange={(event) => filter("kind", event.target.value)}
-                  >
-                    <option value="">ทุกประเภท</option>
-                    <option value="expense">ใช้จ่าย</option>
-                    <option value="saving">เก็บ/ลงทุน</option>
-                    <option value="income">รายได้</option>
-                  </select>
-                </label>
+                <div className="type-filter section-tabs" role="group" aria-label="ประเภท">
+                  {[
+                    ["", "ทั้งหมด"],
+                    ["expense", "ใช้จ่าย"],
+                    ["saving", "เก็บ/ลงทุน"],
+                    ["income", "รายได้"],
+                  ].map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={
+                        (url.searchParams.get("kind") ?? url.searchParams.get("type") ?? "") === value
+                      }
+                      onClick={() => filter("kind", value)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
                 {url.searchParams.get("type") !== "income" && (
-                  <label>
+                  <label className="category-filter">
                     หมวด
                     <select
                       value={url.searchParams.get("categoryId") ?? ""}

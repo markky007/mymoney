@@ -63,6 +63,8 @@ describe("session auth", () => {
     expect(isPublicPath("/api/auth/login")).toBe(true);
     expect(isPublicPath("/api/auth/logout")).toBe(true);
     expect(isPublicPath("/_next/static/chunk.js")).toBe(true);
+    expect(isPublicPath("/manifest.webmanifest")).toBe(true);
+    expect(isPublicPath("/apple-icon.png")).toBe(true);
     expect(isPublicPath("/")).toBe(false);
     expect(isPublicPath("/api/health")).toBe(false);
     expect(isPublicPath("/_next/image")).toBe(false);

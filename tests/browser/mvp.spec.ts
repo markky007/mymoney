@@ -52,9 +52,7 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
     await dialog.getByRole("button", { name: kind, exact: true }).click();
     await dialog.getByRole("textbox", { name: /จำนวนเงิน/ }).fill(amount);
     if (category)
-      await dialog
-        .getByRole("combobox", { name: "หมวด", exact: true })
-        .selectOption({ label: category });
+      await dialog.getByRole("radio", { name: category, exact: true }).check();
     await dialog
       .getByRole("button", { name: "บันทึกรายการ", exact: true })
       .click();
@@ -80,9 +78,7 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
   });
   await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).click();
   await dialog.getByRole("textbox", { name: /จำนวนเงิน/ }).fill("2.75");
-  await dialog
-    .getByRole("combobox", { name: "หมวด", exact: true })
-    .selectOption({ label: "อาหารและเครื่องดื่ม" });
+  await dialog.getByRole("radio", { name: "อาหารและเครื่องดื่ม", exact: true }).check();
   await dialog
     .getByRole("button", { name: "บันทึกรายการ", exact: true })
     .click();
@@ -104,9 +100,7 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
   // Session expiry preserves the draft and can be retried after authentication resumes.
   await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).click();
   await dialog.getByRole("textbox", { name: /จำนวนเงิน/ }).fill("1.00");
-  await dialog
-    .getByRole("combobox", { name: "หมวด", exact: true })
-    .selectOption({ label: "อาหารและเครื่องดื่ม" });
+  await dialog.getByRole("radio", { name: "อาหารและเครื่องดื่ม", exact: true }).check();
   await page.route("**/api/transactions", (route) =>
     route.continue({
       headers: { ...route.request().headers(), "x-test-session": "off" },
@@ -127,8 +121,9 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
 
   await page.getByRole("link", { name: "รายการ", exact: true }).click();
   await page
-    .getByRole("combobox", { name: "ประเภท", exact: true })
-    .selectOption("saving");
+    .getByRole("group", { name: "ประเภท", exact: true })
+    .getByRole("button", { name: "เก็บ/ลงทุน", exact: true })
+    .click();
   await expect(page).toHaveURL(/kind=saving/);
   await expect(page.locator(".entry")).toHaveCount(1);
   await page.locator(".entry").getByRole("button", { name: /แก้ไข/ }).click();
@@ -254,9 +249,7 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
   await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).click();
   await dialog.getByRole("textbox", { name: /จำนวนเงิน/ }).fill("99999999.99");
   await dialog.getByRole("button", { name: "เก็บ/ลงทุน", exact: true }).click();
-  await dialog
-    .getByRole("combobox", { name: "หมวด", exact: true })
-    .selectOption({ label: "เก็บ/ลงทุน" });
+  await dialog.getByRole("radio", { name: "เก็บ/ลงทุน", exact: true }).check();
   await dialog
     .getByLabel("โน้ต")
     .fill("ภาษาไทยทดสอบการพิมพ์และข้อความยาว ".repeat(12));
@@ -334,9 +327,7 @@ test("zero salary, long Thai labels, Unicode notes, 200% zoom, keyboard and shor
   await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("textbox", { name: /จำนวนเงิน/ }).fill("0.001");
-  await dialog
-    .getByRole("combobox", { name: "หมวด", exact: true })
-    .selectOption(category.data.id);
+  await dialog.locator(`input[name="categoryId"][value="${category.data.id}"]`).check({ force: true });
   await dialog
     .getByRole("button", { name: "บันทึกรายการ", exact: true })
     .click();

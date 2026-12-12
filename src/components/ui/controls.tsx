@@ -11,6 +11,7 @@ import {
 } from "react";
 import { api } from "@/lib/client/api";
 import type { Category } from "@/lib/domain/models";
+import { bangkokToday } from "@/lib/domain/calendar";
 
 const FieldErrors = createContext<Record<string, string>>({});
 export class FieldError extends Error {
@@ -219,7 +220,12 @@ export function DateField({
   onChange: (value: string) => void;
 }) {
   const id = useId();
+  const [{ today, yesterday }] = useState(() => ({
+    today: bangkokToday(),
+    yesterday: bangkokToday(new Date(Date.now() - 86_400_000)),
+  }));
   return (
+    <div className="date-field">
     <label htmlFor={id}>
       วันที่ (ค.ศ.)
       <input
@@ -233,6 +239,17 @@ export function DateField({
         onChange={(event) => onChange(event.target.value)}
       />
     </label>
+    <div className="quick-dates" role="group" aria-label="เลือกวันที่เร็ว">
+      {[
+        [today, "วันนี้"],
+        [yesterday, "เมื่อวาน"],
+      ].map(([date, label]) => (
+        <button key={date} type="button" aria-pressed={value === date} onClick={() => onChange(date)}>
+          {label}
+        </button>
+      ))}
+    </div>
+    </div>
   );
 }
 export function CategorySelect({
@@ -248,30 +265,34 @@ export function CategorySelect({
   onChange: (value: string) => void;
   originalId?: string | null;
 }) {
-  const id = useId();
   const choices = categories.filter(
     (c) => c.kind === kind && (!c.archivedAt || c.id === originalId),
   );
+  // One tap per choice (a select needs open, pick, confirm) and every category stays visible.
   return (
-    <label htmlFor={id}>
-      หมวด
-      <select
-        id={id}
-        name="categoryId"
-        required
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-      >
-        <option value="">เลือกหมวด</option>
-        {choices.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.name}
-            {c.archivedAt ? " (เก็บถาวร)" : ""}
-          </option>
+    <fieldset className="category-chips">
+      <legend>หมวด</legend>
+      <div className="chip-grid">
+        {choices.map((c, index) => (
+          <label className="chip" key={c.id}>
+            <input
+              type="radio"
+              name="categoryId"
+              value={c.id}
+              required={index === 0}
+              checked={value === c.id}
+              onChange={() => onChange(c.id)}
+            />
+            <span>
+              {c.name}
+              {c.archivedAt ? " (เก็บถาวร)" : ""}
+            </span>
+          </label>
         ))}
-      </select>
+      </div>
       {choices.length === 0 && <small>เพิ่มหมวดได้ในหน้าตั้งค่า</small>}
-    </label>
+      <FieldMessage name="categoryId" />
+    </fieldset>
   );
 }
 export function Modal({
@@ -442,7 +463,9 @@ export function Form({
       const message = (error as Error).message;
       setError(message);
       setFields({ [field]: message });
-      const control = form.elements.namedItem(field) as HTMLElement | null;
+      const named = form.elements.namedItem(field);
+      // Radio groups come back as a RadioNodeList: focus the first option.
+      const control = (named instanceof RadioNodeList ? named[0] : named) as HTMLElement | null;
       (
         control ?? form.querySelector<HTMLElement>("input,select,textarea")
       )?.focus();
