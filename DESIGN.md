@@ -61,6 +61,8 @@ rounded:
   surface: "16px"
   tag: "6px"
   segmented: "10px"
+  dock: "32px"
+  dock-item: "28px"
 spacing:
   step-4: "4px"
   step-8: "8px"
@@ -162,7 +164,7 @@ MyMoney เป็นเครื่องมือจัดสรรเงิน
 - **Title:** หัวข้อ section 20px; หัวข้อย่อย 16px
 - **Metric:** 36px desktop / 30px พื้นที่แคบและ mobile, น้ำหนัก 600
 - **Body:** 16px/1.6, ย่อหน้าไม่เกิน 72ch
-- **Label:** 14px; รายละเอียด navigation มือถือ 13px และข้อมูลรองบางส่วน 12px
+- **Label:** 14px; รายละเอียด navigation มือถือและข้อมูลรอง 13px (เดิม 12px; ปรับขึ้นเพื่ออ่านสระ/วรรณยุกต์ไทยได้)
 
 **The Money First Rule.** จำนวนเงินใช้ tabular numerals และ formatMoney; ยอดเงินจริงแสดงสองตำแหน่ง ไม่ย่อเป็น M หรือซ่อนด้วย ellipsis ปรับ grid ให้รองรับความกว้างก่อน
 
@@ -199,6 +201,11 @@ Surface และ dialog โค้ง 16px; controls 8px; tag 6px และ segm
 - **Feedback / Settings:** Notice แยก status/error, EmptyState ให้ทางไปต่อ, Loading แสดง skeleton ไม่ปลอมยอดเป็นศูนย์ Settings แยกทั่วไป/หมวด พร้อม drag handle 44px ที่ใช้ keyboard ขึ้น/ลงได้ SnapshotForm แยกมูลค่าพอร์ตสิ้นเดือนจากยอดเก็บระหว่างเดือน ExportPanel ระบุขอบเขตข้อมูลและสถานะกำลังเตรียมไฟล์
 - **ChartWithTable:** native SVG bar/line คู่กับตารางค่าจริง ไม่เพิ่ม chart library แยกซีรีส์ด้วยสี/เส้นประ/จุด; bar ฐานศูนย์ snapshot gap ไม่ลากข้าม มี keyboard focus/click status และคำอธิบายสูตร ไม่มี dual axis/donut หรือ animation ของกราฟ
 - **Motion:** transition สี/พื้น/ขอบ 180ms ease-out; ปิด transition/animation และ smooth scrolling เมื่อ prefers-reduced-motion
+
+- **Add entry button (`.fab`):** ปุ่มหลัก "เพิ่มรายการ" เป็นปุ่มเดียวใน DOM; บนจอ <1024px ลอยเหนือ dock ด้านขวา (fixed, ขอบ canvas 2px, ไม่มีเงา, radius dock-item) บนเดสก์ท็อปอยู่ใน page header เมื่อเปิดฟอร์มให้โฟกัสช่องจำนวนเงินทันที
+- **Toast:** ข้อความสั้นหลังบันทึก/ลบ อยู่ใน live region ที่ mount ตลอด (`role=status`) บนมือถืออยู่ด้านบน เดสก์ท็อปอยู่ด้านล่าง หายเองใน 4.5 วินาที (ข้อผิดพลาด 9 วินาที) มีปุ่มปิด ไม่ใช้แทนข้อผิดพลาดของฟอร์ม
+- **Month stepper:** ‹ เดือน › ใช้เปลี่ยนเดือนทีละหนึ่ง; ช่องเลือกเดือนใช้ `type=month` และมีช่องข้อความ `YYYY-MM` ที่มองเห็นเมื่อเบราว์เซอร์ไม่รองรับ แนวโน้มปิดการถอยก่อน ธ.ค. 2026
+- **Discard / confirm dialogs:** การทิ้งการแก้ไขและยืนยันข้ามเดือนใช้ `ConfirmDialog` ที่ปุ่มบอกการกระทำ ("ลบรายการ", "ทิ้งการแก้ไข") ไม่ใช้ `window.confirm`; ยกเว้น guard เปลี่ยนหน้าและ `beforeunload`
 
 ## Do's and Don'ts
 
@@ -273,7 +280,7 @@ Normal text, placeholders and status text target ≥4.5:1 against their actual s
 
 | Tokens | Values / role |
 |---|---|
-| `--text-xs`, `--text-nav`, `--text-sm`, `--text-body` | 12, 13, 14, 16px; metadata, mobile navigation, labels, body |
+| `--text-xs`, `--text-nav`, `--text-sm`, `--text-body` | 13, 13, 14, 16px; metadata, mobile navigation, labels, body |
 | `--text-subtitle`, `--text-title`, `--text-headline-mobile`, `--text-headline` | 18, 20, 24, 28px |
 | `--text-metric-compact`, `--text-metric` | 30, 36px |
 | `--weight-body`, `--weight-label`, `--weight-strong` | 400, 500, 600 |

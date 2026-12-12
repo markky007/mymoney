@@ -133,10 +133,13 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
   await expect(page.locator(".entry")).toHaveCount(1);
   await page.locator(".entry").getByRole("button", { name: /แก้ไข/ }).click();
   await dialog.getByLabel("วันที่ (ค.ศ.)").fill("2027-01-01");
-  await expect(dialog.getByRole("status")).toContainText("2027-01");
-  page.once("dialog", (prompt) => prompt.accept());
+  await expect(dialog.getByRole("status")).toContainText("มกราคม 2027");
   await dialog
     .getByRole("button", { name: "บันทึกรายการ", exact: true })
+    .click();
+  await page
+    .getByRole("dialog", { name: "บันทึกไปเดือนอื่น?" })
+    .getByRole("button", { name: "บันทึกต่อ", exact: true })
     .click();
   await expect(dialog).toHaveCount(0);
   await expect(
@@ -146,8 +149,9 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
   await expect(page.locator(".entry")).toHaveCount(1);
   await page.locator(".entry").getByRole("button", { name: /ลบ/ }).click();
   await expect(dialog).toContainText("฿6,000.50");
-  await dialog.getByRole("button", { name: "ยืนยัน", exact: true }).click();
+  await dialog.getByRole("button", { name: "ลบรายการ", exact: true }).click();
   await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "ลบรายการแล้ว" })).toBeVisible();
   await expect(page.locator(".entry")).toHaveCount(0);
 
   // Dirty draft protection, focus return, and keyboard trap.
@@ -158,11 +162,13 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
   expect(
     await page.evaluate(() => !!document.activeElement?.closest("dialog")),
   ).toBe(true);
-  page.once("dialog", (prompt) => prompt.dismiss());
+  const discard = page.getByRole("dialog", { name: "ทิ้งการแก้ไขที่ยังไม่บันทึก?" });
   await page.keyboard.press("Escape");
-  await expect(dialog).toBeVisible();
-  page.once("dialog", (prompt) => prompt.accept());
+  await expect(discard).toBeVisible();
+  await discard.getByRole("button", { name: "กลับไปแก้ต่อ", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "เพิ่มรายการ" })).toBeVisible();
   await page.keyboard.press("Escape");
+  await discard.getByRole("button", { name: "ทิ้งการแก้ไข", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "เพิ่มรายการ", exact: true }),
@@ -218,7 +224,7 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
     .filter({ hasText: "อาหารและเครื่องดื่ม" })
     .getByRole("button", { name: "เก็บถาวร", exact: true })
     .click();
-  await dialog.getByRole("button", { name: "ยืนยัน", exact: true }).click();
+  await dialog.getByRole("button", { name: "เก็บหมวดถาวร", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await page.getByRole("link", { name: "รายการ", exact: true }).click();
   await page.getByLabel("เลือกเดือน (ค.ศ.)").fill("2026-12");
@@ -261,8 +267,11 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
     path: "docs/evidence/phase-1/entry-390.png",
     fullPage: true,
   });
-  page.once("dialog", (prompt) => prompt.accept());
   await page.keyboard.press("Escape");
+  await page
+    .getByRole("dialog", { name: "ทิ้งการแก้ไขที่ยังไม่บันทึก?" })
+    .getByRole("button", { name: "ทิ้งการแก้ไข", exact: true })
+    .click();
 
   // Failed month loading must never present previous values under the new month.
   await page.route("**/api/months/2027-06", (route) =>
@@ -284,7 +293,7 @@ test("MVP through compiled Worker: setup, budget, entries, history, failures, an
   await expect(page.locator(".metrics")).toBeVisible();
   await page.goBack();
   await expect(page.getByLabel("เลือกเดือน (ค.ศ.)")).toHaveValue("2026-12");
-  await expect(page.locator(".metrics")).toContainText("104.00");
+  await expect(page.locator(".month-hero")).toContainText("104.00");
   await page.goForward();
   await expect(page.getByLabel("เลือกเดือน (ค.ศ.)")).toHaveValue("2027-06");
   result = await (await request.get("/api/months/2026-12")).json();
@@ -359,7 +368,7 @@ test("zero salary, long Thai labels, Unicode notes, 200% zoom, keyboard and shor
     .getByRole("button", { name: "บันทึกรายการ", exact: true })
     .click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.locator(".metrics")).toContainText("99,999,999.99");
+  await expect(page.locator(".month-hero")).toContainText("99,999,999.99");
   await page.setViewportSize({ width: 640, height: 900 });
   await page.evaluate(() => {
     document.body.style.zoom = "2";

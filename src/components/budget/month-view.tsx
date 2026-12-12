@@ -3,7 +3,9 @@ import { useState, useSyncExternalStore } from "react";
 import type { Summary, Entry } from "@/lib/domain/models";
 import { decimal } from "@/lib/client/api";
 import { formatMoney, parseMoney } from "@/lib/domain/money";
+import { formatMonth } from "@/lib/domain/calendar";
 import {
+  DiscardDialog,
   EmptyState,
   FieldError,
   Form,
@@ -24,12 +26,14 @@ function subscribeDesktop(change: () => void) {
 }
 export function MonthView({
   data,
+  notify,
   refresh,
   editEntry,
   onDirty,
   navigate,
 }: {
   data: Summary;
+  notify: (text: string) => void;
   refresh: () => Promise<void>;
   editEntry: (entry: Entry) => void;
   onDirty: (dirty: boolean) => void;
@@ -37,6 +41,8 @@ export function MonthView({
 }) {
   const [editor, setEditor] = useState(false),
     [salaryOpen, setSalaryOpen] = useState(false);
+  const [changed, setChanged] = useState(false),
+    [discarding, setDiscarding] = useState(false);
   const [draft, setDraft] = useState<Record<string, string>>({}),
     [salary, setSalary] = useState("");
   const mutation = useMutation();
@@ -54,12 +60,19 @@ export function MonthView({
   } catch {
     total = null;
   }
+  function finish() {
+    setEditor(false);
+    setSalaryOpen(false);
+    setChanged(false);
+    onDirty(false);
+  }
+  function mark() {
+    setChanged(true);
+    onDirty(true);
+  }
   function close() {
-    if (window.confirm("ต้องการทิ้งการแก้ไขที่ยังไม่บันทึกหรือไม่?")) {
-      setEditor(false);
-      setSalaryOpen(false);
-      onDirty(false);
-    }
+    if (changed) setDiscarding(true);
+    else finish();
   }
   const budgetForm = (
     <>
@@ -83,8 +96,8 @@ export function MonthView({
             "PUT",
             { rows },
             async () => {
-              onDirty(false);
-              setEditor(false);
+              finish();
+              notify("บันทึกงบเดือนนี้แล้ว");
               await refresh();
             },
           );
@@ -99,7 +112,7 @@ export function MonthView({
               value={draft[row.categoryId] ?? "0"}
               onChange={(value) => {
                 setDraft({ ...draft, [row.categoryId]: value });
-                onDirty(true);
+                mark();
               }}
             />
           ))}
@@ -132,6 +145,7 @@ export function MonthView({
     <div className="month-overview">
       <MonthHero data={data} navigate={navigate} editSalary={() => {
         setSalary(decimal(data.salarySatang ?? 0));
+        setChanged(false);
         setSalaryOpen(true);
         mutation.setError("");
       }} />
@@ -139,7 +153,7 @@ export function MonthView({
         <SectionHead title="งบของเดือนนี้" description={`จัดสรรจากเงินเดือน · ${(data.unallocatedSatang ?? 0) < 0 ? "จัดสรรเกิน" : "ยังไม่จัดสรร"} ${formatMoney(Math.abs(data.unallocatedSatang ?? 0))} · รายได้เสริมแยกจากงบ`} action={
           <button onClick={() => {
             setDraft(Object.fromEntries(data.rows.map((row) => [row.categoryId, decimal(row.budgetSatang)])));
-            setEditor(true); mutation.setError("");
+            setChanged(false); setEditor(true); mutation.setError("");
           }}>ตั้งงบเดือนนี้</button>
         } />
         {editor && desktop && <section className="surface budget-editor" aria-label="แก้ไขงบเดือนนี้">{budgetForm}</section>}
@@ -231,6 +245,7 @@ export function MonthView({
             entries={data.recent}
             edit={editEntry}
             refresh={refresh}
+            notify={notify}
           />
         ) : (
           <EmptyState title="ยังไม่มีรายการในเดือนนี้">
@@ -262,21 +277,22 @@ export function MonthView({
                 "PUT",
                 { amountSatang: parseMoney(salary) },
                 async () => {
-                  onDirty(false);
-                  setSalaryOpen(false);
+                  finish();
+                  notify("บันทึกเงินเดือนแล้ว");
                   await refresh();
                 },
               )
             }
           >
             <p>
-              แก้เฉพาะเดือน {data.month} เงินเดือนตั้งต้นในหน้าตั้งค่าจะคงเดิม
+              แก้เฉพาะเดือน {formatMonth(data.month)} เงินเดือนตั้งต้นในหน้าตั้งค่าจะคงเดิม
             </p>
             <MoneyInput
+              initialFocus
               value={salary}
               onChange={(value) => {
                 setSalary(value);
-                onDirty(true);
+                mark();
               }}
               disabled={mutation.pending}
             />
@@ -288,6 +304,15 @@ export function MonthView({
             </div>
           </Form>
         </Modal>
+      )}
+      {discarding && (
+        <DiscardDialog
+          onClose={() => setDiscarding(false)}
+          onDiscard={() => {
+            setDiscarding(false);
+            finish();
+          }}
+        />
       )}
     </div>
   );

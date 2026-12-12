@@ -19,24 +19,28 @@ export function MonthHero({ data, navigate, editSalary }: {
   const segments = [
     { label: "ใช้จ่ายแล้ว", amount: data.expenseSatang, tone: "expense" },
     { label: "เก็บ / ลงทุนแล้ว", amount: data.savingSatang, tone: "saving" },
-    { label: "คงเหลือจากรายได้เดือนนี้", amount: Math.max(0, remaining), tone: "remaining" },
+    { label: "เหลือจากรายได้", amount: Math.max(0, remaining), tone: "remaining" },
   ];
   const categories = data.rows.filter(row => row.kind === "expense" && row.actualSatang > 0)
     .sort((a, b) => b.actualSatang - a.actualSatang || a.name.localeCompare(b.name, "th"));
   const topCategories = categories.slice(0, 5);
   const otherAmount = sumSafe(categories.slice(5).map(row => row.actualSatang));
+  const expenseBudget = data.expenseBudgetSatang ?? 0;
+  const expenseLeft = data.expenseRemainingSatang ?? 0;
+  const budgetUsed = expenseBudget > 0 ? data.expenseSatang / expenseBudget * 100 : null;
   const transactionsPath = `/transactions?month=${data.month}&kind=expense`;
   return (
     <section className="month-hero" aria-label="ทุกบาท มีภาพรวม">
       <div className="metrics hero-summary" aria-label="สถานะงบเดือนนี้">
         <MetricCard
-          label={(data.expenseRemainingSatang ?? 0) < 0 ? "รายจ่ายเกินงบ" : "งบรายจ่ายเหลือ"}
-          value={formatMoney(Math.abs(data.expenseRemainingSatang ?? 0))}
-          detail={`จากงบรายจ่าย ${formatMoney(data.expenseBudgetSatang ?? 0)}`}
-          tone={(data.expenseRemainingSatang ?? 0) < 0 ? "over" : "default"}
+          label={expenseLeft < 0 ? "รายจ่ายเกินงบ" : "เหลือจากงบรายจ่าย"}
+          value={formatMoney(Math.abs(expenseLeft))}
+          detail={expenseBudget > 0
+            ? `จากงบรายจ่าย ${formatMoney(expenseBudget)} · ใช้ไป ${percent(data.expenseSatang, expenseBudget)}`
+            : "ยังไม่ได้ตั้งงบรายจ่ายเดือนนี้ ตั้งงบเพื่อดูว่าเหลือเท่าไร"}
+          progress={expenseBudget > 0 ? { percent: budgetUsed, label: `ใช้ไป ${percent(data.expenseSatang, expenseBudget)} ของงบรายจ่าย` } : undefined}
+          tone={expenseLeft < 0 ? "over" : "default"}
         />
-        <MetricCard label="ใช้จ่ายแล้ว" value={formatMoney(data.expenseSatang)} detail="ยอดรายจ่ายที่บันทึก" />
-        <MetricCard label="เก็บ / ลงทุนแล้ว" value={formatMoney(data.savingSatang)} detail="แยกจากรายจ่าย" tone="positive" />
       </div>
       <div className="hero-detail-grid">
       <div className="surface hero-overview">

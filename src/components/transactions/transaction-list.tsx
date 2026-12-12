@@ -1,27 +1,26 @@
 "use client";
 import { useId, useState } from "react";
 import type { Entry } from "@/lib/domain/models";
-import { bangkokToday } from "@/lib/domain/calendar";
+import { bangkokToday, formatDate } from "@/lib/domain/calendar";
 import { formatMoney } from "@/lib/domain/money";
 import { ConfirmDialog, Notice, useMutation } from "../ui/controls";
 export function TransactionList({
   entries,
   edit,
   refresh,
+  notify,
   groupByDate = false,
 }: {
   entries: Entry[];
   edit: (entry: Entry) => void;
   refresh: () => Promise<void>;
+  notify?: (text: string) => void;
   groupByDate?: boolean;
 }) {
   const [deleting, setDeleting] = useState<Entry | null>(null),
     mutation = useMutation();
   const listId = useId();
   const today = bangkokToday();
-  const dateFormat = new Intl.DateTimeFormat("th-TH-u-ca-gregory", {
-    day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok",
-  });
   const groups: { date: string; entries: Entry[] }[] = [];
   for (const entry of entries) {
     const last = groups.at(-1);
@@ -34,7 +33,7 @@ export function TransactionList({
         {groups.map((group, index) => (
           <section className="transaction-day" key={group.entries[0].id} aria-labelledby={groupByDate ? `${listId}-${index}` : undefined}>
             {groupByDate && <h3 className="transaction-date" id={`${listId}-${index}`}>
-              <time dateTime={group.date}>{dateFormat.format(new Date(`${group.date}T00:00:00+07:00`))}{group.date === today ? " · วันนี้" : ""}</time>
+              <time dateTime={group.date}>{formatDate(group.date)}{group.date === today ? " · วันนี้" : ""}</time>
               <span>{group.entries.length} รายการ</span>
             </h3>}
             <div className="entry-list" role="list">
@@ -55,14 +54,14 @@ export function TransactionList({
                     )}
                   </div>
                   <div className="entry-meta">
-                    {!groupByDate && <time className="muted" dateTime={entry.occurredOn}>{dateFormat.format(new Date(`${entry.occurredOn}T00:00:00+07:00`))}</time>}
-                    <span className={`entry-kind ${entry.kind === "saving" || entry.type === "income" ? "positive" : "muted"}`}>
+                    {!groupByDate && <time className="muted" dateTime={entry.occurredOn}>{formatDate(entry.occurredOn)}</time>}
+                    <span className={`entry-kind ${entry.kind === "saving" ? "positive" : entry.type === "income" ? "income" : "muted"}`}>
                       {entry.kind === "saving" ? "เก็บ/ลงทุน" : entry.type === "income" ? "รายได้" : "ใช้จ่าย"}
                     </span>
                     {entry.archivedAt && <small>หมวดเก็บถาวร</small>}
                   </div>
                   <strong
-                    className={`amount ${entry.kind === "saving" || entry.type === "income" ? "positive" : ""}`}
+                    className={`amount ${entry.kind === "saving" ? "positive" : ""}`}
                   >
                     {formatMoney(entry.amountSatang)}
                   </strong>
@@ -98,6 +97,7 @@ export function TransactionList({
       {deleting && (
         <ConfirmDialog
           title="ลบรายการนี้?"
+          confirmLabel="ลบรายการ"
           pending={mutation.pending}
           onClose={() => setDeleting(null)}
           onConfirm={() =>
@@ -107,13 +107,14 @@ export function TransactionList({
               {},
               async () => {
                 setDeleting(null);
+                notify?.("ลบรายการแล้ว");
                 await refresh();
               },
             )
           }
         >
-          {deleting.categoryName ?? "รายได้เสริม"} · {deleting.occurredOn} ·{" "}
-          {formatMoney(deleting.amountSatang)} การลบจะปรับยอดของเดือนนี้
+          {deleting.categoryName ?? "รายได้เสริม"} · {formatDate(deleting.occurredOn)} ·{" "}
+          {formatMoney(deleting.amountSatang)} การลบจะปรับยอดของเดือนนี้และย้อนกลับไม่ได้
           {mutation.error && <Notice error>{mutation.error}</Notice>}
         </ConfirmDialog>
       )}

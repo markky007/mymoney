@@ -156,7 +156,7 @@ export function TrendsView({
         <>
           {rows.some((r) => r.month >= monthOf(bangkokToday())) && (
             <Notice>
-              เดือนปัจจุบันยังไม่สิ้นสุดและเดือนอนาคตยังไม่เริ่ม ยอดอาจเปลี่ยนแปลงได้ รายการประจำล่วงหน้ารวมในยอดจริงแล้ว ({money(totalKnown(rows.map((r) => r.futureRecurringSatang)))} บาท)
+              เดือนปัจจุบันยังไม่สิ้นสุดและเดือนอนาคตยังไม่เริ่ม ยอดอาจเปลี่ยนแปลงได้ รายการประจำล่วงหน้ารวมในยอดจริงแล้ว ({money(totalKnown(rows.map((r) => r.futureRecurringSatang)))})
             </Notice>
           )}
           {!latest ? (
@@ -177,7 +177,11 @@ export function TrendsView({
                 <div><dt>เติบโตเดือนล่าสุด</dt><dd><Delta v={latest.adjustedGrowth} good="up" /></dd></div>
               </dl>
               <section className="surface">
-                <MonthBars title="อัตราเงินเก็บรายเดือน (เก็บ ÷ รายได้)" items={saveItems} selected={current?.month ?? null} onSelect={pick} />
+                {rows.length >= 2 ? (
+                  <MonthBars title="อัตราเงินเก็บรายเดือน (เก็บ ÷ รายได้)" items={saveItems} selected={current?.month ?? null} onSelect={pick} />
+                ) : (
+                  <p className="trend-hint">กราฟเปรียบเทียบรายเดือนจะแสดงเมื่อมีข้อมูลอย่างน้อย 2 เดือน</p>
+                )}
                 {current && (
                   <div className="month-readout" role="status">
                     <h2>{formatMonth(current.month)}</h2>
@@ -217,8 +221,14 @@ export function TrendsView({
                 <div><dt>เดือนที่เกินงบ</dt><dd>{budgeted.length ? `${overCount} / ${budgeted.length}` : "N/A"}</dd></div>
               </dl>
               <section className="surface">
-                <MonthBars title="ใช้จริงเทียบงบรายเดือน" items={spendItems} selected={current?.month ?? null} onSelect={pick} markerLabel="งบ" />
-                <p className="trend-hint">แตะแท่งเพื่อดูรายละเอียดเดือนนั้น</p>
+                {rows.length >= 2 ? (
+                  <>
+                    <MonthBars title="ใช้จริงเทียบงบรายเดือน" items={spendItems} selected={current?.month ?? null} onSelect={pick} markerLabel="งบ" />
+                    <p className="trend-hint">แตะแท่งเพื่อดูรายละเอียดเดือนนั้น</p>
+                  </>
+                ) : (
+                  <p className="trend-hint">กราฟเปรียบเทียบรายเดือนจะแสดงเมื่อมีข้อมูลอย่างน้อย 2 เดือน</p>
+                )}
               </section>
             </>
           )}
@@ -242,10 +252,10 @@ export function TrendsView({
           </details>
           <details className="surface">
             <summary>สูตรและข้อจำกัดของตัวเลข</summary>
-            <p>S = ใช้จ่าย ไม่รวมเงินเก็บ · C = เงินเก็บ/ลงทุนที่บันทึก · I = เงินเดือน + รายได้เสริม · V = snapshot สิ้นเดือน</p>
-            <p>เทียบเดือนก่อน = (S − S เดือนก่อน) / S เดือนก่อน · อัตราเงินเก็บ = C / I · รวมช่วง = ΣC / ΣI</p>
-            <p>การเติบโต (หักเงินเก็บ) = (V − V เดือนก่อน − C) / V เดือนก่อน</p>
-            <p>ฐานเป็นศูนย์หรือขาดข้อมูลแสดง N/A ไม่ข้ามเดือนที่ snapshot หาย สูตรหักเงินเก็บไม่ใช่ผลตอบแทนการลงทุนที่แม่นยำ เพราะไม่ปรับเงินถอนและเวลาที่เติมเงิน หมวดที่เลือกมีผลเฉพาะงบเทียบยอดจริง</p>
+            <p>ใช้จ่าย = ยอดใช้จ่ายไม่รวมเงินเก็บ · เงินเก็บ = ยอดเก็บ/ลงทุนที่บันทึก · รายได้ = เงินเดือน + รายได้เสริม · มูลค่าพอร์ต = ยอดที่บันทึกไว้สิ้นเดือน</p>
+            <p>เทียบเดือนก่อน = (ใช้จ่ายเดือนนี้ − เดือนก่อน) ÷ เดือนก่อน · อัตราเงินเก็บ = เงินเก็บ ÷ รายได้ · ทั้งช่วง = รวมเงินเก็บ ÷ รวมรายได้</p>
+            <p>เติบโต (หักเงินเก็บ) = (พอร์ตเดือนนี้ − พอร์ตเดือนก่อน − เงินเก็บเดือนนี้) ÷ พอร์ตเดือนก่อน</p>
+            <p>N/A หมายถึงไม่มีข้อมูลหรือเดือนก่อนเป็นศูนย์ จึงคำนวณไม่ได้ และจะไม่ข้ามเดือนที่ไม่ได้บันทึกพอร์ต ตัวเลขเติบโตไม่ใช่ผลตอบแทนการลงทุนที่แม่นยำ เพราะไม่ปรับเงินถอนและเวลาที่เติมเงิน หมวดที่เลือกมีผลเฉพาะงบเทียบยอดจริง</p>
           </details>
         </>
       )}

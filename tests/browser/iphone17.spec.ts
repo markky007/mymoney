@@ -42,15 +42,21 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
         const currentMonth = await page.getByRole("button", { name: "เดือนปัจจุบัน", exact: true }).boundingBox();
         expect(monthInput!.height, "month picker touch target").toBe(48);
         expect(currentMonth!.height, "current month touch target").toBe(48);
-        expect(currentMonth!.y, "month controls share the same top edge").toBe(monthInput!.y);
+        expect(currentMonth!.y, "current-month button sits below the month stepper").toBeGreaterThan(monthInput!.y);
         const monthField = await page.locator(".month-field").boundingBox();
-        expect(monthField!.x + monthField!.width, "month field leaves space before current month button").toBeLessThanOrEqual(currentMonth!.x - 8);
+        expect(currentMonth!.y, "current-month button leaves space below the month field").toBeGreaterThanOrEqual(monthField!.y + monthField!.height + 4);
+        for (const step of await page.locator(".month-stepper .step").all()) expect((await step.boundingBox())!.height, "month stepper touch target").toBeGreaterThanOrEqual(44);
         await expect(page.locator(".month-value")).toContainText("2026");
         await expect(page.locator(".month-value")).not.toContainText(/2569|BE/);
         if (name === "month" || name === "transactions") {
           const add = await page.getByRole("button", { name: "เพิ่มรายการ", exact: true }).boundingBox();
-          const title = await page.locator(".page-title").boundingBox();
-          expect(add!.y, "add entry aligns with the page title").toBe(title!.y);
+          const dock = await page.getByRole("navigation", { name: "เมนูหลัก" }).boundingBox();
+          const viewport = page.viewportSize()!;
+          if (viewport.width < 1024) {
+            expect(add!.y + add!.height, "add entry floats above the dock").toBeLessThanOrEqual(dock!.y);
+            expect(add!.y, "add entry sits in the lower half (thumb reach)").toBeGreaterThan(viewport.height / 2);
+            expect(add!.height, "add entry touch target").toBeGreaterThanOrEqual(44);
+          }
         }
       }
       for (const select of await page.getByRole("combobox").all()) {
@@ -62,8 +68,6 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
         const metrics = page.locator(".metrics .metric-card");
         for (const amount of await metrics.locator(":scope > strong").all()) expect((await amount.boundingBox())!.height).toBeLessThan(50);
         if (orientation === "portrait") {
-          const a = await metrics.nth(1).boundingBox(), b = await metrics.nth(2).boundingBox();
-          expect(a!.y).toBe(b!.y);
           expect((await metrics.last().boundingBox())!.y + (await metrics.last().boundingBox())!.height).toBeLessThan(600);
         }
       }
@@ -94,8 +98,8 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
   const saveBounds = await save.boundingBox();
   expect(saveBounds!.y + saveBounds!.height).toBeLessThanOrEqual(381);
   await page.screenshot({ path: `${directory}/entry-short.png`, scale: "css" });
-  page.once("dialog", js => js.accept());
   await dialog.getByRole("button", { name: "ปิด", exact: true }).tap();
+  await page.getByRole("dialog", { name: "ทิ้งการแก้ไขที่ยังไม่บันทึก?" }).getByRole("button", { name: "ทิ้งการแก้ไข", exact: true }).tap();
   await page.setViewportSize(devices["iPhone 17"].viewport);
   shownSummary = { ...summary, expenseSatang: 9999999999, expenseRemainingSatang: -9999999999 };
   await page.reload();

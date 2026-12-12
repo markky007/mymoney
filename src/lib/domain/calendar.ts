@@ -38,6 +38,16 @@ export function previousMonth(value: string): Month {
   );
 }
 
+export function nextMonth(value: string): Month {
+  parseMonth(value);
+  const [year, month] = value.split("-").map(Number);
+  return parseMonth(
+    month === 12
+      ? `${year + 1}-01`
+      : `${year}-${String(month + 1).padStart(2, "0")}`,
+  );
+}
+
 export function clampDay(month: string, day: number): CalendarDate {
   if (!Number.isInteger(day) || day < 1 || day > 31)
     throw new RangeError("วันต้องอยู่ระหว่าง 1–31");
@@ -68,4 +78,13 @@ export function formatMonth(month: string): string {
     month: "long",
     year: "numeric",
   }).format(new Date(`${parseMonth(month)}-01T00:00:00+07:00`));
+}
+
+export function formatDate(date: string): string {
+  return new Intl.DateTimeFormat("th-TH-u-ca-gregory", {
+    timeZone: TIMEZONE,
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(`${parseDate(date)}T00:00:00+07:00`));
 }

@@ -9,6 +9,7 @@ import { decimal } from "@/lib/client/api";
 import { parseMoney } from "@/lib/domain/money";
 import {
   ConfirmDialog,
+  DiscardDialog,
   EmptyState,
   Form,
   Modal,
@@ -20,6 +21,7 @@ import {
 export function SettingsView({
   data,
   categories,
+  notify,
   refresh,
   onDirty,
   initialSection,
@@ -29,6 +31,7 @@ export function SettingsView({
   navigate: (url: string) => void;
   data: Settings;
   categories: Category[];
+  notify: (text: string) => void;
   refresh: () => Promise<void>;
   onDirty: (dirty: boolean) => void;
 }) {
@@ -41,6 +44,7 @@ export function SettingsView({
     category: Category;
     action: "delete" | "archive";
   } | null>(null);
+  const [discard, setDiscard] = useState<{ tab?: string } | null>(null);
   const mutation = useMutation();
   const drag = useRef<{ from: number; to: number; pointerId: number } | null>(null);
   const [dropIndex, setDropIndex] = useState<number | null>(null);
@@ -48,7 +52,10 @@ export function SettingsView({
     if (mutation.pending || from === to || to < 0 || to >= categories.length) return;
     const ids = categories.map((category) => category.id);
     ids.splice(to, 0, ids.splice(from, 1)[0]);
-    void mutation.run("/categories/reorder", "PUT", { ids }, refresh);
+    void mutation.run("/categories/reorder", "PUT", { ids }, async () => {
+      notify("จัดลำดับหมวดแล้ว");
+      await refresh();
+    });
   }
   function cancelDrag() {
     drag.current = null;
@@ -64,18 +71,21 @@ export function SettingsView({
     onDirty(false);
   }
   function close() {
-    if (!dirty || window.confirm("ทิ้งการแก้ไขที่ยังไม่บันทึกหรือไม่?")) {
+    if (dirty) setDiscard({});
+    else {
       setEditing(null);
       clear();
     }
   }
+  function changeTab(value: string) {
+    clear();
+    setTab(value);
+    navigate(`/settings?section=${value}`);
+    setSalary(decimal(data.defaultSalarySatang));
+  }
   function switchTab(value: string) {
-    if (!dirty || window.confirm("ทิ้งการแก้ไขที่ยังไม่บันทึกหรือไม่?")) {
-      clear();
-      setTab(value);
-      navigate(`/settings?section=${value}`);
-      setSalary(decimal(data.defaultSalarySatang));
-    }
+    if (dirty) setDiscard({ tab: value });
+    else changeTab(value);
   }
   return (
     <>
@@ -109,6 +119,7 @@ export function SettingsView({
                 { defaultSalarySatang: parseMoney(salary) },
                 async () => {
                   clear();
+                  notify("บันทึกเงินเดือนเริ่มต้นแล้ว");
                   await refresh();
                 },
               )
@@ -141,6 +152,8 @@ export function SettingsView({
             </div>
           </dl>
         </section>
+        <RecurringPanel categories={categories} onDirty={onDirty} />
+        <ExportPanel />
         </>
       ) : (
         <section className="surface categories-panel">
@@ -269,8 +282,6 @@ export function SettingsView({
           )}
         </section>
       )}
-      <RecurringPanel categories={categories} onDirty={onDirty} />
-      <ExportPanel />
       {editing && (
         <Modal
           title={editing === "new" ? "เพิ่มหมวด" : "แก้ไขหมวด"}
@@ -288,6 +299,7 @@ export function SettingsView({
                 async () => {
                   clear();
                   setEditing(null);
+                  notify("บันทึกหมวดแล้ว");
                   await refresh();
                 },
               );
@@ -338,6 +350,7 @@ export function SettingsView({
       {confirm && (
         <ConfirmDialog
           title={confirm.action === "archive" ? "เก็บหมวดถาวร?" : "ลบหมวด?"}
+          confirmLabel={confirm.action === "archive" ? "เก็บหมวดถาวร" : "ลบหมวด"}
           onClose={() => setConfirm(null)}
           pending={mutation.pending}
           onConfirm={() =>
@@ -347,6 +360,7 @@ export function SettingsView({
               confirm.action === "archive" ? { action: "archive" } : {},
               async () => {
                 setConfirm(null);
+                notify(confirm.action === "archive" ? "เก็บหมวดถาวรแล้ว" : "ลบหมวดแล้ว");
                 await refresh();
               },
             )
@@ -358,6 +372,20 @@ export function SettingsView({
             : "หมวดนี้ไม่มีประวัติ การลบจะนำออกจากระบบ"}
           {mutation.error && <Notice error>{mutation.error}</Notice>}
         </ConfirmDialog>
+      )}
+      {discard && (
+        <DiscardDialog
+          onClose={() => setDiscard(null)}
+          onDiscard={() => {
+            const target = discard.tab;
+            setDiscard(null);
+            if (target) changeTab(target);
+            else {
+              setEditing(null);
+              clear();
+            }
+          }}
+        />
       )}
     </>
   );

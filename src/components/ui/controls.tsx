@@ -77,8 +77,8 @@ export function Loading({ layout = "summary", label = "กำลังโหล�
   if (layout === "month") return (
     <div className="loading month-loading month-overview" data-layout="month" role="status" aria-label={label}>
       <span className="sr-only">{label}</span>
-      <div className="metrics" aria-hidden="true">
-        {[0, 1, 2].map(index => <div className="metric-card" key={index}><i /><i className="skeleton-money" /><i /></div>)}
+      <div className="metrics hero-summary" aria-hidden="true">
+        <div className="metric-card"><i /><i className="skeleton-money" /><i /></div>
       </div>
       <div className="hero-detail-grid" aria-hidden="true">
         <div className="surface">
@@ -174,6 +174,8 @@ export function MoneyInput({
   label = "จำนวนเงิน (บาท)",
   value,
   onChange,
+  initialFocus = false,
+  hint,
   ...props
 }: {
   label?: string;
@@ -182,6 +184,8 @@ export function MoneyInput({
   name?: string;
   required?: boolean;
   disabled?: boolean;
+  initialFocus?: boolean;
+  hint?: string;
 }) {
   const id = useId(),
     errors = useContext(FieldErrors),
@@ -199,11 +203,10 @@ export function MoneyInput({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         autoComplete="off"
-        aria-describedby={`${id}-help${errors[name] ? ` ${id}-error` : ""}`}
+        data-initial-focus={initialFocus ? "" : undefined}
+        aria-describedby={[hint ? `${id}-help` : "", errors[name] ? `${id}-error` : ""].filter(Boolean).join(" ") || undefined}
       />
-      <small id={`${id}-help`}>
-        ทศนิยมไม่เกิน 2 ตำแหน่ง · สูงสุด 99,999,999.99 บาท
-      </small>
+      {hint && <small id={`${id}-help`}>{hint}</small>}
       <FieldMessage name={name} id={`${id}-error`} />
     </label>
   );
@@ -298,6 +301,8 @@ export function Modal({
       }
     }
     ref.current?.showModal();
+    // showModal() focuses the first control (the close button); move to the field the task starts with.
+    ref.current?.querySelector<HTMLElement>("[data-initial-focus]")?.focus();
     resize();
     viewport?.addEventListener("resize", resize);
     viewport?.addEventListener("scroll", resize);
@@ -333,25 +338,50 @@ export function ConfirmDialog({
   onConfirm,
   onClose,
   pending,
+  confirmLabel = "ยืนยัน",
+  cancelLabel = "ยกเลิก",
+  tone = "danger",
 }: {
   title: string;
   children: ReactNode;
   onConfirm: () => void;
   onClose: () => void;
   pending?: boolean;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  tone?: "danger" | "primary";
 }) {
   return (
     <Modal title={title} onClose={onClose} pending={pending}>
       <div>{children}</div>
       <div className="actions">
         <button onClick={onClose} disabled={pending}>
-          ยกเลิก
+          {cancelLabel}
         </button>
-        <button className="danger" onClick={onConfirm} disabled={pending}>
-          {pending ? "กำลังดำเนินการ…" : "ยืนยัน"}
+        <button className={tone} onClick={onConfirm} disabled={pending}>
+          {pending ? "กำลังดำเนินการ…" : confirmLabel}
         </button>
       </div>
     </Modal>
+  );
+}
+export function DiscardDialog({
+  onDiscard,
+  onClose,
+}: {
+  onDiscard: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <ConfirmDialog
+      title="ทิ้งการแก้ไขที่ยังไม่บันทึก?"
+      confirmLabel="ทิ้งการแก้ไข"
+      cancelLabel="กลับไปแก้ต่อ"
+      onConfirm={onDiscard}
+      onClose={onClose}
+    >
+      สิ่งที่กรอกไว้จะหายไป
+    </ConfirmDialog>
   );
 }
 export function useMutation() {

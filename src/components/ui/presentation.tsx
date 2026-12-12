@@ -24,11 +24,13 @@ export function MetricCard({
   label,
   value,
   detail,
+  progress,
   tone = "default",
 }: {
   label: string;
   value: ReactNode;
   detail?: ReactNode;
+  progress?: { percent: number | null; label: string };
   tone?: "default" | "featured" | "positive" | "over";
 }) {
   return (
@@ -40,6 +42,11 @@ export function MetricCard({
     >
       <span>{label}</span>
       <strong>{value}</strong>
+      {progress && (
+        <div className={`progress${tone === "over" ? " over" : ""}`} role="img" aria-label={progress.label}>
+          <i style={{ width: `${Math.min(100, Math.max(0, progress.percent ?? 0))}%` }} />
+        </div>
+      )}
       {detail && <small>{detail}</small>}
     </div>
   );

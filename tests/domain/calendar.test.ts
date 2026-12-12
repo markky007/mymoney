@@ -8,6 +8,8 @@ import {
   parseDate,
   parseMonth,
   previousMonth,
+  nextMonth,
+  formatDate,
 } from "../../src/lib/domain/calendar";
 
 describe("Bangkok calendar", () => {
@@ -18,6 +20,9 @@ describe("Bangkok calendar", () => {
     expect(() => clampDay("2026-04", 0)).toThrow();
     expect(() => clampDay("2026-04", 1.5)).toThrow();
     expect(previousMonth("2026-01")).toBe("2025-12");
+    expect(nextMonth("2026-12")).toBe("2027-01");
+    expect(nextMonth("2026-05")).toBe("2026-06");
+    expect(formatDate("2026-11-20")).toBe("20 พ.ย. 2026");
     expect(monthOf("2026-12-31")).toBe("2026-12");
   });
   it.each([

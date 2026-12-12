@@ -31,7 +31,8 @@ export const summary: Summary = {
 export const history: History = {
   categoryId: null,
   months: Array.from({length: 12}, (_, i) => ({
-    month: `2026-${String(i + 1).padStart(2, "0")}`, initialized: true,
+    // The product tracks history from 2026-12, so the twelve fixture months start there.
+    month: `${2026 + Math.floor((11 + i) / 12)}-${String(((11 + i) % 12) + 1).padStart(2, "0")}`, initialized: true,
     incomeSatang: 5500000, expenseSatang: 2200000 + i * 50000,
     savingSatang: 1500000, valueSatang: i === 5 ? null : 15000000 + i * 1500000,
     budgetSatang: 4800000, actualSatang: 3700000 + i * 50000,

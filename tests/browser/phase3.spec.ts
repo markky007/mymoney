@@ -26,8 +26,11 @@ test("Phase 3 trends, touch/keyboard, empty year, failure, snapshot refresh and 
   await expect(page.getByText("บันทึกไว้ ฿12,345.67 บาท")).toBeVisible();
   await expect(page.locator(".trend-stats")).toContainText("฿12,345.67");
   const column = page.locator(".month-bar-col").last();
-  await column.focus();
-  await column.click();
+  // Charts need two months of history; with one month the readout is shown without them.
+  if (await column.count()) {
+    await column.focus();
+    await column.click();
+  } else await expect(page.getByText("กราฟเปรียบเทียบรายเดือนจะแสดงเมื่อมีข้อมูลอย่างน้อย 2 เดือน")).toBeVisible();
   await expect(page.locator(".month-readout")).toContainText("฿12,345.67");
   await mkdir("docs/evidence/phase-3", { recursive: true });
   for (const width of [390, 1440]) {

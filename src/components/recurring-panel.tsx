@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 import { api, decimal } from "@/lib/client/api";
 import type { Category } from "@/lib/domain/models";
-import { clampDay, monthOf, bangkokToday } from "@/lib/domain/calendar";
+import { clampDay, formatDate, formatMonth, monthOf, bangkokToday } from "@/lib/domain/calendar";
 import { parseMoney, formatMoney } from "@/lib/domain/money";
 import { SectionHead } from "./ui/presentation";
-import { EmptyState, Form, Loading, MoneyInput, Notice, useMutation } from "./ui/controls";
+import { DiscardDialog, EmptyState, Form, Loading, MoneyInput, Notice, useMutation } from "./ui/controls";
 type Template = {
   id: string;
   category_id: string;
@@ -55,11 +55,26 @@ export function RecurringPanel({
     setActive(template === "new" || !!template.active);
     mutation.setError("");
   }
+  const [discarding, setDiscarding] = useState(false);
+  function pristine() {
+    if (editing === "new")
+      return !category && !amount && day === "1" && !note && active;
+    return (
+      !!editing &&
+      category === editing.category_id &&
+      amount === decimal(editing.amount_satang) &&
+      day === String(editing.day_of_month) &&
+      note === editing.note &&
+      active === !!editing.active
+    );
+  }
+  function finishEditing() {
+    setEditing(null);
+    onDirty(false);
+  }
   function close() {
-    if (window.confirm("ทิ้งการแก้ไขที่ยังไม่บันทึกหรือไม่?")) {
-      setEditing(null);
-      onDirty(false);
-    }
+    if (pristine()) finishEditing();
+    else setDiscarding(true);
   }
   const month = monthOf(bangkokToday()),
     year = Number(month.slice(0, 4)),
@@ -70,7 +85,7 @@ export function RecurringPanel({
       : `${year}-${String(number + 1).padStart(2, "0")}`;
   return (
     <section className="surface recurring-panel">
-      <SectionHead title="รายการประจำ" description={<>สร้างล่วงหน้าทั้งเดือนและรวมในยอดจริง การเพิ่ม แก้ หรือเปิด/ปิดมีผลเดือนถัดไป ({effective}) รายการที่สร้างแล้วคงเดิม ลบรายการจริงแล้วจะไม่สร้างกลับ</>} action={!editing && <button onClick={() => edit("new")}>เพิ่มรายการประจำ</button>} />
+      <SectionHead title="รายการประจำ" description={<>สร้างล่วงหน้าทั้งเดือนและรวมในยอดจริง การเพิ่ม แก้ หรือเปิด/ปิดมีผลเดือนถัดไป ({formatMonth(effective)}) รายการที่สร้างแล้วคงเดิม ลบรายการจริงแล้วจะไม่สร้างกลับ</>} action={!editing && <button onClick={() => edit("new")}>เพิ่มรายการประจำ</button>} />
       {error && (
         <Notice error>
           {error}
@@ -88,7 +103,7 @@ export function RecurringPanel({
               <span className="muted">
                 วันที่ {template.day_of_month} ·{" "}
                 {template.active ? "เปิด" : "ปิด"} · เริ่มใช้{" "}
-                {template.effective_month}
+                {formatMonth(template.effective_month)}
               </span>
             </div>
             <div className="entry-actions"><button onClick={() => edit(template)}>แก้ไขรายการประจำ</button></div>
@@ -157,7 +172,7 @@ export function RecurringPanel({
               {Number(day) >= 1 &&
               Number(day) <= 31 &&
               Number.isInteger(Number(day))
-                ? `ครั้งถัดไป ${clampDay(effective, Number(day))} · เดือนที่มีวันไม่ถึงจะใช้วันสุดท้าย`
+                ? `ครั้งถัดไป ${formatDate(clampDay(effective, Number(day)))} · เดือนที่มีวันไม่ถึงจะใช้วันสุดท้าย`
                 : "เลือกวันที่ 1–31"}
             </p>
             <label>
@@ -186,6 +201,15 @@ export function RecurringPanel({
             </button>
           </div>
         </Form>
+      )}
+      {discarding && (
+        <DiscardDialog
+          onClose={() => setDiscarding(false)}
+          onDiscard={() => {
+            setDiscarding(false);
+            finishEditing();
+          }}
+        />
       )}
     </section>
   );

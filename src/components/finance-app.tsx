@@ -1,13 +1,16 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/lib/client/api";
 import {
   bangkokToday,
   formatMonth,
   monthOf,
+  nextMonth,
   parseMonth,
+  previousMonth,
 } from "@/lib/domain/calendar";
+import { HISTORY_START } from "@/lib/domain/history";
 import { formatMoney } from "@/lib/domain/money";
 import type {
   Category,
@@ -43,6 +46,18 @@ const tabs = [
   { path: "/trends", label: "แนวโน้ม" },
   { path: "/settings", label: "ตั้งค่า" },
 ];
+const subscribeNothing = () => () => {};
+// Safari and Firefox on desktop render type="month" as a plain text field.
+function monthInputSupported() {
+  const probe = document.createElement("input");
+  probe.setAttribute("type", "month");
+  return probe.type === "month";
+}
+const chevron = (direction: "left" | "right") => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={direction === "left" ? "m14.5 6-6 6 6 6" : "m9.5 6 6 6-6 6"} />
+  </svg>
+);
 export function FinanceApp() {
   const pathname = usePathname(),
     search = useSearchParams(),
@@ -51,7 +66,17 @@ export function FinanceApp() {
   const [acceptedUrl, setAcceptedUrl] = useState(rawUrl),
     [state, setState] = useState<State>({ status: "loading" });
   const [entry, setEntry] = useState<Entry | "new" | null>(null),
-    [message, setMessage] = useState("");
+    [toast, setToast] = useState<{ id: number; text: string; tone: "default" | "error" } | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const notify = useCallback((text: string, tone: "default" | "error" = "default") => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    setToast({ id: Date.now(), text, tone });
+    toastTimer.current = setTimeout(() => setToast(null), tone === "error" ? 9000 : 4500);
+  }, []);
+  useEffect(() => () => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+  }, []);
+  const monthInput = useSyncExternalStore(subscribeNothing, monthInputSupported, () => true);
   const dirty = useRef(false),
     version = useRef(0),
     currentUrl = useRef(rawUrl);
@@ -61,7 +86,9 @@ export function FinanceApp() {
   const url = new URL(acceptedUrl, "https://app.invalid"),
     view = url.pathname === "/" ? "/month" : url.pathname;
   const selectedMonth = url.searchParams.get("month") ?? monthOf(bangkokToday());
-  const month = view === "/trends" && selectedMonth < "2026-12" ? "2026-12" : selectedMonth;
+  const trendsClamped = view === "/trends" && selectedMonth < HISTORY_START;
+  const month = trendsClamped ? HISTORY_START : selectedMonth;
+  const minMonth = view === "/trends" ? HISTORY_START : "1000-01";
   const query = url.searchParams.toString();
   const currentMonth = monthOf(bangkokToday());
   useEffect(() => {
@@ -86,17 +113,18 @@ export function FinanceApp() {
     setEntry(null);
     currentUrl.current = rawUrl;
     setAcceptedUrl(rawUrl);
-    setMessage("");
+    setToast(null);
   }, [rawUrl, router]);
   const load = useCallback(
-    async (signal?: AbortSignal) => {
+    async (signal?: AbortSignal, silent = false) => {
       const requestVersion = ++version.current;
       const requestUrl = new URL(acceptedUrl, "https://app.invalid");
       const month =
         requestUrl.searchParams.get("month") ?? monthOf(bangkokToday());
       const query = requestUrl.searchParams.toString(),
         view = requestUrl.pathname === "/" ? "/month" : requestUrl.pathname;
-      setState({ status: "loading" });
+      // A silent reload (after a save) keeps the current page on screen and swaps in fresh data.
+      if (!silent) setState({ status: "loading" });
       try {
         parseMonth(month);
         const [categories, settings, setup] = await Promise.all([
@@ -127,11 +155,13 @@ export function FinanceApp() {
             data: { categories, settings, summary, list, setup: onboarding },
           });
       } catch (error) {
-        if (requestVersion === version.current && !signal?.aborted)
-          setState({ status: "error", message: (error as Error).message });
+        if (requestVersion === version.current && !signal?.aborted) {
+          if (silent) notify(`โหลดข้อมูลล่าสุดไม่สำเร็จ · ${(error as Error).message}`, "error");
+          else setState({ status: "error", message: (error as Error).message });
+        }
       }
     },
-    [acceptedUrl],
+    [acceptedUrl, notify],
   );
   useEffect(() => {
     const controller = new AbortController(),
@@ -145,7 +175,7 @@ export function FinanceApp() {
     };
   }, [load]);
   const refresh = useCallback(async () => {
-    await load();
+    await load(undefined, true);
   }, [load]);
   function navigate(path: string) {
     if (
@@ -163,9 +193,7 @@ export function FinanceApp() {
   }
   function editEntry(value: Entry | "new") {
     if (dirty.current) {
-      setMessage(
-        "กรุณาบันทึกหรือยกเลิกการแก้ไขที่กำลังทำก่อนเพิ่มหรือแก้รายการ",
-      );
+      notify("กรุณาบันทึกหรือยกเลิกการแก้ไขที่กำลังทำก่อนเพิ่มหรือแก้รายการ");
       return;
     }
     setEntry(value);
@@ -245,8 +273,10 @@ export function FinanceApp() {
                   <path d="M4 4v16h16M7 15l4-5 4 2 5-7" />
                 ) : (
                   <>
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" />
+                    <path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1" />
+                    <circle cx="15" cy="6" r="2" />
+                    <circle cx="9" cy="12" r="2" />
+                    <circle cx="17" cy="18" r="2" />
                   </>
                 )}
               </svg>
@@ -266,47 +296,81 @@ export function FinanceApp() {
           description={view === "/settings" ? "ตั้งค่าเริ่มต้นและหมวดงบของคุณ" : title}>
         {view !== "/settings" && (
           <div className="month-bar">
-            <label>
-              <span className="month-label">เลือกเดือน (ค.ศ.)</span>
-              <span className="month-field">
-                <span className="month-value" aria-hidden="true">
-                  <span>{title}</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M7 3v4m10-4v4M3 11h18" />
-                  </svg>
+            <div className="month-stepper">
+              <button
+                type="button"
+                className="step"
+                aria-label="เดือนก่อนหน้า"
+                disabled={month <= minMonth}
+                title={month <= minMonth && view === "/trends" ? "แนวโน้มเริ่มตั้งแต่ธันวาคม 2026" : undefined}
+                onClick={() => navigate(`${view}?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(query)), month: previousMonth(month) })}`)}
+              >
+                {chevron("left")}
+              </button>
+              <label>
+                <span className="month-label">เลือกเดือน (ค.ศ.)</span>
+                <span className="month-field" data-native={monthInput ? undefined : "false"}>
+                  <span className="month-value" aria-hidden="true">
+                    <span>{title}</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M7 3v4m10-4v4M3 11h18" />
+                    </svg>
+                  </span>
+                  <input
+                    type="month"
+                    min={minMonth}
+                    max="9999-12"
+                    value={month}
+                    placeholder="YYYY-MM"
+                    pattern="\d{4}-\d{2}"
+                    onChange={(event) => {
+                      if (/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(event.target.value) && event.target.value >= minMonth)
+                        navigate(
+                          `${view}?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(query)), month: event.target.value })}`,
+                        );
+                    }}
+                  />
                 </span>
-                <input
-                  type="month"
-                  min={view === "/trends" ? "2026-12" : "1000-01"}
-                  max="9999-12"
-                  value={month}
-                  onChange={(event) => {
-                    if (event.target.value)
-                      navigate(
-                        `${view}?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(query)), month: event.target.value })}`,
-                      );
-                  }}
-                />
-              </span>
-            </label>
-            <button onClick={() => navigate(`${view}?month=${currentMonth}`)}>
-              เดือนปัจจุบัน
-            </button>
-            {month !== currentMonth && (
-              <p className="muted">กำลังดูเดือนอื่น · แก้ไขได้เฉพาะเดือนนั้น</p>
+              </label>
+              <button
+                type="button"
+                className="step"
+                aria-label="เดือนถัดไป"
+                disabled={month >= "9999-12"}
+                onClick={() => navigate(`${view}?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(query)), month: nextMonth(month) })}`)}
+              >
+                {chevron("right")}
+              </button>
+            </div>
+            <div className="month-context">
+              <button disabled={month === currentMonth} onClick={() => navigate(`${view}?month=${currentMonth}`)}>
+                เดือนปัจจุบัน
+              </button>
+              {month !== currentMonth && (
+                <p className="muted">กำลังดูเดือนอื่น · แก้ไขได้เฉพาะเดือนนั้น</p>
+              )}
+            </div>
+            {view === "/trends" && (
+              <p className="muted month-note">
+                {trendsClamped
+                  ? `แนวโน้มเริ่มตั้งแต่ ${formatMonth(HISTORY_START)} จึงแสดงเดือนนั้นแทน`
+                  : `แนวโน้มเริ่มตั้งแต่ ${formatMonth(HISTORY_START)}`}
+              </p>
             )}
           </div>
         )}
           {data &&
             !data.setup &&
             (view === "/month" || view === "/transactions") && (
-              <button className="primary" onClick={() => editEntry("new")}>
+              <button className="primary fab" onClick={() => editEntry("new")}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
                 เพิ่มรายการ
               </button>
             )}
         </PageHeader>
-        {message && <Notice>{message}</Notice>}
         {(state.status === "loading" ||
           (state.status === "ready" && state.url !== acceptedUrl)) && (
           <Loading layout={view === "/month" ? "month" : view === "/transactions" ? "transactions" : view === "/trends" ? "analytics" : url.searchParams.get("section") === "categories" ? "categories" : "settings"} />
@@ -315,7 +379,7 @@ export function FinanceApp() {
           <Notice error>
             {state.message}
             <div className="actions">
-              <button onClick={() => void refresh()}>ลองอีกครั้ง</button>
+              <button onClick={() => void load()}>ลองอีกครั้ง</button>
               <button onClick={() => navigate(`/month?month=${currentMonth}`)}>
                 กลับเดือนปัจจุบัน
               </button>
@@ -327,6 +391,7 @@ export function FinanceApp() {
             <SettingsView
               data={data.settings}
               categories={data.categories}
+              notify={notify}
               refresh={refresh}
               onDirty={onDirty}
               initialSection={url.searchParams.get("section") ?? "general"}
@@ -346,9 +411,7 @@ export function FinanceApp() {
               defaultSalary={data.settings.defaultSalarySatang}
               onDirty={onDirty}
               done={async () => {
-                setMessage(
-                  "เตรียมเดือนแล้ว · ตั้งงบเดือนนี้หรือเพิ่มรายการได้เลย",
-                );
+                notify("เตรียมเดือนแล้ว · ตั้งงบเดือนนี้หรือเพิ่มรายการได้เลย");
                 await refresh();
               }}
             />
@@ -356,6 +419,7 @@ export function FinanceApp() {
             <MonthView
               key={month}
               data={data.summary}
+              notify={notify}
               refresh={refresh}
               editEntry={editEntry}
               onDirty={onDirty}
@@ -441,6 +505,7 @@ export function FinanceApp() {
                         entries={data.list.entries}
                         edit={editEntry}
                         refresh={refresh}
+                        notify={notify}
                       />
                     ) : (
                       <EmptyState
@@ -460,6 +525,18 @@ export function FinanceApp() {
           ))}
         <footer>MyMoney · งบเดือนปฏิทิน ไม่มีการยกยอดคงเหลือ</footer>
       </main>
+      <div className="toast-region" role="status" aria-live="polite" aria-atomic="true">
+        {toast && (
+          <div className="toast" data-tone={toast.tone} key={toast.id}>
+            <span>{toast.text}</span>
+            <button type="button" aria-label="ปิดข้อความแจ้ง" onClick={() => setToast(null)}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </div>
       {entry && data && (
         <EntryPanel
           key={entry === "new" ? "new" : entry.id}
@@ -468,7 +545,7 @@ export function FinanceApp() {
           categories={data.categories}
           onClose={() => setEntry(null)}
           onSaved={async () => {
-            setMessage("บันทึกรายการแล้ว");
+            notify("บันทึกรายการแล้ว");
             await refresh();
           }}
           onDirty={onDirty}
