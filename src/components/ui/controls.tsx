@@ -324,16 +324,11 @@ export function CategorySelect({
   const choices = categories.filter(
     (c) => c.kind === kind && (!c.archivedAt || c.id === originalId),
   );
-  // One tap per choice (a select needs open, pick, confirm) and every category stays reachable.
-  const grid = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    // Editing an entry whose category sits off-screen in the scroller: bring it into view once.
-    grid.current?.querySelector<HTMLElement>("input:checked")?.parentElement?.scrollIntoView({ inline: "center", block: "nearest" });
-  }, []);
+  // One tap per choice (a select needs open, pick, confirm) and every category stays visible.
   return (
     <fieldset className="category-chips">
       <legend>หมวด</legend>
-      <div className="chip-grid" ref={grid} data-rows={choices.length > 4 ? "2" : "1"}>
+      <div className="chip-grid">
         {choices.map((c, index) => (
           <label className="chip" key={c.id}>
             <input

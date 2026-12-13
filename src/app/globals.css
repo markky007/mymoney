@@ -443,7 +443,7 @@ dialog::backdrop { background: var(--backdrop); }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border); }
 .dialog-head h2 { min-width: 0; overflow-wrap: anywhere; }
 .dialog-head button { flex-shrink: 0; font-size: var(--text-sm); }
-.entry-panel { margin: 0 0 0 auto; width: 520px; max-width: 100%; max-height: 100dvh; height: var(--vv-height, 100dvh); top: var(--vv-top, 0px); border-radius: var(--radius-surface) 0 0 var(--radius-surface); padding-bottom: max(var(--space-6), env(safe-area-inset-bottom)); }
+.entry-panel { margin: 0 0 0 auto; width: 520px; max-width: 100%; max-height: 100dvh; height: var(--vv-height, 100dvh); top: var(--vv-top, 0px); border-radius: var(--radius-surface) 0 0 var(--radius-surface); padding-bottom: 0; }
 .entry-panel > p { font-size: var(--text-sm); margin-bottom: var(--space-6); }
 .entry-panel .actions { position: sticky; bottom: 0; background: var(--surface); border-top: var(--border-width) solid var(--border); padding: var(--space-4) 0 max(var(--space-3), env(safe-area-inset-bottom)); z-index: 1; }
 .skip-link { position: fixed; left: 16px; top: -100px; z-index: 100; background: var(--surface); padding: var(--space-3) var(--space-4); }
@@ -588,7 +588,7 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
   dialog.entry-panel {
     --sheet-gap: max(var(--space-3), env(safe-area-inset-top));
     width: 100%; max-width: 100%; margin: 0; border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
-    padding: 0 max(var(--space-4), env(safe-area-inset-right)) max(var(--space-4), env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left));
+    padding: 0 max(var(--space-4), env(safe-area-inset-right)) 0 max(var(--space-4), env(safe-area-inset-left));
     top: calc(var(--vv-top, 0px) + var(--sheet-gap)); height: calc(var(--vv-height, 100dvh) - var(--sheet-gap)); max-height: none;
   }
   .dialog-head { margin-bottom: var(--space-4); padding-bottom: var(--space-4); }
@@ -613,6 +613,8 @@ details p { margin-top: var(--space-3); font-size: var(--text-sm); }
 }
 @media (max-width: 374px) {
   .month-overview .metrics:has([data-wide="true"]) { grid-template-columns: minmax(0, 1fr); }
+  .date-field { grid-template-columns: minmax(0, 1fr); }
+  .quick-dates button { flex: 1; }
 }
 @media (max-height: 480px) and (max-width: 1023px) {
   .sidebar nav a { flex-direction: row; min-height: var(--control-height); gap: var(--space-2); }
@@ -1117,12 +1119,13 @@ dialog.entry-panel[data-closing]::backdrop { animation: backdrop-out var(--motio
 .entry-delete { width: 100%; border-color: transparent; background: transparent; }
 .entry-delete:hover:not(:disabled) { background: var(--negative-soft); border-color: transparent; }
 @media (max-width: 767px) {
-  .chip-grid { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; grid-template-rows: repeat(var(--chip-rows, 1), auto); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); padding-bottom: var(--space-1); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
-  .chip-grid[data-rows="2"] { --chip-rows: 2; }
-  .chip-grid::-webkit-scrollbar { display: none; }
-  .chip-grid > .chip { scroll-snap-align: start; }
-  .date-field { grid-template-columns: minmax(0, 1fr); }
-  .quick-dates button { flex: 1; }
+  /* Every category stays visible: chips wrap inside the sheet instead of scrolling sideways past the edge. */
+  .chip-grid { gap: var(--space-2); }
+  .chip-grid > .chip { max-width: 100%; min-width: 0; }
+  .chip span { max-width: 100%; min-width: 0; padding: 0 var(--space-3); }
+  .date-field { grid-template-columns: minmax(0, 1fr) auto; }
+  .quick-dates button { flex: none; padding-inline: var(--space-3); }
+  .money-hero-field input { min-height: 56px; }
   .entry-panel > .muted:first-of-type { margin-bottom: var(--space-3); }
   .entry-panel form, .entry-panel form > fieldset { gap: var(--space-3); }
 }
