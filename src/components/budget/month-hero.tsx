@@ -5,6 +5,7 @@ import { sumSafe } from "@/lib/domain/totals";
 import { MetricCard, SectionHead } from "../ui/presentation";
 import { EmptyState, Notice } from "../ui/controls";
 import { ExpenseCategoryIcon } from "./expense-category-icon";
+import { AlertsPanel } from "./alerts-panel";
 
 const percent = (amount: number, total: number) => total > 0
   ? `${new Intl.NumberFormat("th-TH", { maximumFractionDigits: 1 }).format(amount / total * 100)}%`
@@ -27,6 +28,7 @@ export function MonthHero({ data, navigate, editSalary }: {
   const otherAmount = sumSafe(categories.slice(5).map(row => row.actualSatang));
   const expenseBudget = data.expenseBudgetSatang ?? 0;
   const expenseLeft = data.expenseRemainingSatang ?? 0;
+  const savingBudget = sumSafe(data.rows.filter(row => row.kind === "saving").map(row => row.budgetSatang));
   const budgetUsed = expenseBudget > 0 ? data.expenseSatang / expenseBudget * 100 : null;
   const transactionsPath = `/transactions?month=${data.month}&kind=expense`;
   return (
@@ -39,10 +41,23 @@ export function MonthHero({ data, navigate, editSalary }: {
             ? `จากงบรายจ่าย ${formatMoney(expenseBudget)} · ใช้ไป ${percent(data.expenseSatang, expenseBudget)}`
             : "ยังไม่ได้ตั้งงบรายจ่ายเดือนนี้ ตั้งงบเพื่อดูว่าเหลือเท่าไร"}
           progress={expenseBudget > 0 ? { percent: budgetUsed, label: `ใช้ไป ${percent(data.expenseSatang, expenseBudget)} ของงบรายจ่าย` } : undefined}
-          tone={expenseLeft < 0 ? "over" : "default"}
+          tone={expenseLeft < 0 ? "over" : "featured"}
+        />
+        <MetricCard
+          label="ใช้จ่ายแล้ว"
+          value={formatMoney(data.expenseSatang)}
+          detail={`${percent(data.expenseSatang, data.incomeSatang)}${data.incomeSatang > 0 ? " ของรายได้เดือนนี้" : ""}`}
+        />
+        <MetricCard
+          label="เก็บ / ลงทุนแล้ว"
+          value={formatMoney(data.savingSatang)}
+          detail={savingBudget > 0 ? `จากแผน ${formatMoney(savingBudget)} · ${percent(data.savingSatang, savingBudget)}` : `${percent(data.savingSatang, data.incomeSatang)}${data.incomeSatang > 0 ? " ของรายได้เดือนนี้" : ""}`}
+          tone="positive"
         />
       </div>
       <div className="hero-detail-grid">
+      <AlertsPanel data={data} navigate={navigate} />
+      <div className="hero-main">
       <div className="surface hero-overview">
         <SectionHead title="รายได้และการใช้เงิน" description={formatMonth(data.month)}
           action={<button onClick={editSalary}>แก้เงินเดือน</button>} />
@@ -83,6 +98,7 @@ export function MonthHero({ data, navigate, editSalary }: {
           {otherAmount > 0 && <li className="hero-other"><span>อื่น ๆ ({categories.length - 5} หมวด)</span><span>{formatMoney(otherAmount)} <small>· {percent(otherAmount, data.expenseSatang)}</small></span></li>}
         </ul> : <EmptyState title="ยังไม่มีค่าใช้จ่ายในเดือนนี้">เมื่อเพิ่มรายการ จะแสดงสัดส่วนแต่ละหมวดที่นี่</EmptyState>}
         <a className="hero-all" href={transactionsPath} onClick={event => { event.preventDefault(); navigate(transactionsPath); }}>ดูรายการใช้จ่ายทั้งหมด <span aria-hidden="true">↗</span></a>
+      </div>
       </div>
       </div>
     </section>

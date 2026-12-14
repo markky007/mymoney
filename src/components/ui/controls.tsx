@@ -82,9 +82,14 @@ export function Loading({ layout = "summary", label = "กำลังโหล�
     <div className="loading month-loading month-overview" data-layout="month" role="status" aria-label={label}>
       <span className="sr-only">{label}</span>
       <div className="metrics hero-summary" aria-hidden="true">
-        <div className="metric-card"><i /><i className="skeleton-money" /><i /></div>
+        {[0, 1, 2].map(index => <div className="metric-card" key={index}><i /><i className="skeleton-money" /><i /></div>)}
       </div>
       <div className="hero-detail-grid" aria-hidden="true">
+        <div className="surface alerts-panel">
+          <div className="section-head"><i /></div>
+          <i /><i />
+        </div>
+        <div className="hero-main">
         <div className="surface">
           <div className="section-head"><i /></div>
           <div className="income-strip">{[0, 1, 2].map(index => <div key={index}><i /><i className="skeleton-money" /></div>)}</div>
@@ -95,6 +100,7 @@ export function Loading({ layout = "summary", label = "กำลังโหล�
         <div className="surface">
           <div className="section-head"><i /></div>
           {[0, 1, 2, 3, 4].map(index => <div className="skeleton-category-row" key={index}><i className="skeleton-icon" /><i /><i /></div>)}
+        </div>
         </div>
       </div>
       <div className="skeleton-budget-heading" aria-hidden="true"><i /><i /></div>

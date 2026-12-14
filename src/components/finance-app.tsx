@@ -19,7 +19,6 @@ import type {
   Settings,
   Summary,
 } from "@/lib/domain/models";
-import { ThemeToggle } from "./ui/theme-toggle";
 import { PageHeader, SectionHead, Toolbar } from "./ui/presentation";
 import { Loading, Notice, EmptyState } from "./ui/controls";
 import { MonthView } from "./budget/month-view";
@@ -299,7 +298,6 @@ export function FinanceApp() {
             </a>
           ))}
         </nav>
-        <ThemeToggle />
         <p className="sidebar-note">
           THB · Asia/Bangkok
           <br />
