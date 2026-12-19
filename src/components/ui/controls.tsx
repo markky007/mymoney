@@ -365,7 +365,7 @@ const EXIT_FALLBACK_MS = 260;
  */
 export function useExit() {
   const [closing, setClosing] = useState(false);
-  return { closing, exit: () => setClosing(true) };
+  return { closing, exit: () => setClosing(true), reset: () => setClosing(false) };
 }
 export function Modal({
   title,
@@ -390,7 +390,8 @@ export function Modal({
   useEffect(() => {
     exited.current = onExited;
   });
-  const drag = useSheetDrag(onClose, panel && !closing && !pending);
+  // Every dialog is a bottom sheet on phones; on desktop only the side panel is draggable.
+  const drag = useSheetDrag(onClose, () => !closing && !pending && (panel || window.matchMedia("(max-width: 767px)").matches));
   useEffect(() => {
     if (!closing) return;
     const el = ref.current;
@@ -416,11 +417,10 @@ export function Modal({
     function resize() {
       if (!ref.current || !viewport) return;
       ref.current.style.maxHeight = `${viewport.height}px`;
-      if (panel) {
-        // CSS positions the sheet from these (desktop side panel and mobile sheet differ).
-        ref.current.style.setProperty("--vv-height", `${viewport.height}px`);
-        ref.current.style.setProperty("--vv-top", `${viewport.offsetTop}px`);
-      }
+      // CSS anchors sheets to the visual viewport so the keyboard never covers them.
+      ref.current.style.setProperty("--vv-height", `${viewport.height}px`);
+      ref.current.style.setProperty("--vv-top", `${viewport.offsetTop}px`);
+      ref.current.style.setProperty("--vv-bottom", `${Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height)}px`);
     }
     ref.current?.showModal();
     // showModal() focuses the first control (the close button); move to the field the task starts with.
@@ -433,7 +433,7 @@ export function Modal({
       viewport?.removeEventListener("scroll", resize);
       previous?.focus();
     };
-  }, [panel]);
+  }, []);
   return (
     <dialog
       ref={ref}
@@ -467,8 +467,8 @@ export function Modal({
         if (event.clientY < box.top || event.clientX < box.left) onClose();
       }}
     >
-      <header className="dialog-head" {...(panel ? drag : {})}>
-        {panel && <span className="sheet-grabber" aria-hidden="true" />}
+      <header className="dialog-head" {...drag}>
+        <span className="sheet-grabber" aria-hidden="true" />
         <h2 id={id}>{title}</h2>
         <button type="button" onClick={onClose} disabled={pending || closing}>
           ปิด

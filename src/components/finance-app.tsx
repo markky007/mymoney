@@ -20,7 +20,10 @@ import type {
   Summary,
 } from "@/lib/domain/models";
 import { PageHeader, SectionHead, Toolbar } from "./ui/presentation";
-import { Loading, Notice, EmptyState } from "./ui/controls";
+import { DiscardDialog, Loading, Notice, EmptyState } from "./ui/controls";
+import { haptic } from "./ui/gesture";
+import { usePullRefresh } from "./ui/use-pull-refresh";
+import { useSwipeMonth } from "./ui/use-swipe-month";
 import { MonthView } from "./budget/month-view";
 import { SettingsView } from "./settings-view";
 import { TrendsView } from "./trends/trends-view";
@@ -69,6 +72,7 @@ export function FinanceApp() {
   const [acceptedUrl, setAcceptedUrl] = useState(rawUrl),
     [state, setState] = useState<State>({ status: "loading" });
   const [entry, setEntry] = useState<Entry | "new" | null>(null),
+    [pendingNav, setPendingNav] = useState<string | null>(null),
     [toast, setToast] = useState<{ id: number; text: string; tone: "default" | "error"; leaving?: boolean } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dismissToast = useCallback((id?: number) => {
@@ -79,6 +83,7 @@ export function FinanceApp() {
   const notify = useCallback((text: string, tone: "default" | "error" = "default") => {
     if (toastTimer.current) clearTimeout(toastTimer.current);
     const id = Date.now();
+    if (tone === "default") haptic();
     setToast({ id, text, tone });
     toastTimer.current = setTimeout(() => dismissToast(id), tone === "error" ? 9000 : 4500);
   }, [dismissToast]);
@@ -188,19 +193,22 @@ export function FinanceApp() {
     await load(undefined, true);
   }, [load]);
   function navigate(path: string) {
-    if (
-      dirty.current &&
-      !window.confirm(
-        "มีข้อมูลที่ยังไม่บันทึก ต้องการทิ้งข้อมูลและเปลี่ยนหน้าหรือไม่?",
-      )
-    )
-      return;
+    // A sheet instead of window.confirm: the native dialog is the least app-like thing on a phone.
+    if (dirty.current) setPendingNav(path);
+    else go(path);
+  }
+  function go(path: string) {
     dirty.current = false;
     const target = new URL(path, "https://app.invalid");
     if (!target.searchParams.has("month"))
       target.searchParams.set("month", month);
     router.push(`${target.pathname}?${target.searchParams}`);
   }
+  const ptr = usePullRefresh(refresh, state.status === "ready");
+  const swipe = useSwipeMonth((direction) => {
+    if (view === "/settings" || (direction < 0 ? month <= minMonth : month >= "9999-12")) return;
+    navigate(`${view}?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(query)), month: direction < 0 ? previousMonth(month) : nextMonth(month) })}`);
+  });
   function editEntry(value: Entry | "new") {
     if (dirty.current) {
       notify("กรุณาบันทึกหรือยกเลิกการแก้ไขที่กำลังทำก่อนเพิ่มหรือแก้รายการ");
@@ -364,13 +372,6 @@ export function FinanceApp() {
                 <p className="muted">กำลังดูเดือนอื่น · แก้ไขได้เฉพาะเดือนนั้น</p>
               </div>
             )}
-            {view === "/trends" && (
-              <p className="muted month-note">
-                {trendsClamped
-                  ? `แนวโน้มเริ่มตั้งแต่ ${formatMonth(HISTORY_START)} จึงแสดงเดือนนั้นแทน`
-                  : `แนวโน้มเริ่มตั้งแต่ ${formatMonth(HISTORY_START)}`}
-              </p>
-            )}
           </div>
         )}
           {data &&
@@ -384,6 +385,13 @@ export function FinanceApp() {
               </button>
             )}
         </PageHeader>
+        {view === "/trends" && (
+          <p className="muted month-note">
+            {trendsClamped
+              ? `แนวโน้มเริ่มตั้งแต่ ${formatMonth(HISTORY_START)} จึงแสดงเดือนนั้นแทน`
+              : `แนวโน้มเริ่มตั้งแต่ ${formatMonth(HISTORY_START)}`}
+          </p>
+        )}
         {refreshing && <div className="refresh-bar" aria-hidden="true" />}
         {!data && (state.status === "loading" ||
           (state.status === "ready" && state.url !== acceptedUrl)) && (
@@ -401,7 +409,7 @@ export function FinanceApp() {
           </Notice>
         )}
         {data && (
-        <div className="view-body" key={`${view}:${data.summary.month}`} inert={refreshing} aria-busy={refreshing}>
+        <div className="view-body" key={`${view}:${data.summary.month}`} inert={refreshing} aria-busy={refreshing} {...swipe}>
           {(view === "/settings" ? (
             <SettingsView
               data={data.settings}
@@ -462,6 +470,15 @@ export function FinanceApp() {
                     </button>
                   ))}
                 </div>
+                {url.searchParams.get("type") !== "income" && (
+                  <div className="category-rail" role="group" aria-label="หมวด" data-no-swipe>
+                    {[{ id: "", name: "ทุกหมวด" }, ...data.categories.filter((c) => !url.searchParams.get("kind") || c.kind === url.searchParams.get("kind"))].map((c) => (
+                      <button key={c.id} type="button" aria-pressed={(url.searchParams.get("categoryId") ?? "") === c.id} onClick={() => filter("categoryId", c.id)}>
+                        {c.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {url.searchParams.get("type") !== "income" && (
                   <label className="category-filter">
                     หมวด
@@ -545,6 +562,17 @@ export function FinanceApp() {
         )}
         <footer>MyMoney · งบเดือนปฏิทิน ไม่มีการยกยอดคงเหลือ</footer>
       </main>
+      {pendingNav && (
+        <DiscardDialog
+          onClose={() => setPendingNav(null)}
+          onDiscard={() => {
+            const target = pendingNav;
+            setPendingNav(null);
+            go(target);
+          }}
+        />
+      )}
+      <div className="ptr" ref={ptr} aria-hidden="true" />
       <div className="toast-region" role="status" aria-live="polite" aria-atomic="true">
         {toast && (
           <div className="toast" data-tone={toast.tone} data-leaving={toast.leaving ? "" : undefined} key={toast.id}>

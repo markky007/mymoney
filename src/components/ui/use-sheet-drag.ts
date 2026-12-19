@@ -11,11 +11,11 @@ const SPRING_BACK = 260;
  * `onDismiss` goes through the same path as the close button, so dirty guards still apply:
  * when the sheet does not start closing, it springs back.
  */
-export function useSheetDrag(onDismiss: () => void, enabled: boolean) {
+export function useSheetDrag(onDismiss: () => void, enabled: () => boolean) {
   const state = useRef<{ id: number; startY: number; lastY: number; lastT: number; velocity: number; dy: number } | null>(null);
 
   function onPointerDown(event: ReactPointerEvent<HTMLElement>) {
-    if (!enabled || !event.isPrimary || event.button !== 0) return;
+    if (!enabled() || !event.isPrimary || event.button !== 0) return;
     if ((event.target as HTMLElement).closest("button, a, input, select, textarea")) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     state.current = { id: event.pointerId, startY: event.clientY, lastY: event.clientY, lastT: event.timeStamp, velocity: 0, dy: 0 };

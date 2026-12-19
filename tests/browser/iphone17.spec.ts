@@ -46,7 +46,8 @@ test("iPhone 17 Safari: portrait, landscape, touch, tables and short form viewpo
           const bounds = (await currentMonth.boundingBox())!;
           expect(bounds.height, "current month touch target").toBe(48);
           const monthField = await page.locator(".month-field").boundingBox();
-          expect(bounds.y, "current-month button leaves space below the month field").toBeGreaterThanOrEqual(monthField!.y + monthField!.height + 4);
+          // Intentional: the shortcut now sits in the title row above the sticky month switcher, not below it.
+          expect(bounds.y + bounds.height, "current-month button leaves space above the month field").toBeLessThanOrEqual(monthField!.y - 4);
         }
         for (const step of await page.locator(".month-stepper .step").all()) expect((await step.boundingBox())!.height, "month stepper touch target").toBeGreaterThanOrEqual(44);
         await expect(page.locator(".month-value")).toContainText("2026");

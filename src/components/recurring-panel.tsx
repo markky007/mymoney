@@ -5,7 +5,8 @@ import type { Category } from "@/lib/domain/models";
 import { clampDay, formatDate, formatMonth, monthOf, bangkokToday } from "@/lib/domain/calendar";
 import { parseMoney, formatMoney } from "@/lib/domain/money";
 import { SectionHead } from "./ui/presentation";
-import { DiscardDialog, EmptyState, Form, Loading, MoneyInput, Notice, useMutation } from "./ui/controls";
+import { DiscardDialog, EmptyState, Form, Loading, Modal, MoneyInput, Notice, useExit, useMutation } from "./ui/controls";
+import { useDesktop } from "./ui/use-desktop";
 type Template = {
   id: string;
   category_id: string;
@@ -31,7 +32,9 @@ export function RecurringPanel({
     [note, setNote] = useState(""),
     [active, setActive] = useState(true);
   const [reload, setReload] = useState(0),
-    mutation = useMutation();
+    mutation = useMutation(),
+    desktop = useDesktop(),
+    { closing, exit, reset } = useExit();
   useEffect(() => {
     const controller = new AbortController();
     void api<Template[]>("/recurring", { signal: controller.signal })
@@ -68,9 +71,14 @@ export function RecurringPanel({
       active === !!editing.active
     );
   }
-  function finishEditing() {
+  function dropEditor() {
     setEditing(null);
     onDirty(false);
+  }
+  // Phones edit in a sheet that slides away first; desktop edits inline.
+  function finishEditing() {
+    if (desktop) dropEditor();
+    else exit();
   }
   function close() {
     if (pristine()) finishEditing();
@@ -85,7 +93,7 @@ export function RecurringPanel({
       : `${year}-${String(number + 1).padStart(2, "0")}`;
   return (
     <section className="surface recurring-panel">
-      <SectionHead title="รายการประจำ" description={<>สร้างล่วงหน้าทั้งเดือนและรวมในยอดจริง การเพิ่ม แก้ หรือเปิด/ปิดมีผลเดือนถัดไป ({formatMonth(effective)}) รายการที่สร้างแล้วคงเดิม ลบรายการจริงแล้วจะไม่สร้างกลับ</>} action={!editing && <button onClick={() => edit("new")}>เพิ่มรายการประจำ</button>} />
+      <SectionHead title="รายการประจำ" description={<>สร้างล่วงหน้าทั้งเดือนและรวมในยอดจริง การเพิ่ม แก้ หรือเปิด/ปิดมีผลเดือนถัดไป ({formatMonth(effective)}) รายการที่สร้างแล้วคงเดิม ลบรายการจริงแล้วจะไม่สร้างกลับ</>} action={!(editing && desktop) && <button onClick={() => edit("new")}>เพิ่มรายการประจำ</button>} />
       {error && (
         <Notice error>
           {error}
@@ -93,10 +101,10 @@ export function RecurringPanel({
         </Notice>
       )}
       {!templates && !error && <Loading layout="recurring" />}
-      {templates?.length === 0 && !editing && <EmptyState title="ยังไม่มีรายการประจำ" />}
-      {!editing &&
+      {templates?.length === 0 && !(editing && desktop) && <EmptyState title="ยังไม่มีรายการประจำ" />}
+      {!(editing && desktop) &&
         templates?.map((template) => (
-          <article className="entry" key={template.id}>
+          <article className="entry" key={template.id} onClick={(event) => { if (!(event.target as HTMLElement).closest("button")) edit(template); }}>
             <div className="entry-info"><strong>{categories.find((c) => c.id === template.category_id)?.name}</strong></div>
             <strong className="amount">{formatMoney(template.amount_satang)} บาท</strong>
             <div className="entry-meta">
@@ -109,7 +117,8 @@ export function RecurringPanel({
             <div className="entry-actions"><button onClick={() => edit(template)}>แก้ไขรายการประจำ</button></div>
           </article>
         ))}
-      {editing && (
+      {editing && (() => {
+        const editor = (
         <Form className="recurring-editor"
           submit={() =>
             mutation.run(
@@ -123,8 +132,7 @@ export function RecurringPanel({
                 active,
               },
               async () => {
-                onDirty(false);
-                setEditing(null);
+                finishEditing();
                 setReload(reload + 1);
               },
             )
@@ -201,7 +209,14 @@ export function RecurringPanel({
             </button>
           </div>
         </Form>
-      )}
+        );
+        return desktop ? editor : (
+          <Modal title={editing === "new" ? "เพิ่มรายการประจำ" : "แก้ไขรายการประจำ"} panel closing={closing} pending={mutation.pending} onClose={close}
+            onExited={() => { dropEditor(); reset(); }}>
+            {editor}
+          </Modal>
+        );
+      })()}
       {discarding && (
         <DiscardDialog
           onClose={() => setDiscarding(false)}

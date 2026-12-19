@@ -1,5 +1,5 @@
 "use client";
-import { useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Summary, Entry } from "@/lib/domain/models";
 import { decimal } from "@/lib/client/api";
 import { formatMoney, parseMoney } from "@/lib/domain/money";
@@ -15,15 +15,10 @@ import {
   useMutation,
 } from "../ui/controls";
 import { SectionHead } from "../ui/presentation";
+import { useDesktop } from "../ui/use-desktop";
 import { TransactionList } from "../transactions/transaction-list";
 import { ExpenseCategoryIcon } from "./expense-category-icon";
 import { MonthHero } from "./month-hero";
-const desktopQuery = "(min-width: 1024px)";
-function subscribeDesktop(change: () => void) {
-  const query = window.matchMedia(desktopQuery);
-  query.addEventListener("change", change);
-  return () => query.removeEventListener("change", change);
-}
 export function MonthView({
   data,
   notify,
@@ -47,11 +42,7 @@ export function MonthView({
   const [draft, setDraft] = useState<Record<string, string>>({}),
     [salary, setSalary] = useState("");
   const mutation = useMutation();
-  const desktop = useSyncExternalStore(
-    subscribeDesktop,
-    () => window.matchMedia(desktopQuery).matches,
-    () => false,
-  );
+  const desktop = useDesktop();
   let total: number | null = 0;
   try {
     total = Object.values(draft).reduce(

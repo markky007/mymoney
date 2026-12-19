@@ -173,7 +173,8 @@ export function SettingsView({
             </EmptyState>
           )}
           <p className="muted" id="category-reorder-help">
-            ลากที่จุดจับเพื่อจัดลำดับ แล้วปล่อยเพื่อบันทึก หรือใช้ปุ่มลูกศรขึ้น/ลงเมื่อเลือกจุดจับ
+            ลากที่จุดจับเพื่อจัดลำดับ
+            <span className="sr-only"> แล้วปล่อยเพื่อบันทึก หรือใช้ปุ่มลูกศรขึ้น/ลงเมื่อเลือกจุดจับ</span>
           </p>
           {categories.map((category, index) => (
             <article

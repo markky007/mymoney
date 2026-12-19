@@ -1,10 +1,27 @@
 "use client";
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Entry } from "@/lib/domain/models";
 import { bangkokToday, formatDate } from "@/lib/domain/calendar";
 import { formatMoney } from "@/lib/domain/money";
 import { DeleteEntryDialog } from "./delete-entry-dialog";
 import { ExpenseCategoryIcon } from "../budget/expense-category-icon";
+import { useSwipeRow } from "../ui/use-swipe-row";
+
+/** Mobile shortcut: swipe right to edit, left to delete (still confirmed). The buttons inside the row stay the accessible path. */
+function SwipeRow({ children, onEdit, onDelete }: { children: ReactNode; onEdit?: () => void; onDelete?: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const swipe = useSwipeRow(ref);
+  if (!onEdit || !onDelete) return <div className="swipe-row">{children}</div>;
+  return (
+    <div className="swipe-row" ref={ref} {...swipe.handlers}>
+      <div className="swipe-actions" aria-hidden="true">
+        <button type="button" tabIndex={-1} className="swipe-edit" onClick={() => { swipe.close(); onEdit(); }}>แก้ไข</button>
+        <button type="button" tabIndex={-1} className="swipe-delete" onClick={() => { swipe.close(); onDelete(); }}>ลบ</button>
+      </div>
+      {children}
+    </div>
+  );
+}
 export function TransactionList({
   entries,
   edit,
@@ -38,7 +55,8 @@ export function TransactionList({
             </h3>}
             <div className="entry-list" role="list">
               {group.entries.map((entry, rowIndex) => (
-                <article className="entry transaction-row" key={entry.id} role="listitem" style={{ "--i": Math.min(rowIndex, 8) } as CSSProperties}>
+                <SwipeRow key={entry.id} onEdit={entry.incomeKind === "salary" ? undefined : () => edit(entry)} onDelete={entry.incomeKind === "salary" ? undefined : () => setDeleting(entry)}>
+                <article className="entry transaction-row" role="listitem" style={{ "--i": Math.min(rowIndex, 8) } as CSSProperties}>
                   <ExpenseCategoryIcon
                     name={entry.categoryName ?? ""}
                     kind={entry.type === "income" ? "income" : entry.kind === "saving" ? "saving" : "expense"}
@@ -90,6 +108,7 @@ export function TransactionList({
                     </div>
                   )}
                 </article>
+                </SwipeRow>
               ))}
             </div>
           </section>

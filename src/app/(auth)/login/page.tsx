@@ -51,6 +51,8 @@ function LoginForm() {
               name="password"
               type="password"
               autoComplete="current-password"
+              autoCapitalize="off"
+              enterKeyHint="go"
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
